@@ -7,6 +7,7 @@ import 'budgets.dart';
 import 'categories.dart';
 import 'credit_cards.dart';
 import 'financial_transactions.dart';
+import 'imports.dart';
 import 'ledger_accounts.dart';
 import 'merchants_tags.dart';
 import 'notifications.dart';
@@ -79,6 +80,10 @@ typedef V2DatabaseOpener = QueryExecutor Function(String name);
     CreditCards,
     CardStatements,
     EmiSchedules,
+    ImportBatches,
+    ImportDocuments,
+    ExtractionCandidates,
+    BankStatementSummaries,
   ],
 )
 class AppDatabaseV2 extends _$AppDatabaseV2 {
@@ -100,8 +105,10 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
   /// - 11: Module 5 recurring rules and scheduled occurrences.
   /// - 12: Module 6 credit cards, card statements, EMI schedules, and
   ///   `financial_transactions.emi_schedule_id`.
+  /// - 13: Module 7 import batches, documents, extraction candidates,
+  ///   bank statement summaries.
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -137,6 +144,13 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
           financialTransactions,
           financialTransactions.emiScheduleId,
         );
+      }
+      if (from < 13) {
+        await m.createTable(importBatches);
+        await m.createTable(importDocuments);
+        await m.createIndex(importDocumentsHash);
+        await m.createTable(extractionCandidates);
+        await m.createTable(bankStatementSummaries);
       }
     },
     beforeOpen: (details) async {

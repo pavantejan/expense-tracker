@@ -21,6 +21,9 @@ Future<void> main() async {
   // A new month may have started since the last run.
   unawaited(services.checkBudgetAlerts());
   unawaited(services.runRecurring());
+  // Import originals past retention, and staging files left behind by
+  // an interrupted import, are removed (blueprint section 9.7).
+  unawaited(services.imports.cleanup().catchError((_) => 0));
 
   // Restore the previously authenticated Google account once, so
   // the user is not asked to sign in again after every restart.

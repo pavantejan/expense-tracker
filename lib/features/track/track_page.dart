@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../categories/categories_page.dart';
 import '../common/section_landing.dart';
+import '../import/import_pages.dart';
 import '../transactions/add_transaction_page.dart';
 import '../transactions/all_transactions_page.dart';
 import 'merchants_tags_page.dart';
@@ -50,10 +51,12 @@ class TrackPage extends StatelessWidget {
           subtitle: 'Expense and income categories',
           page: (_) => const CategoriesPage(),
         ),
-        const SectionEntry(
+        SectionEntry(
+          key: const Key('track-import'),
           icon: Icons.document_scanner_rounded,
           title: 'Import & Scan',
           subtitle: 'Receipts, statements, CSV and shared files',
+          page: (_) => const ImportCenterPage(),
         ),
       ],
     );

@@ -53,4 +53,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Import (Module 7): on-device PDF text extraction and page rendering.
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
 }

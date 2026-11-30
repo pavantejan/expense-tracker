@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../core/backup/backup_codec.dart';
 import '../core/backup/file_gateway.dart';
 import '../core/database/database_factory.dart';
+import '../core/import/import_platform.dart';
 import '../core/notifications/notification_manager.dart';
 import '../core/notifications/reminder_scheduler.dart';
 import '../core/sync/sync_coordinator.dart';
@@ -19,6 +20,7 @@ import '../data/repositories/budget_repository.dart';
 import '../data/repositories/category_repository.dart';
 import '../data/repositories/credit_card_repository.dart';
 import '../data/repositories/financial_transaction_repository.dart';
+import '../data/repositories/import_repository.dart';
 import '../data/repositories/ledger_query_service.dart';
 import '../data/repositories/merchant_tag_repository.dart';
 import '../data/repositories/quick_entry_service.dart';
@@ -52,7 +54,13 @@ class AppServices {
     bool watchBudgetAlerts = false,
     void Function(BudgetAlertEvent event)? onBudgetAlert,
     ReminderScheduler? reminders,
+    ImportStorage? importStorage,
+    DocumentReader? documentReader,
+    ImportPicker? importPicker,
+    ShareIntake? shareIntake,
   }) : reminders = reminders ?? const NoopReminderScheduler(),
+       importPicker = importPicker ?? const PlatformImportPicker(),
+       shareIntake = shareIntake ?? const NoShareIntake(),
        accounts = AccountRepository(database, clock: clock),
        categories = CategoryRepository(database),
        transactions = FinancialTransactionRepository(database, clock: clock),
@@ -75,6 +83,14 @@ class AppServices {
       database,
       accounts,
       transactions,
+      clock: clock,
+    );
+    imports = ImportRepository(
+      database,
+      transactions,
+      entries,
+      importStorage ?? const PlatformImportStorage(),
+      documentReader ?? PlatformDocumentReader(),
       clock: clock,
     );
     sync = SheetsSyncCoordinator(
@@ -105,6 +121,7 @@ class AppServices {
       database: database,
       watchBudgetAlerts: true,
       reminders: reminders,
+      shareIntake: PlatformShareIntake(),
       onBudgetAlert: (event) {
         _notifyBudgetAlert(event);
         // Lock-screen text is masked: no amounts or category names.
@@ -132,6 +149,9 @@ class AppServices {
   late final BudgetRepository budgets;
   late final RecurringRepository recurring;
   late final CreditCardRepository cards;
+  late final ImportRepository imports;
+  final ImportPicker importPicker;
+  final ShareIntake shareIntake;
   final ReminderScheduler reminders;
   late final SheetsSyncCoordinator sync;
 

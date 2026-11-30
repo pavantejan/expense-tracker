@@ -124,6 +124,20 @@ void main() {
         expect(text, isNot(contains('getApplicationDocumentsDirectory')));
         continue;
       }
+      if (normalized.endsWith('lib/data/repositories/import_repository.dart') ||
+          normalized.endsWith('lib/core/import/import_platform.dart')) {
+        // Module 7: import originals are deleted by retention, and OCR
+        // page images in `finally` - only inside the import staging
+        // folder or the temporary directory, never a database.
+        expect(text, isNot(contains('getApplicationDocumentsDirectory')));
+        expect(text, isNot(contains('expense_tracker_v2')));
+        expect(text, isNot(contains('.sqlite')));
+        expect(
+          text.contains('import_staging') || text.contains('_storage.root()'),
+          isTrue,
+        );
+        continue;
+      }
       expect(
         RegExp(r'\.delete(Sync)?\(').hasMatch(text) && text.contains('dart:io'),
         isFalse,

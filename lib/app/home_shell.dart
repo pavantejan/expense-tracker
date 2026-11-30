@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 
 import 'app_services.dart';
 
+import '../core/import/import_platform.dart';
 import '../features/automate/automate_page.dart';
 import '../features/dashboard/dashboard_page.dart';
+import '../features/import/import_pages.dart';
 import '../features/manage/manage_page.dart';
 import '../features/track/track_page.dart';
 import '../features/understand/understand_page.dart';
@@ -22,6 +24,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
   AppLifecycleListener? _lifecycle;
+  StreamSubscription<List<SharedItem>>? _shares;
 
   @override
   void didChangeDependencies() {
@@ -32,11 +35,50 @@ class _HomeShellState extends State<HomeShell> {
     _lifecycle ??= AppLifecycleListener(
       onResume: () => unawaited(services.runRecurring()),
     );
+    if (_shares == null) {
+      // Shares from other apps: received while running (warm) or the
+      // one that launched the app (cold). Both open the import review on
+      // the Track tab.
+      _shares = services.shareIntake.shares.listen(_importShared);
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        _importShared(await services.shareIntake.takeInitial());
+      });
+    }
+  }
+
+  void _importShared(List<SharedItem> items) {
+    if (!mounted || items.isEmpty) {
+      return;
+    }
+    setState(() => _index = 1);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final navigator = _navigatorKeys[1].currentState;
+      if (navigator == null || !mounted) {
+        return;
+      }
+      navigator.popUntil((r) => r.isFirst);
+      unawaited(
+        startImport(
+          AppScope.of(context),
+          navigator,
+          sourceKind: 'share',
+          files: [
+            for (final item in items)
+              if (item.file != null) item.file!,
+          ],
+          texts: [
+            for (final item in items)
+              if (item.text != null) item.text!,
+          ],
+        ),
+      );
+    });
   }
 
   @override
   void dispose() {
     _lifecycle?.dispose();
+    unawaited(_shares?.cancel());
     super.dispose();
   }
 

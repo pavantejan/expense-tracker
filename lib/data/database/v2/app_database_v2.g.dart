@@ -13918,6 +13918,4331 @@ class CardStatementsCompanion extends UpdateCompanion<CardStatement> {
   }
 }
 
+class $ImportBatchesTable extends ImportBatches
+    with TableInfo<$ImportBatchesTable, ImportBatch> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportBatchesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _sourceKindMeta = const VerificationMeta(
+    'sourceKind',
+  );
+  @override
+  late final GeneratedColumn<String> sourceKind = GeneratedColumn<String>(
+    'source_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('in_progress'),
+  );
+  static const VerificationMeta _fileCountMeta = const VerificationMeta(
+    'fileCount',
+  );
+  @override
+  late final GeneratedColumn<int> fileCount = GeneratedColumn<int>(
+    'file_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _confirmedCountMeta = const VerificationMeta(
+    'confirmedCount',
+  );
+  @override
+  late final GeneratedColumn<int> confirmedCount = GeneratedColumn<int>(
+    'confirmed_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _duplicateCountMeta = const VerificationMeta(
+    'duplicateCount',
+  );
+  @override
+  late final GeneratedColumn<int> duplicateCount = GeneratedColumn<int>(
+    'duplicate_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _filesDeletedCountMeta = const VerificationMeta(
+    'filesDeletedCount',
+  );
+  @override
+  late final GeneratedColumn<int> filesDeletedCount = GeneratedColumn<int>(
+    'files_deleted_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    sourceKind,
+    state,
+    fileCount,
+    confirmedCount,
+    duplicateCount,
+    filesDeletedCount,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_batches';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportBatch> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('source_kind')) {
+      context.handle(
+        _sourceKindMeta,
+        sourceKind.isAcceptableOrUnknown(data['source_kind']!, _sourceKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceKindMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('file_count')) {
+      context.handle(
+        _fileCountMeta,
+        fileCount.isAcceptableOrUnknown(data['file_count']!, _fileCountMeta),
+      );
+    }
+    if (data.containsKey('confirmed_count')) {
+      context.handle(
+        _confirmedCountMeta,
+        confirmedCount.isAcceptableOrUnknown(
+          data['confirmed_count']!,
+          _confirmedCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duplicate_count')) {
+      context.handle(
+        _duplicateCountMeta,
+        duplicateCount.isAcceptableOrUnknown(
+          data['duplicate_count']!,
+          _duplicateCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('files_deleted_count')) {
+      context.handle(
+        _filesDeletedCountMeta,
+        filesDeletedCount.isAcceptableOrUnknown(
+          data['files_deleted_count']!,
+          _filesDeletedCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportBatch map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportBatch(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      sourceKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_kind'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      fileCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_count'],
+      )!,
+      confirmedCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}confirmed_count'],
+      )!,
+      duplicateCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duplicate_count'],
+      )!,
+      filesDeletedCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}files_deleted_count'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ImportBatchesTable createAlias(String alias) {
+    return $ImportBatchesTable(attachedDatabase, alias);
+  }
+}
+
+class ImportBatch extends DataClass implements Insertable<ImportBatch> {
+  final int id;
+  final String uuid;
+
+  /// `camera`, `gallery`, `pdf`, `csv`, `share`, or `text`.
+  final String sourceKind;
+
+  /// `in_progress`, `review`, `completed`, `partially_failed`, or
+  /// `discarded`.
+  final String state;
+  final int fileCount;
+  final int confirmedCount;
+  final int duplicateCount;
+
+  /// Original files removed by retention or deletion (counts only).
+  final int filesDeletedCount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const ImportBatch({
+    required this.id,
+    required this.uuid,
+    required this.sourceKind,
+    required this.state,
+    required this.fileCount,
+    required this.confirmedCount,
+    required this.duplicateCount,
+    required this.filesDeletedCount,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['source_kind'] = Variable<String>(sourceKind);
+    map['state'] = Variable<String>(state);
+    map['file_count'] = Variable<int>(fileCount);
+    map['confirmed_count'] = Variable<int>(confirmedCount);
+    map['duplicate_count'] = Variable<int>(duplicateCount);
+    map['files_deleted_count'] = Variable<int>(filesDeletedCount);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ImportBatchesCompanion toCompanion(bool nullToAbsent) {
+    return ImportBatchesCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      sourceKind: Value(sourceKind),
+      state: Value(state),
+      fileCount: Value(fileCount),
+      confirmedCount: Value(confirmedCount),
+      duplicateCount: Value(duplicateCount),
+      filesDeletedCount: Value(filesDeletedCount),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ImportBatch.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportBatch(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      sourceKind: serializer.fromJson<String>(json['sourceKind']),
+      state: serializer.fromJson<String>(json['state']),
+      fileCount: serializer.fromJson<int>(json['fileCount']),
+      confirmedCount: serializer.fromJson<int>(json['confirmedCount']),
+      duplicateCount: serializer.fromJson<int>(json['duplicateCount']),
+      filesDeletedCount: serializer.fromJson<int>(json['filesDeletedCount']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'sourceKind': serializer.toJson<String>(sourceKind),
+      'state': serializer.toJson<String>(state),
+      'fileCount': serializer.toJson<int>(fileCount),
+      'confirmedCount': serializer.toJson<int>(confirmedCount),
+      'duplicateCount': serializer.toJson<int>(duplicateCount),
+      'filesDeletedCount': serializer.toJson<int>(filesDeletedCount),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ImportBatch copyWith({
+    int? id,
+    String? uuid,
+    String? sourceKind,
+    String? state,
+    int? fileCount,
+    int? confirmedCount,
+    int? duplicateCount,
+    int? filesDeletedCount,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => ImportBatch(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    sourceKind: sourceKind ?? this.sourceKind,
+    state: state ?? this.state,
+    fileCount: fileCount ?? this.fileCount,
+    confirmedCount: confirmedCount ?? this.confirmedCount,
+    duplicateCount: duplicateCount ?? this.duplicateCount,
+    filesDeletedCount: filesDeletedCount ?? this.filesDeletedCount,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ImportBatch copyWithCompanion(ImportBatchesCompanion data) {
+    return ImportBatch(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      sourceKind: data.sourceKind.present
+          ? data.sourceKind.value
+          : this.sourceKind,
+      state: data.state.present ? data.state.value : this.state,
+      fileCount: data.fileCount.present ? data.fileCount.value : this.fileCount,
+      confirmedCount: data.confirmedCount.present
+          ? data.confirmedCount.value
+          : this.confirmedCount,
+      duplicateCount: data.duplicateCount.present
+          ? data.duplicateCount.value
+          : this.duplicateCount,
+      filesDeletedCount: data.filesDeletedCount.present
+          ? data.filesDeletedCount.value
+          : this.filesDeletedCount,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportBatch(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('sourceKind: $sourceKind, ')
+          ..write('state: $state, ')
+          ..write('fileCount: $fileCount, ')
+          ..write('confirmedCount: $confirmedCount, ')
+          ..write('duplicateCount: $duplicateCount, ')
+          ..write('filesDeletedCount: $filesDeletedCount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    uuid,
+    sourceKind,
+    state,
+    fileCount,
+    confirmedCount,
+    duplicateCount,
+    filesDeletedCount,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportBatch &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.sourceKind == this.sourceKind &&
+          other.state == this.state &&
+          other.fileCount == this.fileCount &&
+          other.confirmedCount == this.confirmedCount &&
+          other.duplicateCount == this.duplicateCount &&
+          other.filesDeletedCount == this.filesDeletedCount &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ImportBatchesCompanion extends UpdateCompanion<ImportBatch> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> sourceKind;
+  final Value<String> state;
+  final Value<int> fileCount;
+  final Value<int> confirmedCount;
+  final Value<int> duplicateCount;
+  final Value<int> filesDeletedCount;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const ImportBatchesCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.sourceKind = const Value.absent(),
+    this.state = const Value.absent(),
+    this.fileCount = const Value.absent(),
+    this.confirmedCount = const Value.absent(),
+    this.duplicateCount = const Value.absent(),
+    this.filesDeletedCount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  ImportBatchesCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    required String sourceKind,
+    this.state = const Value.absent(),
+    this.fileCount = const Value.absent(),
+    this.confirmedCount = const Value.absent(),
+    this.duplicateCount = const Value.absent(),
+    this.filesDeletedCount = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) : uuid = Value(uuid),
+       sourceKind = Value(sourceKind),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ImportBatch> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? sourceKind,
+    Expression<String>? state,
+    Expression<int>? fileCount,
+    Expression<int>? confirmedCount,
+    Expression<int>? duplicateCount,
+    Expression<int>? filesDeletedCount,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (sourceKind != null) 'source_kind': sourceKind,
+      if (state != null) 'state': state,
+      if (fileCount != null) 'file_count': fileCount,
+      if (confirmedCount != null) 'confirmed_count': confirmedCount,
+      if (duplicateCount != null) 'duplicate_count': duplicateCount,
+      if (filesDeletedCount != null) 'files_deleted_count': filesDeletedCount,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  ImportBatchesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? sourceKind,
+    Value<String>? state,
+    Value<int>? fileCount,
+    Value<int>? confirmedCount,
+    Value<int>? duplicateCount,
+    Value<int>? filesDeletedCount,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return ImportBatchesCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      sourceKind: sourceKind ?? this.sourceKind,
+      state: state ?? this.state,
+      fileCount: fileCount ?? this.fileCount,
+      confirmedCount: confirmedCount ?? this.confirmedCount,
+      duplicateCount: duplicateCount ?? this.duplicateCount,
+      filesDeletedCount: filesDeletedCount ?? this.filesDeletedCount,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (sourceKind.present) {
+      map['source_kind'] = Variable<String>(sourceKind.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (fileCount.present) {
+      map['file_count'] = Variable<int>(fileCount.value);
+    }
+    if (confirmedCount.present) {
+      map['confirmed_count'] = Variable<int>(confirmedCount.value);
+    }
+    if (duplicateCount.present) {
+      map['duplicate_count'] = Variable<int>(duplicateCount.value);
+    }
+    if (filesDeletedCount.present) {
+      map['files_deleted_count'] = Variable<int>(filesDeletedCount.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportBatchesCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('sourceKind: $sourceKind, ')
+          ..write('state: $state, ')
+          ..write('fileCount: $fileCount, ')
+          ..write('confirmedCount: $confirmedCount, ')
+          ..write('duplicateCount: $duplicateCount, ')
+          ..write('filesDeletedCount: $filesDeletedCount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ImportDocumentsTable extends ImportDocuments
+    with TableInfo<$ImportDocumentsTable, ImportDocument> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportDocumentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES import_batches (uuid)',
+    ),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (uuid)',
+    ),
+  );
+  static const VerificationMeta _creditCardIdMeta = const VerificationMeta(
+    'creditCardId',
+  );
+  @override
+  late final GeneratedColumn<String> creditCardId = GeneratedColumn<String>(
+    'credit_card_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES credit_cards (uuid)',
+    ),
+  );
+  static const VerificationMeta _documentKindMeta = const VerificationMeta(
+    'documentKind',
+  );
+  @override
+  late final GeneratedColumn<String> documentKind = GeneratedColumn<String>(
+    'document_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('other'),
+  );
+  static const VerificationMeta _formatMeta = const VerificationMeta('format');
+  @override
+  late final GeneratedColumn<String> format = GeneratedColumn<String>(
+    'format',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalFileNameMeta = const VerificationMeta(
+    'originalFileName',
+  );
+  @override
+  late final GeneratedColumn<String> originalFileName = GeneratedColumn<String>(
+    'original_file_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _storedPathMeta = const VerificationMeta(
+    'storedPath',
+  );
+  @override
+  late final GeneratedColumn<String> storedPath = GeneratedColumn<String>(
+    'stored_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mimeTypeMeta = const VerificationMeta(
+    'mimeType',
+  );
+  @override
+  late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
+    'mime_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageCountMeta = const VerificationMeta(
+    'pageCount',
+  );
+  @override
+  late final GeneratedColumn<int> pageCount = GeneratedColumn<int>(
+    'page_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _classificationConfidenceMeta =
+      const VerificationMeta('classificationConfidence');
+  @override
+  late final GeneratedColumn<int> classificationConfidence =
+      GeneratedColumn<int>(
+        'classification_confidence',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      );
+  static const VerificationMeta _issuerMeta = const VerificationMeta('issuer');
+  @override
+  late final GeneratedColumn<String> issuer = GeneratedColumn<String>(
+    'issuer',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statementPeriodStartMeta =
+      const VerificationMeta('statementPeriodStart');
+  @override
+  late final GeneratedColumn<DateTime> statementPeriodStart =
+      GeneratedColumn<DateTime>(
+        'statement_period_start',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _statementPeriodEndMeta =
+      const VerificationMeta('statementPeriodEnd');
+  @override
+  late final GeneratedColumn<DateTime> statementPeriodEnd =
+      GeneratedColumn<DateTime>(
+        'statement_period_end',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _passwordProtectedMeta = const VerificationMeta(
+    'passwordProtected',
+  );
+  @override
+  late final GeneratedColumn<bool> passwordProtected = GeneratedColumn<bool>(
+    'password_protected',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("password_protected" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _contentHashMeta = const VerificationMeta(
+    'contentHash',
+  );
+  @override
+  late final GeneratedColumn<String> contentHash = GeneratedColumn<String>(
+    'content_hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _csvMappingMeta = const VerificationMeta(
+    'csvMapping',
+  );
+  @override
+  late final GeneratedColumn<String> csvMapping = GeneratedColumn<String>(
+    'csv_mapping',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingCardTotalsMeta = const VerificationMeta(
+    'pendingCardTotals',
+  );
+  @override
+  late final GeneratedColumn<String> pendingCardTotals =
+      GeneratedColumn<String>(
+        'pending_card_totals',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _retentionExpiresAtMeta =
+      const VerificationMeta('retentionExpiresAt');
+  @override
+  late final GeneratedColumn<DateTime> retentionExpiresAt =
+      GeneratedColumn<DateTime>(
+        'retention_expires_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _failureReasonMeta = const VerificationMeta(
+    'failureReason',
+  );
+  @override
+  late final GeneratedColumn<String> failureReason = GeneratedColumn<String>(
+    'failure_reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    batchId,
+    accountId,
+    creditCardId,
+    documentKind,
+    format,
+    originalFileName,
+    storedPath,
+    mimeType,
+    pageCount,
+    classificationConfidence,
+    issuer,
+    statementPeriodStart,
+    statementPeriodEnd,
+    passwordProtected,
+    contentHash,
+    csvMapping,
+    pendingCardTotals,
+    retentionExpiresAt,
+    state,
+    failureReason,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_documents';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportDocument> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_batchIdMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    }
+    if (data.containsKey('credit_card_id')) {
+      context.handle(
+        _creditCardIdMeta,
+        creditCardId.isAcceptableOrUnknown(
+          data['credit_card_id']!,
+          _creditCardIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('document_kind')) {
+      context.handle(
+        _documentKindMeta,
+        documentKind.isAcceptableOrUnknown(
+          data['document_kind']!,
+          _documentKindMeta,
+        ),
+      );
+    }
+    if (data.containsKey('format')) {
+      context.handle(
+        _formatMeta,
+        format.isAcceptableOrUnknown(data['format']!, _formatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_formatMeta);
+    }
+    if (data.containsKey('original_file_name')) {
+      context.handle(
+        _originalFileNameMeta,
+        originalFileName.isAcceptableOrUnknown(
+          data['original_file_name']!,
+          _originalFileNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('stored_path')) {
+      context.handle(
+        _storedPathMeta,
+        storedPath.isAcceptableOrUnknown(data['stored_path']!, _storedPathMeta),
+      );
+    }
+    if (data.containsKey('mime_type')) {
+      context.handle(
+        _mimeTypeMeta,
+        mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta),
+      );
+    }
+    if (data.containsKey('page_count')) {
+      context.handle(
+        _pageCountMeta,
+        pageCount.isAcceptableOrUnknown(data['page_count']!, _pageCountMeta),
+      );
+    }
+    if (data.containsKey('classification_confidence')) {
+      context.handle(
+        _classificationConfidenceMeta,
+        classificationConfidence.isAcceptableOrUnknown(
+          data['classification_confidence']!,
+          _classificationConfidenceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('issuer')) {
+      context.handle(
+        _issuerMeta,
+        issuer.isAcceptableOrUnknown(data['issuer']!, _issuerMeta),
+      );
+    }
+    if (data.containsKey('statement_period_start')) {
+      context.handle(
+        _statementPeriodStartMeta,
+        statementPeriodStart.isAcceptableOrUnknown(
+          data['statement_period_start']!,
+          _statementPeriodStartMeta,
+        ),
+      );
+    }
+    if (data.containsKey('statement_period_end')) {
+      context.handle(
+        _statementPeriodEndMeta,
+        statementPeriodEnd.isAcceptableOrUnknown(
+          data['statement_period_end']!,
+          _statementPeriodEndMeta,
+        ),
+      );
+    }
+    if (data.containsKey('password_protected')) {
+      context.handle(
+        _passwordProtectedMeta,
+        passwordProtected.isAcceptableOrUnknown(
+          data['password_protected']!,
+          _passwordProtectedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('content_hash')) {
+      context.handle(
+        _contentHashMeta,
+        contentHash.isAcceptableOrUnknown(
+          data['content_hash']!,
+          _contentHashMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_contentHashMeta);
+    }
+    if (data.containsKey('csv_mapping')) {
+      context.handle(
+        _csvMappingMeta,
+        csvMapping.isAcceptableOrUnknown(data['csv_mapping']!, _csvMappingMeta),
+      );
+    }
+    if (data.containsKey('pending_card_totals')) {
+      context.handle(
+        _pendingCardTotalsMeta,
+        pendingCardTotals.isAcceptableOrUnknown(
+          data['pending_card_totals']!,
+          _pendingCardTotalsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('retention_expires_at')) {
+      context.handle(
+        _retentionExpiresAtMeta,
+        retentionExpiresAt.isAcceptableOrUnknown(
+          data['retention_expires_at']!,
+          _retentionExpiresAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('failure_reason')) {
+      context.handle(
+        _failureReasonMeta,
+        failureReason.isAcceptableOrUnknown(
+          data['failure_reason']!,
+          _failureReasonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportDocument map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportDocument(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      ),
+      creditCardId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}credit_card_id'],
+      ),
+      documentKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_kind'],
+      )!,
+      format: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}format'],
+      )!,
+      originalFileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_file_name'],
+      ),
+      storedPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stored_path'],
+      ),
+      mimeType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime_type'],
+      ),
+      pageCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}page_count'],
+      ),
+      classificationConfidence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}classification_confidence'],
+      )!,
+      issuer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issuer'],
+      ),
+      statementPeriodStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}statement_period_start'],
+      ),
+      statementPeriodEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}statement_period_end'],
+      ),
+      passwordProtected: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}password_protected'],
+      )!,
+      contentHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content_hash'],
+      )!,
+      csvMapping: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}csv_mapping'],
+      ),
+      pendingCardTotals: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_card_totals'],
+      ),
+      retentionExpiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}retention_expires_at'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      failureReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}failure_reason'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ImportDocumentsTable createAlias(String alias) {
+    return $ImportDocumentsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportDocument extends DataClass implements Insertable<ImportDocument> {
+  final int id;
+  final String uuid;
+  final String batchId;
+  final String? accountId;
+  final String? creditCardId;
+
+  /// `receipt`, `bank_statement`, `card_statement`, or `other`.
+  final String documentKind;
+
+  /// `image`, `pdf`, `csv`, or `text`.
+  final String format;
+  final String? originalFileName;
+
+  /// App-private staging path; null for text shares and once the file
+  /// was removed by retention.
+  final String? storedPath;
+  final String? mimeType;
+  final int? pageCount;
+
+  /// Classification confidence 0-100.
+  final int classificationConfidence;
+  final String? issuer;
+  final DateTime? statementPeriodStart;
+  final DateTime? statementPeriodEnd;
+
+  /// The password itself is never stored.
+  final bool passwordProtected;
+
+  /// SHA-256 of the content, for re-import detection.
+  final String contentHash;
+
+  /// Confirmed CSV column mapping (JSON), when the format is CSV.
+  final String? csvMapping;
+
+  /// Card-statement totals found in the document (JSON), held only until
+  /// the document is linked to a card; they then move to
+  /// `card_statements` and this is cleared.
+  final String? pendingCardTotals;
+  final DateTime? retentionExpiresAt;
+
+  /// `pending`, `extracted`, `needs_password`, `needs_mapping`, or
+  /// `failed`.
+  final String state;
+
+  /// User-facing reason; never contains document content.
+  final String? failureReason;
+  final DateTime createdAt;
+  const ImportDocument({
+    required this.id,
+    required this.uuid,
+    required this.batchId,
+    this.accountId,
+    this.creditCardId,
+    required this.documentKind,
+    required this.format,
+    this.originalFileName,
+    this.storedPath,
+    this.mimeType,
+    this.pageCount,
+    required this.classificationConfidence,
+    this.issuer,
+    this.statementPeriodStart,
+    this.statementPeriodEnd,
+    required this.passwordProtected,
+    required this.contentHash,
+    this.csvMapping,
+    this.pendingCardTotals,
+    this.retentionExpiresAt,
+    required this.state,
+    this.failureReason,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['batch_id'] = Variable<String>(batchId);
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<String>(accountId);
+    }
+    if (!nullToAbsent || creditCardId != null) {
+      map['credit_card_id'] = Variable<String>(creditCardId);
+    }
+    map['document_kind'] = Variable<String>(documentKind);
+    map['format'] = Variable<String>(format);
+    if (!nullToAbsent || originalFileName != null) {
+      map['original_file_name'] = Variable<String>(originalFileName);
+    }
+    if (!nullToAbsent || storedPath != null) {
+      map['stored_path'] = Variable<String>(storedPath);
+    }
+    if (!nullToAbsent || mimeType != null) {
+      map['mime_type'] = Variable<String>(mimeType);
+    }
+    if (!nullToAbsent || pageCount != null) {
+      map['page_count'] = Variable<int>(pageCount);
+    }
+    map['classification_confidence'] = Variable<int>(classificationConfidence);
+    if (!nullToAbsent || issuer != null) {
+      map['issuer'] = Variable<String>(issuer);
+    }
+    if (!nullToAbsent || statementPeriodStart != null) {
+      map['statement_period_start'] = Variable<DateTime>(statementPeriodStart);
+    }
+    if (!nullToAbsent || statementPeriodEnd != null) {
+      map['statement_period_end'] = Variable<DateTime>(statementPeriodEnd);
+    }
+    map['password_protected'] = Variable<bool>(passwordProtected);
+    map['content_hash'] = Variable<String>(contentHash);
+    if (!nullToAbsent || csvMapping != null) {
+      map['csv_mapping'] = Variable<String>(csvMapping);
+    }
+    if (!nullToAbsent || pendingCardTotals != null) {
+      map['pending_card_totals'] = Variable<String>(pendingCardTotals);
+    }
+    if (!nullToAbsent || retentionExpiresAt != null) {
+      map['retention_expires_at'] = Variable<DateTime>(retentionExpiresAt);
+    }
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || failureReason != null) {
+      map['failure_reason'] = Variable<String>(failureReason);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  ImportDocumentsCompanion toCompanion(bool nullToAbsent) {
+    return ImportDocumentsCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      batchId: Value(batchId),
+      accountId: accountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountId),
+      creditCardId: creditCardId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(creditCardId),
+      documentKind: Value(documentKind),
+      format: Value(format),
+      originalFileName: originalFileName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(originalFileName),
+      storedPath: storedPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storedPath),
+      mimeType: mimeType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mimeType),
+      pageCount: pageCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pageCount),
+      classificationConfidence: Value(classificationConfidence),
+      issuer: issuer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(issuer),
+      statementPeriodStart: statementPeriodStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(statementPeriodStart),
+      statementPeriodEnd: statementPeriodEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(statementPeriodEnd),
+      passwordProtected: Value(passwordProtected),
+      contentHash: Value(contentHash),
+      csvMapping: csvMapping == null && nullToAbsent
+          ? const Value.absent()
+          : Value(csvMapping),
+      pendingCardTotals: pendingCardTotals == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingCardTotals),
+      retentionExpiresAt: retentionExpiresAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(retentionExpiresAt),
+      state: Value(state),
+      failureReason: failureReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(failureReason),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ImportDocument.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportDocument(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      batchId: serializer.fromJson<String>(json['batchId']),
+      accountId: serializer.fromJson<String?>(json['accountId']),
+      creditCardId: serializer.fromJson<String?>(json['creditCardId']),
+      documentKind: serializer.fromJson<String>(json['documentKind']),
+      format: serializer.fromJson<String>(json['format']),
+      originalFileName: serializer.fromJson<String?>(json['originalFileName']),
+      storedPath: serializer.fromJson<String?>(json['storedPath']),
+      mimeType: serializer.fromJson<String?>(json['mimeType']),
+      pageCount: serializer.fromJson<int?>(json['pageCount']),
+      classificationConfidence: serializer.fromJson<int>(
+        json['classificationConfidence'],
+      ),
+      issuer: serializer.fromJson<String?>(json['issuer']),
+      statementPeriodStart: serializer.fromJson<DateTime?>(
+        json['statementPeriodStart'],
+      ),
+      statementPeriodEnd: serializer.fromJson<DateTime?>(
+        json['statementPeriodEnd'],
+      ),
+      passwordProtected: serializer.fromJson<bool>(json['passwordProtected']),
+      contentHash: serializer.fromJson<String>(json['contentHash']),
+      csvMapping: serializer.fromJson<String?>(json['csvMapping']),
+      pendingCardTotals: serializer.fromJson<String?>(
+        json['pendingCardTotals'],
+      ),
+      retentionExpiresAt: serializer.fromJson<DateTime?>(
+        json['retentionExpiresAt'],
+      ),
+      state: serializer.fromJson<String>(json['state']),
+      failureReason: serializer.fromJson<String?>(json['failureReason']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'batchId': serializer.toJson<String>(batchId),
+      'accountId': serializer.toJson<String?>(accountId),
+      'creditCardId': serializer.toJson<String?>(creditCardId),
+      'documentKind': serializer.toJson<String>(documentKind),
+      'format': serializer.toJson<String>(format),
+      'originalFileName': serializer.toJson<String?>(originalFileName),
+      'storedPath': serializer.toJson<String?>(storedPath),
+      'mimeType': serializer.toJson<String?>(mimeType),
+      'pageCount': serializer.toJson<int?>(pageCount),
+      'classificationConfidence': serializer.toJson<int>(
+        classificationConfidence,
+      ),
+      'issuer': serializer.toJson<String?>(issuer),
+      'statementPeriodStart': serializer.toJson<DateTime?>(
+        statementPeriodStart,
+      ),
+      'statementPeriodEnd': serializer.toJson<DateTime?>(statementPeriodEnd),
+      'passwordProtected': serializer.toJson<bool>(passwordProtected),
+      'contentHash': serializer.toJson<String>(contentHash),
+      'csvMapping': serializer.toJson<String?>(csvMapping),
+      'pendingCardTotals': serializer.toJson<String?>(pendingCardTotals),
+      'retentionExpiresAt': serializer.toJson<DateTime?>(retentionExpiresAt),
+      'state': serializer.toJson<String>(state),
+      'failureReason': serializer.toJson<String?>(failureReason),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  ImportDocument copyWith({
+    int? id,
+    String? uuid,
+    String? batchId,
+    Value<String?> accountId = const Value.absent(),
+    Value<String?> creditCardId = const Value.absent(),
+    String? documentKind,
+    String? format,
+    Value<String?> originalFileName = const Value.absent(),
+    Value<String?> storedPath = const Value.absent(),
+    Value<String?> mimeType = const Value.absent(),
+    Value<int?> pageCount = const Value.absent(),
+    int? classificationConfidence,
+    Value<String?> issuer = const Value.absent(),
+    Value<DateTime?> statementPeriodStart = const Value.absent(),
+    Value<DateTime?> statementPeriodEnd = const Value.absent(),
+    bool? passwordProtected,
+    String? contentHash,
+    Value<String?> csvMapping = const Value.absent(),
+    Value<String?> pendingCardTotals = const Value.absent(),
+    Value<DateTime?> retentionExpiresAt = const Value.absent(),
+    String? state,
+    Value<String?> failureReason = const Value.absent(),
+    DateTime? createdAt,
+  }) => ImportDocument(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    batchId: batchId ?? this.batchId,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    creditCardId: creditCardId.present ? creditCardId.value : this.creditCardId,
+    documentKind: documentKind ?? this.documentKind,
+    format: format ?? this.format,
+    originalFileName: originalFileName.present
+        ? originalFileName.value
+        : this.originalFileName,
+    storedPath: storedPath.present ? storedPath.value : this.storedPath,
+    mimeType: mimeType.present ? mimeType.value : this.mimeType,
+    pageCount: pageCount.present ? pageCount.value : this.pageCount,
+    classificationConfidence:
+        classificationConfidence ?? this.classificationConfidence,
+    issuer: issuer.present ? issuer.value : this.issuer,
+    statementPeriodStart: statementPeriodStart.present
+        ? statementPeriodStart.value
+        : this.statementPeriodStart,
+    statementPeriodEnd: statementPeriodEnd.present
+        ? statementPeriodEnd.value
+        : this.statementPeriodEnd,
+    passwordProtected: passwordProtected ?? this.passwordProtected,
+    contentHash: contentHash ?? this.contentHash,
+    csvMapping: csvMapping.present ? csvMapping.value : this.csvMapping,
+    pendingCardTotals: pendingCardTotals.present
+        ? pendingCardTotals.value
+        : this.pendingCardTotals,
+    retentionExpiresAt: retentionExpiresAt.present
+        ? retentionExpiresAt.value
+        : this.retentionExpiresAt,
+    state: state ?? this.state,
+    failureReason: failureReason.present
+        ? failureReason.value
+        : this.failureReason,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ImportDocument copyWithCompanion(ImportDocumentsCompanion data) {
+    return ImportDocument(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      creditCardId: data.creditCardId.present
+          ? data.creditCardId.value
+          : this.creditCardId,
+      documentKind: data.documentKind.present
+          ? data.documentKind.value
+          : this.documentKind,
+      format: data.format.present ? data.format.value : this.format,
+      originalFileName: data.originalFileName.present
+          ? data.originalFileName.value
+          : this.originalFileName,
+      storedPath: data.storedPath.present
+          ? data.storedPath.value
+          : this.storedPath,
+      mimeType: data.mimeType.present ? data.mimeType.value : this.mimeType,
+      pageCount: data.pageCount.present ? data.pageCount.value : this.pageCount,
+      classificationConfidence: data.classificationConfidence.present
+          ? data.classificationConfidence.value
+          : this.classificationConfidence,
+      issuer: data.issuer.present ? data.issuer.value : this.issuer,
+      statementPeriodStart: data.statementPeriodStart.present
+          ? data.statementPeriodStart.value
+          : this.statementPeriodStart,
+      statementPeriodEnd: data.statementPeriodEnd.present
+          ? data.statementPeriodEnd.value
+          : this.statementPeriodEnd,
+      passwordProtected: data.passwordProtected.present
+          ? data.passwordProtected.value
+          : this.passwordProtected,
+      contentHash: data.contentHash.present
+          ? data.contentHash.value
+          : this.contentHash,
+      csvMapping: data.csvMapping.present
+          ? data.csvMapping.value
+          : this.csvMapping,
+      pendingCardTotals: data.pendingCardTotals.present
+          ? data.pendingCardTotals.value
+          : this.pendingCardTotals,
+      retentionExpiresAt: data.retentionExpiresAt.present
+          ? data.retentionExpiresAt.value
+          : this.retentionExpiresAt,
+      state: data.state.present ? data.state.value : this.state,
+      failureReason: data.failureReason.present
+          ? data.failureReason.value
+          : this.failureReason,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportDocument(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('batchId: $batchId, ')
+          ..write('accountId: $accountId, ')
+          ..write('creditCardId: $creditCardId, ')
+          ..write('documentKind: $documentKind, ')
+          ..write('format: $format, ')
+          ..write('originalFileName: $originalFileName, ')
+          ..write('storedPath: $storedPath, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('pageCount: $pageCount, ')
+          ..write('classificationConfidence: $classificationConfidence, ')
+          ..write('issuer: $issuer, ')
+          ..write('statementPeriodStart: $statementPeriodStart, ')
+          ..write('statementPeriodEnd: $statementPeriodEnd, ')
+          ..write('passwordProtected: $passwordProtected, ')
+          ..write('contentHash: $contentHash, ')
+          ..write('csvMapping: $csvMapping, ')
+          ..write('pendingCardTotals: $pendingCardTotals, ')
+          ..write('retentionExpiresAt: $retentionExpiresAt, ')
+          ..write('state: $state, ')
+          ..write('failureReason: $failureReason, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    uuid,
+    batchId,
+    accountId,
+    creditCardId,
+    documentKind,
+    format,
+    originalFileName,
+    storedPath,
+    mimeType,
+    pageCount,
+    classificationConfidence,
+    issuer,
+    statementPeriodStart,
+    statementPeriodEnd,
+    passwordProtected,
+    contentHash,
+    csvMapping,
+    pendingCardTotals,
+    retentionExpiresAt,
+    state,
+    failureReason,
+    createdAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportDocument &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.batchId == this.batchId &&
+          other.accountId == this.accountId &&
+          other.creditCardId == this.creditCardId &&
+          other.documentKind == this.documentKind &&
+          other.format == this.format &&
+          other.originalFileName == this.originalFileName &&
+          other.storedPath == this.storedPath &&
+          other.mimeType == this.mimeType &&
+          other.pageCount == this.pageCount &&
+          other.classificationConfidence == this.classificationConfidence &&
+          other.issuer == this.issuer &&
+          other.statementPeriodStart == this.statementPeriodStart &&
+          other.statementPeriodEnd == this.statementPeriodEnd &&
+          other.passwordProtected == this.passwordProtected &&
+          other.contentHash == this.contentHash &&
+          other.csvMapping == this.csvMapping &&
+          other.pendingCardTotals == this.pendingCardTotals &&
+          other.retentionExpiresAt == this.retentionExpiresAt &&
+          other.state == this.state &&
+          other.failureReason == this.failureReason &&
+          other.createdAt == this.createdAt);
+}
+
+class ImportDocumentsCompanion extends UpdateCompanion<ImportDocument> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> batchId;
+  final Value<String?> accountId;
+  final Value<String?> creditCardId;
+  final Value<String> documentKind;
+  final Value<String> format;
+  final Value<String?> originalFileName;
+  final Value<String?> storedPath;
+  final Value<String?> mimeType;
+  final Value<int?> pageCount;
+  final Value<int> classificationConfidence;
+  final Value<String?> issuer;
+  final Value<DateTime?> statementPeriodStart;
+  final Value<DateTime?> statementPeriodEnd;
+  final Value<bool> passwordProtected;
+  final Value<String> contentHash;
+  final Value<String?> csvMapping;
+  final Value<String?> pendingCardTotals;
+  final Value<DateTime?> retentionExpiresAt;
+  final Value<String> state;
+  final Value<String?> failureReason;
+  final Value<DateTime> createdAt;
+  const ImportDocumentsCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.batchId = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.creditCardId = const Value.absent(),
+    this.documentKind = const Value.absent(),
+    this.format = const Value.absent(),
+    this.originalFileName = const Value.absent(),
+    this.storedPath = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.pageCount = const Value.absent(),
+    this.classificationConfidence = const Value.absent(),
+    this.issuer = const Value.absent(),
+    this.statementPeriodStart = const Value.absent(),
+    this.statementPeriodEnd = const Value.absent(),
+    this.passwordProtected = const Value.absent(),
+    this.contentHash = const Value.absent(),
+    this.csvMapping = const Value.absent(),
+    this.pendingCardTotals = const Value.absent(),
+    this.retentionExpiresAt = const Value.absent(),
+    this.state = const Value.absent(),
+    this.failureReason = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  ImportDocumentsCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    required String batchId,
+    this.accountId = const Value.absent(),
+    this.creditCardId = const Value.absent(),
+    this.documentKind = const Value.absent(),
+    required String format,
+    this.originalFileName = const Value.absent(),
+    this.storedPath = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.pageCount = const Value.absent(),
+    this.classificationConfidence = const Value.absent(),
+    this.issuer = const Value.absent(),
+    this.statementPeriodStart = const Value.absent(),
+    this.statementPeriodEnd = const Value.absent(),
+    this.passwordProtected = const Value.absent(),
+    required String contentHash,
+    this.csvMapping = const Value.absent(),
+    this.pendingCardTotals = const Value.absent(),
+    this.retentionExpiresAt = const Value.absent(),
+    this.state = const Value.absent(),
+    this.failureReason = const Value.absent(),
+    required DateTime createdAt,
+  }) : uuid = Value(uuid),
+       batchId = Value(batchId),
+       format = Value(format),
+       contentHash = Value(contentHash),
+       createdAt = Value(createdAt);
+  static Insertable<ImportDocument> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? batchId,
+    Expression<String>? accountId,
+    Expression<String>? creditCardId,
+    Expression<String>? documentKind,
+    Expression<String>? format,
+    Expression<String>? originalFileName,
+    Expression<String>? storedPath,
+    Expression<String>? mimeType,
+    Expression<int>? pageCount,
+    Expression<int>? classificationConfidence,
+    Expression<String>? issuer,
+    Expression<DateTime>? statementPeriodStart,
+    Expression<DateTime>? statementPeriodEnd,
+    Expression<bool>? passwordProtected,
+    Expression<String>? contentHash,
+    Expression<String>? csvMapping,
+    Expression<String>? pendingCardTotals,
+    Expression<DateTime>? retentionExpiresAt,
+    Expression<String>? state,
+    Expression<String>? failureReason,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (batchId != null) 'batch_id': batchId,
+      if (accountId != null) 'account_id': accountId,
+      if (creditCardId != null) 'credit_card_id': creditCardId,
+      if (documentKind != null) 'document_kind': documentKind,
+      if (format != null) 'format': format,
+      if (originalFileName != null) 'original_file_name': originalFileName,
+      if (storedPath != null) 'stored_path': storedPath,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (pageCount != null) 'page_count': pageCount,
+      if (classificationConfidence != null)
+        'classification_confidence': classificationConfidence,
+      if (issuer != null) 'issuer': issuer,
+      if (statementPeriodStart != null)
+        'statement_period_start': statementPeriodStart,
+      if (statementPeriodEnd != null)
+        'statement_period_end': statementPeriodEnd,
+      if (passwordProtected != null) 'password_protected': passwordProtected,
+      if (contentHash != null) 'content_hash': contentHash,
+      if (csvMapping != null) 'csv_mapping': csvMapping,
+      if (pendingCardTotals != null) 'pending_card_totals': pendingCardTotals,
+      if (retentionExpiresAt != null)
+        'retention_expires_at': retentionExpiresAt,
+      if (state != null) 'state': state,
+      if (failureReason != null) 'failure_reason': failureReason,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  ImportDocumentsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? batchId,
+    Value<String?>? accountId,
+    Value<String?>? creditCardId,
+    Value<String>? documentKind,
+    Value<String>? format,
+    Value<String?>? originalFileName,
+    Value<String?>? storedPath,
+    Value<String?>? mimeType,
+    Value<int?>? pageCount,
+    Value<int>? classificationConfidence,
+    Value<String?>? issuer,
+    Value<DateTime?>? statementPeriodStart,
+    Value<DateTime?>? statementPeriodEnd,
+    Value<bool>? passwordProtected,
+    Value<String>? contentHash,
+    Value<String?>? csvMapping,
+    Value<String?>? pendingCardTotals,
+    Value<DateTime?>? retentionExpiresAt,
+    Value<String>? state,
+    Value<String?>? failureReason,
+    Value<DateTime>? createdAt,
+  }) {
+    return ImportDocumentsCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      batchId: batchId ?? this.batchId,
+      accountId: accountId ?? this.accountId,
+      creditCardId: creditCardId ?? this.creditCardId,
+      documentKind: documentKind ?? this.documentKind,
+      format: format ?? this.format,
+      originalFileName: originalFileName ?? this.originalFileName,
+      storedPath: storedPath ?? this.storedPath,
+      mimeType: mimeType ?? this.mimeType,
+      pageCount: pageCount ?? this.pageCount,
+      classificationConfidence:
+          classificationConfidence ?? this.classificationConfidence,
+      issuer: issuer ?? this.issuer,
+      statementPeriodStart: statementPeriodStart ?? this.statementPeriodStart,
+      statementPeriodEnd: statementPeriodEnd ?? this.statementPeriodEnd,
+      passwordProtected: passwordProtected ?? this.passwordProtected,
+      contentHash: contentHash ?? this.contentHash,
+      csvMapping: csvMapping ?? this.csvMapping,
+      pendingCardTotals: pendingCardTotals ?? this.pendingCardTotals,
+      retentionExpiresAt: retentionExpiresAt ?? this.retentionExpiresAt,
+      state: state ?? this.state,
+      failureReason: failureReason ?? this.failureReason,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (creditCardId.present) {
+      map['credit_card_id'] = Variable<String>(creditCardId.value);
+    }
+    if (documentKind.present) {
+      map['document_kind'] = Variable<String>(documentKind.value);
+    }
+    if (format.present) {
+      map['format'] = Variable<String>(format.value);
+    }
+    if (originalFileName.present) {
+      map['original_file_name'] = Variable<String>(originalFileName.value);
+    }
+    if (storedPath.present) {
+      map['stored_path'] = Variable<String>(storedPath.value);
+    }
+    if (mimeType.present) {
+      map['mime_type'] = Variable<String>(mimeType.value);
+    }
+    if (pageCount.present) {
+      map['page_count'] = Variable<int>(pageCount.value);
+    }
+    if (classificationConfidence.present) {
+      map['classification_confidence'] = Variable<int>(
+        classificationConfidence.value,
+      );
+    }
+    if (issuer.present) {
+      map['issuer'] = Variable<String>(issuer.value);
+    }
+    if (statementPeriodStart.present) {
+      map['statement_period_start'] = Variable<DateTime>(
+        statementPeriodStart.value,
+      );
+    }
+    if (statementPeriodEnd.present) {
+      map['statement_period_end'] = Variable<DateTime>(
+        statementPeriodEnd.value,
+      );
+    }
+    if (passwordProtected.present) {
+      map['password_protected'] = Variable<bool>(passwordProtected.value);
+    }
+    if (contentHash.present) {
+      map['content_hash'] = Variable<String>(contentHash.value);
+    }
+    if (csvMapping.present) {
+      map['csv_mapping'] = Variable<String>(csvMapping.value);
+    }
+    if (pendingCardTotals.present) {
+      map['pending_card_totals'] = Variable<String>(pendingCardTotals.value);
+    }
+    if (retentionExpiresAt.present) {
+      map['retention_expires_at'] = Variable<DateTime>(
+        retentionExpiresAt.value,
+      );
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (failureReason.present) {
+      map['failure_reason'] = Variable<String>(failureReason.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportDocumentsCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('batchId: $batchId, ')
+          ..write('accountId: $accountId, ')
+          ..write('creditCardId: $creditCardId, ')
+          ..write('documentKind: $documentKind, ')
+          ..write('format: $format, ')
+          ..write('originalFileName: $originalFileName, ')
+          ..write('storedPath: $storedPath, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('pageCount: $pageCount, ')
+          ..write('classificationConfidence: $classificationConfidence, ')
+          ..write('issuer: $issuer, ')
+          ..write('statementPeriodStart: $statementPeriodStart, ')
+          ..write('statementPeriodEnd: $statementPeriodEnd, ')
+          ..write('passwordProtected: $passwordProtected, ')
+          ..write('contentHash: $contentHash, ')
+          ..write('csvMapping: $csvMapping, ')
+          ..write('pendingCardTotals: $pendingCardTotals, ')
+          ..write('retentionExpiresAt: $retentionExpiresAt, ')
+          ..write('state: $state, ')
+          ..write('failureReason: $failureReason, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExtractionCandidatesTable extends ExtractionCandidates
+    with TableInfo<$ExtractionCandidatesTable, ExtractionCandidate> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExtractionCandidatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _documentIdMeta = const VerificationMeta(
+    'documentId',
+  );
+  @override
+  late final GeneratedColumn<String> documentId = GeneratedColumn<String>(
+    'document_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES import_documents (uuid)',
+    ),
+  );
+  static const VerificationMeta _lineIndexMeta = const VerificationMeta(
+    'lineIndex',
+  );
+  @override
+  late final GeneratedColumn<int> lineIndex = GeneratedColumn<int>(
+    'line_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _occurredAtMeta = const VerificationMeta(
+    'occurredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> occurredAt = GeneratedColumn<DateTime>(
+    'occurred_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _merchantMeta = const VerificationMeta(
+    'merchant',
+  );
+  @override
+  late final GeneratedColumn<String> merchant = GeneratedColumn<String>(
+    'merchant',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMinorUnitsMeta = const VerificationMeta(
+    'amountMinorUnits',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinorUnits = GeneratedColumn<int>(
+    'amount_minor_units',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _directionMeta = const VerificationMeta(
+    'direction',
+  );
+  @override
+  late final GeneratedColumn<String> direction = GeneratedColumn<String>(
+    'direction',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('debit'),
+  );
+  static const VerificationMeta _rawAmountTextMeta = const VerificationMeta(
+    'rawAmountText',
+  );
+  @override
+  late final GeneratedColumn<String> rawAmountText = GeneratedColumn<String>(
+    'raw_amount_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _referenceMeta = const VerificationMeta(
+    'reference',
+  );
+  @override
+  late final GeneratedColumn<String> reference = GeneratedColumn<String>(
+    'reference',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _channelMeta = const VerificationMeta(
+    'channel',
+  );
+  @override
+  late final GeneratedColumn<String> channel = GeneratedColumn<String>(
+    'channel',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _runningBalanceMinorUnitsMeta =
+      const VerificationMeta('runningBalanceMinorUnits');
+  @override
+  late final GeneratedColumn<int> runningBalanceMinorUnits =
+      GeneratedColumn<int>(
+        'running_balance_minor_units',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _fieldMetaMeta = const VerificationMeta(
+    'fieldMeta',
+  );
+  @override
+  late final GeneratedColumn<String> fieldMeta = GeneratedColumn<String>(
+    'field_meta',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _entryKindMeta = const VerificationMeta(
+    'entryKind',
+  );
+  @override
+  late final GeneratedColumn<String> entryKind = GeneratedColumn<String>(
+    'entry_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('expense'),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (uuid)',
+    ),
+  );
+  static const VerificationMeta _counterAccountIdMeta = const VerificationMeta(
+    'counterAccountId',
+  );
+  @override
+  late final GeneratedColumn<String> counterAccountId = GeneratedColumn<String>(
+    'counter_account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (uuid)',
+    ),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES categories (category_id)',
+    ),
+  );
+  static const VerificationMeta _matchedTransactionIdMeta =
+      const VerificationMeta('matchedTransactionId');
+  @override
+  late final GeneratedColumn<String> matchedTransactionId =
+      GeneratedColumn<String>(
+        'matched_transaction_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES financial_transactions (uuid)',
+        ),
+      );
+  static const VerificationMeta _duplicateScoreMeta = const VerificationMeta(
+    'duplicateScore',
+  );
+  @override
+  late final GeneratedColumn<int> duplicateScore = GeneratedColumn<int>(
+    'duplicate_score',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _duplicateReasonMeta = const VerificationMeta(
+    'duplicateReason',
+  );
+  @override
+  late final GeneratedColumn<String> duplicateReason = GeneratedColumn<String>(
+    'duplicate_reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _confirmedTransactionIdMeta =
+      const VerificationMeta('confirmedTransactionId');
+  @override
+  late final GeneratedColumn<String> confirmedTransactionId =
+      GeneratedColumn<String>(
+        'confirmed_transaction_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'UNIQUE REFERENCES financial_transactions (uuid)',
+        ),
+      );
+  static const VerificationMeta _reviewedAtMeta = const VerificationMeta(
+    'reviewedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> reviewedAt = GeneratedColumn<DateTime>(
+    'reviewed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    documentId,
+    lineIndex,
+    occurredAt,
+    description,
+    merchant,
+    amountMinorUnits,
+    direction,
+    rawAmountText,
+    reference,
+    channel,
+    runningBalanceMinorUnits,
+    fieldMeta,
+    entryKind,
+    accountId,
+    counterAccountId,
+    categoryId,
+    matchedTransactionId,
+    duplicateScore,
+    duplicateReason,
+    state,
+    confirmedTransactionId,
+    reviewedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'extraction_candidates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExtractionCandidate> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('document_id')) {
+      context.handle(
+        _documentIdMeta,
+        documentId.isAcceptableOrUnknown(data['document_id']!, _documentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_documentIdMeta);
+    }
+    if (data.containsKey('line_index')) {
+      context.handle(
+        _lineIndexMeta,
+        lineIndex.isAcceptableOrUnknown(data['line_index']!, _lineIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lineIndexMeta);
+    }
+    if (data.containsKey('occurred_at')) {
+      context.handle(
+        _occurredAtMeta,
+        occurredAt.isAcceptableOrUnknown(data['occurred_at']!, _occurredAtMeta),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('merchant')) {
+      context.handle(
+        _merchantMeta,
+        merchant.isAcceptableOrUnknown(data['merchant']!, _merchantMeta),
+      );
+    }
+    if (data.containsKey('amount_minor_units')) {
+      context.handle(
+        _amountMinorUnitsMeta,
+        amountMinorUnits.isAcceptableOrUnknown(
+          data['amount_minor_units']!,
+          _amountMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('direction')) {
+      context.handle(
+        _directionMeta,
+        direction.isAcceptableOrUnknown(data['direction']!, _directionMeta),
+      );
+    }
+    if (data.containsKey('raw_amount_text')) {
+      context.handle(
+        _rawAmountTextMeta,
+        rawAmountText.isAcceptableOrUnknown(
+          data['raw_amount_text']!,
+          _rawAmountTextMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reference')) {
+      context.handle(
+        _referenceMeta,
+        reference.isAcceptableOrUnknown(data['reference']!, _referenceMeta),
+      );
+    }
+    if (data.containsKey('channel')) {
+      context.handle(
+        _channelMeta,
+        channel.isAcceptableOrUnknown(data['channel']!, _channelMeta),
+      );
+    }
+    if (data.containsKey('running_balance_minor_units')) {
+      context.handle(
+        _runningBalanceMinorUnitsMeta,
+        runningBalanceMinorUnits.isAcceptableOrUnknown(
+          data['running_balance_minor_units']!,
+          _runningBalanceMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('field_meta')) {
+      context.handle(
+        _fieldMetaMeta,
+        fieldMeta.isAcceptableOrUnknown(data['field_meta']!, _fieldMetaMeta),
+      );
+    }
+    if (data.containsKey('entry_kind')) {
+      context.handle(
+        _entryKindMeta,
+        entryKind.isAcceptableOrUnknown(data['entry_kind']!, _entryKindMeta),
+      );
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    }
+    if (data.containsKey('counter_account_id')) {
+      context.handle(
+        _counterAccountIdMeta,
+        counterAccountId.isAcceptableOrUnknown(
+          data['counter_account_id']!,
+          _counterAccountIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    }
+    if (data.containsKey('matched_transaction_id')) {
+      context.handle(
+        _matchedTransactionIdMeta,
+        matchedTransactionId.isAcceptableOrUnknown(
+          data['matched_transaction_id']!,
+          _matchedTransactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duplicate_score')) {
+      context.handle(
+        _duplicateScoreMeta,
+        duplicateScore.isAcceptableOrUnknown(
+          data['duplicate_score']!,
+          _duplicateScoreMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duplicate_reason')) {
+      context.handle(
+        _duplicateReasonMeta,
+        duplicateReason.isAcceptableOrUnknown(
+          data['duplicate_reason']!,
+          _duplicateReasonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('confirmed_transaction_id')) {
+      context.handle(
+        _confirmedTransactionIdMeta,
+        confirmedTransactionId.isAcceptableOrUnknown(
+          data['confirmed_transaction_id']!,
+          _confirmedTransactionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reviewed_at')) {
+      context.handle(
+        _reviewedAtMeta,
+        reviewedAt.isAcceptableOrUnknown(data['reviewed_at']!, _reviewedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExtractionCandidate map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExtractionCandidate(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      documentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_id'],
+      )!,
+      lineIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}line_index'],
+      )!,
+      occurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}occurred_at'],
+      ),
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      merchant: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}merchant'],
+      ),
+      amountMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor_units'],
+      ),
+      direction: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}direction'],
+      )!,
+      rawAmountText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}raw_amount_text'],
+      ),
+      reference: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reference'],
+      ),
+      channel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}channel'],
+      ),
+      runningBalanceMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}running_balance_minor_units'],
+      ),
+      fieldMeta: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}field_meta'],
+      )!,
+      entryKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_kind'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      ),
+      counterAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}counter_account_id'],
+      ),
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      ),
+      matchedTransactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}matched_transaction_id'],
+      ),
+      duplicateScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duplicate_score'],
+      ),
+      duplicateReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}duplicate_reason'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      confirmedTransactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}confirmed_transaction_id'],
+      ),
+      reviewedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}reviewed_at'],
+      ),
+    );
+  }
+
+  @override
+  $ExtractionCandidatesTable createAlias(String alias) {
+    return $ExtractionCandidatesTable(attachedDatabase, alias);
+  }
+}
+
+class ExtractionCandidate extends DataClass
+    implements Insertable<ExtractionCandidate> {
+  final int id;
+  final String uuid;
+  final String documentId;
+  final int lineIndex;
+  final DateTime? occurredAt;
+  final String? description;
+  final String? merchant;
+
+  /// Always positive; [direction] gives the sign.
+  final int? amountMinorUnits;
+
+  /// `debit` (money out of the account) or `credit` (money in).
+  final String direction;
+
+  /// The amount text as found, kept for audit.
+  final String? rawAmountText;
+  final String? reference;
+  final String? channel;
+  final int? runningBalanceMinorUnits;
+
+  /// Per-field confidence (0-100) and source (`extracted`, `corrected`,
+  /// `inferred`) as JSON: {"amount": {"c": 90, "s": "extracted"}, ...}.
+  final String fieldMeta;
+
+  /// `expense`, `income`, or `transfer` when confirmed.
+  final String entryKind;
+  final String? accountId;
+
+  /// The other account of a transfer.
+  final String? counterAccountId;
+  final String? categoryId;
+  final String? matchedTransactionId;
+  final int? duplicateScore;
+  final String? duplicateReason;
+
+  /// `pending`, `confirmed`, `duplicate_skipped`, `discarded`, or
+  /// `undone` (confirmed, then its transaction was deleted by undo).
+  final String state;
+  final String? confirmedTransactionId;
+  final DateTime? reviewedAt;
+  const ExtractionCandidate({
+    required this.id,
+    required this.uuid,
+    required this.documentId,
+    required this.lineIndex,
+    this.occurredAt,
+    this.description,
+    this.merchant,
+    this.amountMinorUnits,
+    required this.direction,
+    this.rawAmountText,
+    this.reference,
+    this.channel,
+    this.runningBalanceMinorUnits,
+    required this.fieldMeta,
+    required this.entryKind,
+    this.accountId,
+    this.counterAccountId,
+    this.categoryId,
+    this.matchedTransactionId,
+    this.duplicateScore,
+    this.duplicateReason,
+    required this.state,
+    this.confirmedTransactionId,
+    this.reviewedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['document_id'] = Variable<String>(documentId);
+    map['line_index'] = Variable<int>(lineIndex);
+    if (!nullToAbsent || occurredAt != null) {
+      map['occurred_at'] = Variable<DateTime>(occurredAt);
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    if (!nullToAbsent || merchant != null) {
+      map['merchant'] = Variable<String>(merchant);
+    }
+    if (!nullToAbsent || amountMinorUnits != null) {
+      map['amount_minor_units'] = Variable<int>(amountMinorUnits);
+    }
+    map['direction'] = Variable<String>(direction);
+    if (!nullToAbsent || rawAmountText != null) {
+      map['raw_amount_text'] = Variable<String>(rawAmountText);
+    }
+    if (!nullToAbsent || reference != null) {
+      map['reference'] = Variable<String>(reference);
+    }
+    if (!nullToAbsent || channel != null) {
+      map['channel'] = Variable<String>(channel);
+    }
+    if (!nullToAbsent || runningBalanceMinorUnits != null) {
+      map['running_balance_minor_units'] = Variable<int>(
+        runningBalanceMinorUnits,
+      );
+    }
+    map['field_meta'] = Variable<String>(fieldMeta);
+    map['entry_kind'] = Variable<String>(entryKind);
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<String>(accountId);
+    }
+    if (!nullToAbsent || counterAccountId != null) {
+      map['counter_account_id'] = Variable<String>(counterAccountId);
+    }
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String>(categoryId);
+    }
+    if (!nullToAbsent || matchedTransactionId != null) {
+      map['matched_transaction_id'] = Variable<String>(matchedTransactionId);
+    }
+    if (!nullToAbsent || duplicateScore != null) {
+      map['duplicate_score'] = Variable<int>(duplicateScore);
+    }
+    if (!nullToAbsent || duplicateReason != null) {
+      map['duplicate_reason'] = Variable<String>(duplicateReason);
+    }
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || confirmedTransactionId != null) {
+      map['confirmed_transaction_id'] = Variable<String>(
+        confirmedTransactionId,
+      );
+    }
+    if (!nullToAbsent || reviewedAt != null) {
+      map['reviewed_at'] = Variable<DateTime>(reviewedAt);
+    }
+    return map;
+  }
+
+  ExtractionCandidatesCompanion toCompanion(bool nullToAbsent) {
+    return ExtractionCandidatesCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      documentId: Value(documentId),
+      lineIndex: Value(lineIndex),
+      occurredAt: occurredAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(occurredAt),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      merchant: merchant == null && nullToAbsent
+          ? const Value.absent()
+          : Value(merchant),
+      amountMinorUnits: amountMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amountMinorUnits),
+      direction: Value(direction),
+      rawAmountText: rawAmountText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rawAmountText),
+      reference: reference == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reference),
+      channel: channel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(channel),
+      runningBalanceMinorUnits: runningBalanceMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(runningBalanceMinorUnits),
+      fieldMeta: Value(fieldMeta),
+      entryKind: Value(entryKind),
+      accountId: accountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountId),
+      counterAccountId: counterAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(counterAccountId),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      matchedTransactionId: matchedTransactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(matchedTransactionId),
+      duplicateScore: duplicateScore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(duplicateScore),
+      duplicateReason: duplicateReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(duplicateReason),
+      state: Value(state),
+      confirmedTransactionId: confirmedTransactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(confirmedTransactionId),
+      reviewedAt: reviewedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reviewedAt),
+    );
+  }
+
+  factory ExtractionCandidate.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExtractionCandidate(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      documentId: serializer.fromJson<String>(json['documentId']),
+      lineIndex: serializer.fromJson<int>(json['lineIndex']),
+      occurredAt: serializer.fromJson<DateTime?>(json['occurredAt']),
+      description: serializer.fromJson<String?>(json['description']),
+      merchant: serializer.fromJson<String?>(json['merchant']),
+      amountMinorUnits: serializer.fromJson<int?>(json['amountMinorUnits']),
+      direction: serializer.fromJson<String>(json['direction']),
+      rawAmountText: serializer.fromJson<String?>(json['rawAmountText']),
+      reference: serializer.fromJson<String?>(json['reference']),
+      channel: serializer.fromJson<String?>(json['channel']),
+      runningBalanceMinorUnits: serializer.fromJson<int?>(
+        json['runningBalanceMinorUnits'],
+      ),
+      fieldMeta: serializer.fromJson<String>(json['fieldMeta']),
+      entryKind: serializer.fromJson<String>(json['entryKind']),
+      accountId: serializer.fromJson<String?>(json['accountId']),
+      counterAccountId: serializer.fromJson<String?>(json['counterAccountId']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      matchedTransactionId: serializer.fromJson<String?>(
+        json['matchedTransactionId'],
+      ),
+      duplicateScore: serializer.fromJson<int?>(json['duplicateScore']),
+      duplicateReason: serializer.fromJson<String?>(json['duplicateReason']),
+      state: serializer.fromJson<String>(json['state']),
+      confirmedTransactionId: serializer.fromJson<String?>(
+        json['confirmedTransactionId'],
+      ),
+      reviewedAt: serializer.fromJson<DateTime?>(json['reviewedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'documentId': serializer.toJson<String>(documentId),
+      'lineIndex': serializer.toJson<int>(lineIndex),
+      'occurredAt': serializer.toJson<DateTime?>(occurredAt),
+      'description': serializer.toJson<String?>(description),
+      'merchant': serializer.toJson<String?>(merchant),
+      'amountMinorUnits': serializer.toJson<int?>(amountMinorUnits),
+      'direction': serializer.toJson<String>(direction),
+      'rawAmountText': serializer.toJson<String?>(rawAmountText),
+      'reference': serializer.toJson<String?>(reference),
+      'channel': serializer.toJson<String?>(channel),
+      'runningBalanceMinorUnits': serializer.toJson<int?>(
+        runningBalanceMinorUnits,
+      ),
+      'fieldMeta': serializer.toJson<String>(fieldMeta),
+      'entryKind': serializer.toJson<String>(entryKind),
+      'accountId': serializer.toJson<String?>(accountId),
+      'counterAccountId': serializer.toJson<String?>(counterAccountId),
+      'categoryId': serializer.toJson<String?>(categoryId),
+      'matchedTransactionId': serializer.toJson<String?>(matchedTransactionId),
+      'duplicateScore': serializer.toJson<int?>(duplicateScore),
+      'duplicateReason': serializer.toJson<String?>(duplicateReason),
+      'state': serializer.toJson<String>(state),
+      'confirmedTransactionId': serializer.toJson<String?>(
+        confirmedTransactionId,
+      ),
+      'reviewedAt': serializer.toJson<DateTime?>(reviewedAt),
+    };
+  }
+
+  ExtractionCandidate copyWith({
+    int? id,
+    String? uuid,
+    String? documentId,
+    int? lineIndex,
+    Value<DateTime?> occurredAt = const Value.absent(),
+    Value<String?> description = const Value.absent(),
+    Value<String?> merchant = const Value.absent(),
+    Value<int?> amountMinorUnits = const Value.absent(),
+    String? direction,
+    Value<String?> rawAmountText = const Value.absent(),
+    Value<String?> reference = const Value.absent(),
+    Value<String?> channel = const Value.absent(),
+    Value<int?> runningBalanceMinorUnits = const Value.absent(),
+    String? fieldMeta,
+    String? entryKind,
+    Value<String?> accountId = const Value.absent(),
+    Value<String?> counterAccountId = const Value.absent(),
+    Value<String?> categoryId = const Value.absent(),
+    Value<String?> matchedTransactionId = const Value.absent(),
+    Value<int?> duplicateScore = const Value.absent(),
+    Value<String?> duplicateReason = const Value.absent(),
+    String? state,
+    Value<String?> confirmedTransactionId = const Value.absent(),
+    Value<DateTime?> reviewedAt = const Value.absent(),
+  }) => ExtractionCandidate(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    documentId: documentId ?? this.documentId,
+    lineIndex: lineIndex ?? this.lineIndex,
+    occurredAt: occurredAt.present ? occurredAt.value : this.occurredAt,
+    description: description.present ? description.value : this.description,
+    merchant: merchant.present ? merchant.value : this.merchant,
+    amountMinorUnits: amountMinorUnits.present
+        ? amountMinorUnits.value
+        : this.amountMinorUnits,
+    direction: direction ?? this.direction,
+    rawAmountText: rawAmountText.present
+        ? rawAmountText.value
+        : this.rawAmountText,
+    reference: reference.present ? reference.value : this.reference,
+    channel: channel.present ? channel.value : this.channel,
+    runningBalanceMinorUnits: runningBalanceMinorUnits.present
+        ? runningBalanceMinorUnits.value
+        : this.runningBalanceMinorUnits,
+    fieldMeta: fieldMeta ?? this.fieldMeta,
+    entryKind: entryKind ?? this.entryKind,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    counterAccountId: counterAccountId.present
+        ? counterAccountId.value
+        : this.counterAccountId,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
+    matchedTransactionId: matchedTransactionId.present
+        ? matchedTransactionId.value
+        : this.matchedTransactionId,
+    duplicateScore: duplicateScore.present
+        ? duplicateScore.value
+        : this.duplicateScore,
+    duplicateReason: duplicateReason.present
+        ? duplicateReason.value
+        : this.duplicateReason,
+    state: state ?? this.state,
+    confirmedTransactionId: confirmedTransactionId.present
+        ? confirmedTransactionId.value
+        : this.confirmedTransactionId,
+    reviewedAt: reviewedAt.present ? reviewedAt.value : this.reviewedAt,
+  );
+  ExtractionCandidate copyWithCompanion(ExtractionCandidatesCompanion data) {
+    return ExtractionCandidate(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      documentId: data.documentId.present
+          ? data.documentId.value
+          : this.documentId,
+      lineIndex: data.lineIndex.present ? data.lineIndex.value : this.lineIndex,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      merchant: data.merchant.present ? data.merchant.value : this.merchant,
+      amountMinorUnits: data.amountMinorUnits.present
+          ? data.amountMinorUnits.value
+          : this.amountMinorUnits,
+      direction: data.direction.present ? data.direction.value : this.direction,
+      rawAmountText: data.rawAmountText.present
+          ? data.rawAmountText.value
+          : this.rawAmountText,
+      reference: data.reference.present ? data.reference.value : this.reference,
+      channel: data.channel.present ? data.channel.value : this.channel,
+      runningBalanceMinorUnits: data.runningBalanceMinorUnits.present
+          ? data.runningBalanceMinorUnits.value
+          : this.runningBalanceMinorUnits,
+      fieldMeta: data.fieldMeta.present ? data.fieldMeta.value : this.fieldMeta,
+      entryKind: data.entryKind.present ? data.entryKind.value : this.entryKind,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      counterAccountId: data.counterAccountId.present
+          ? data.counterAccountId.value
+          : this.counterAccountId,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      matchedTransactionId: data.matchedTransactionId.present
+          ? data.matchedTransactionId.value
+          : this.matchedTransactionId,
+      duplicateScore: data.duplicateScore.present
+          ? data.duplicateScore.value
+          : this.duplicateScore,
+      duplicateReason: data.duplicateReason.present
+          ? data.duplicateReason.value
+          : this.duplicateReason,
+      state: data.state.present ? data.state.value : this.state,
+      confirmedTransactionId: data.confirmedTransactionId.present
+          ? data.confirmedTransactionId.value
+          : this.confirmedTransactionId,
+      reviewedAt: data.reviewedAt.present
+          ? data.reviewedAt.value
+          : this.reviewedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExtractionCandidate(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('documentId: $documentId, ')
+          ..write('lineIndex: $lineIndex, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('description: $description, ')
+          ..write('merchant: $merchant, ')
+          ..write('amountMinorUnits: $amountMinorUnits, ')
+          ..write('direction: $direction, ')
+          ..write('rawAmountText: $rawAmountText, ')
+          ..write('reference: $reference, ')
+          ..write('channel: $channel, ')
+          ..write('runningBalanceMinorUnits: $runningBalanceMinorUnits, ')
+          ..write('fieldMeta: $fieldMeta, ')
+          ..write('entryKind: $entryKind, ')
+          ..write('accountId: $accountId, ')
+          ..write('counterAccountId: $counterAccountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('matchedTransactionId: $matchedTransactionId, ')
+          ..write('duplicateScore: $duplicateScore, ')
+          ..write('duplicateReason: $duplicateReason, ')
+          ..write('state: $state, ')
+          ..write('confirmedTransactionId: $confirmedTransactionId, ')
+          ..write('reviewedAt: $reviewedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    uuid,
+    documentId,
+    lineIndex,
+    occurredAt,
+    description,
+    merchant,
+    amountMinorUnits,
+    direction,
+    rawAmountText,
+    reference,
+    channel,
+    runningBalanceMinorUnits,
+    fieldMeta,
+    entryKind,
+    accountId,
+    counterAccountId,
+    categoryId,
+    matchedTransactionId,
+    duplicateScore,
+    duplicateReason,
+    state,
+    confirmedTransactionId,
+    reviewedAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExtractionCandidate &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.documentId == this.documentId &&
+          other.lineIndex == this.lineIndex &&
+          other.occurredAt == this.occurredAt &&
+          other.description == this.description &&
+          other.merchant == this.merchant &&
+          other.amountMinorUnits == this.amountMinorUnits &&
+          other.direction == this.direction &&
+          other.rawAmountText == this.rawAmountText &&
+          other.reference == this.reference &&
+          other.channel == this.channel &&
+          other.runningBalanceMinorUnits == this.runningBalanceMinorUnits &&
+          other.fieldMeta == this.fieldMeta &&
+          other.entryKind == this.entryKind &&
+          other.accountId == this.accountId &&
+          other.counterAccountId == this.counterAccountId &&
+          other.categoryId == this.categoryId &&
+          other.matchedTransactionId == this.matchedTransactionId &&
+          other.duplicateScore == this.duplicateScore &&
+          other.duplicateReason == this.duplicateReason &&
+          other.state == this.state &&
+          other.confirmedTransactionId == this.confirmedTransactionId &&
+          other.reviewedAt == this.reviewedAt);
+}
+
+class ExtractionCandidatesCompanion
+    extends UpdateCompanion<ExtractionCandidate> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> documentId;
+  final Value<int> lineIndex;
+  final Value<DateTime?> occurredAt;
+  final Value<String?> description;
+  final Value<String?> merchant;
+  final Value<int?> amountMinorUnits;
+  final Value<String> direction;
+  final Value<String?> rawAmountText;
+  final Value<String?> reference;
+  final Value<String?> channel;
+  final Value<int?> runningBalanceMinorUnits;
+  final Value<String> fieldMeta;
+  final Value<String> entryKind;
+  final Value<String?> accountId;
+  final Value<String?> counterAccountId;
+  final Value<String?> categoryId;
+  final Value<String?> matchedTransactionId;
+  final Value<int?> duplicateScore;
+  final Value<String?> duplicateReason;
+  final Value<String> state;
+  final Value<String?> confirmedTransactionId;
+  final Value<DateTime?> reviewedAt;
+  const ExtractionCandidatesCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.documentId = const Value.absent(),
+    this.lineIndex = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.description = const Value.absent(),
+    this.merchant = const Value.absent(),
+    this.amountMinorUnits = const Value.absent(),
+    this.direction = const Value.absent(),
+    this.rawAmountText = const Value.absent(),
+    this.reference = const Value.absent(),
+    this.channel = const Value.absent(),
+    this.runningBalanceMinorUnits = const Value.absent(),
+    this.fieldMeta = const Value.absent(),
+    this.entryKind = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.counterAccountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.matchedTransactionId = const Value.absent(),
+    this.duplicateScore = const Value.absent(),
+    this.duplicateReason = const Value.absent(),
+    this.state = const Value.absent(),
+    this.confirmedTransactionId = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
+  });
+  ExtractionCandidatesCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    required String documentId,
+    required int lineIndex,
+    this.occurredAt = const Value.absent(),
+    this.description = const Value.absent(),
+    this.merchant = const Value.absent(),
+    this.amountMinorUnits = const Value.absent(),
+    this.direction = const Value.absent(),
+    this.rawAmountText = const Value.absent(),
+    this.reference = const Value.absent(),
+    this.channel = const Value.absent(),
+    this.runningBalanceMinorUnits = const Value.absent(),
+    this.fieldMeta = const Value.absent(),
+    this.entryKind = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.counterAccountId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.matchedTransactionId = const Value.absent(),
+    this.duplicateScore = const Value.absent(),
+    this.duplicateReason = const Value.absent(),
+    this.state = const Value.absent(),
+    this.confirmedTransactionId = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
+  }) : uuid = Value(uuid),
+       documentId = Value(documentId),
+       lineIndex = Value(lineIndex);
+  static Insertable<ExtractionCandidate> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? documentId,
+    Expression<int>? lineIndex,
+    Expression<DateTime>? occurredAt,
+    Expression<String>? description,
+    Expression<String>? merchant,
+    Expression<int>? amountMinorUnits,
+    Expression<String>? direction,
+    Expression<String>? rawAmountText,
+    Expression<String>? reference,
+    Expression<String>? channel,
+    Expression<int>? runningBalanceMinorUnits,
+    Expression<String>? fieldMeta,
+    Expression<String>? entryKind,
+    Expression<String>? accountId,
+    Expression<String>? counterAccountId,
+    Expression<String>? categoryId,
+    Expression<String>? matchedTransactionId,
+    Expression<int>? duplicateScore,
+    Expression<String>? duplicateReason,
+    Expression<String>? state,
+    Expression<String>? confirmedTransactionId,
+    Expression<DateTime>? reviewedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (documentId != null) 'document_id': documentId,
+      if (lineIndex != null) 'line_index': lineIndex,
+      if (occurredAt != null) 'occurred_at': occurredAt,
+      if (description != null) 'description': description,
+      if (merchant != null) 'merchant': merchant,
+      if (amountMinorUnits != null) 'amount_minor_units': amountMinorUnits,
+      if (direction != null) 'direction': direction,
+      if (rawAmountText != null) 'raw_amount_text': rawAmountText,
+      if (reference != null) 'reference': reference,
+      if (channel != null) 'channel': channel,
+      if (runningBalanceMinorUnits != null)
+        'running_balance_minor_units': runningBalanceMinorUnits,
+      if (fieldMeta != null) 'field_meta': fieldMeta,
+      if (entryKind != null) 'entry_kind': entryKind,
+      if (accountId != null) 'account_id': accountId,
+      if (counterAccountId != null) 'counter_account_id': counterAccountId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (matchedTransactionId != null)
+        'matched_transaction_id': matchedTransactionId,
+      if (duplicateScore != null) 'duplicate_score': duplicateScore,
+      if (duplicateReason != null) 'duplicate_reason': duplicateReason,
+      if (state != null) 'state': state,
+      if (confirmedTransactionId != null)
+        'confirmed_transaction_id': confirmedTransactionId,
+      if (reviewedAt != null) 'reviewed_at': reviewedAt,
+    });
+  }
+
+  ExtractionCandidatesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? documentId,
+    Value<int>? lineIndex,
+    Value<DateTime?>? occurredAt,
+    Value<String?>? description,
+    Value<String?>? merchant,
+    Value<int?>? amountMinorUnits,
+    Value<String>? direction,
+    Value<String?>? rawAmountText,
+    Value<String?>? reference,
+    Value<String?>? channel,
+    Value<int?>? runningBalanceMinorUnits,
+    Value<String>? fieldMeta,
+    Value<String>? entryKind,
+    Value<String?>? accountId,
+    Value<String?>? counterAccountId,
+    Value<String?>? categoryId,
+    Value<String?>? matchedTransactionId,
+    Value<int?>? duplicateScore,
+    Value<String?>? duplicateReason,
+    Value<String>? state,
+    Value<String?>? confirmedTransactionId,
+    Value<DateTime?>? reviewedAt,
+  }) {
+    return ExtractionCandidatesCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      documentId: documentId ?? this.documentId,
+      lineIndex: lineIndex ?? this.lineIndex,
+      occurredAt: occurredAt ?? this.occurredAt,
+      description: description ?? this.description,
+      merchant: merchant ?? this.merchant,
+      amountMinorUnits: amountMinorUnits ?? this.amountMinorUnits,
+      direction: direction ?? this.direction,
+      rawAmountText: rawAmountText ?? this.rawAmountText,
+      reference: reference ?? this.reference,
+      channel: channel ?? this.channel,
+      runningBalanceMinorUnits:
+          runningBalanceMinorUnits ?? this.runningBalanceMinorUnits,
+      fieldMeta: fieldMeta ?? this.fieldMeta,
+      entryKind: entryKind ?? this.entryKind,
+      accountId: accountId ?? this.accountId,
+      counterAccountId: counterAccountId ?? this.counterAccountId,
+      categoryId: categoryId ?? this.categoryId,
+      matchedTransactionId: matchedTransactionId ?? this.matchedTransactionId,
+      duplicateScore: duplicateScore ?? this.duplicateScore,
+      duplicateReason: duplicateReason ?? this.duplicateReason,
+      state: state ?? this.state,
+      confirmedTransactionId:
+          confirmedTransactionId ?? this.confirmedTransactionId,
+      reviewedAt: reviewedAt ?? this.reviewedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (documentId.present) {
+      map['document_id'] = Variable<String>(documentId.value);
+    }
+    if (lineIndex.present) {
+      map['line_index'] = Variable<int>(lineIndex.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<DateTime>(occurredAt.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (merchant.present) {
+      map['merchant'] = Variable<String>(merchant.value);
+    }
+    if (amountMinorUnits.present) {
+      map['amount_minor_units'] = Variable<int>(amountMinorUnits.value);
+    }
+    if (direction.present) {
+      map['direction'] = Variable<String>(direction.value);
+    }
+    if (rawAmountText.present) {
+      map['raw_amount_text'] = Variable<String>(rawAmountText.value);
+    }
+    if (reference.present) {
+      map['reference'] = Variable<String>(reference.value);
+    }
+    if (channel.present) {
+      map['channel'] = Variable<String>(channel.value);
+    }
+    if (runningBalanceMinorUnits.present) {
+      map['running_balance_minor_units'] = Variable<int>(
+        runningBalanceMinorUnits.value,
+      );
+    }
+    if (fieldMeta.present) {
+      map['field_meta'] = Variable<String>(fieldMeta.value);
+    }
+    if (entryKind.present) {
+      map['entry_kind'] = Variable<String>(entryKind.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (counterAccountId.present) {
+      map['counter_account_id'] = Variable<String>(counterAccountId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (matchedTransactionId.present) {
+      map['matched_transaction_id'] = Variable<String>(
+        matchedTransactionId.value,
+      );
+    }
+    if (duplicateScore.present) {
+      map['duplicate_score'] = Variable<int>(duplicateScore.value);
+    }
+    if (duplicateReason.present) {
+      map['duplicate_reason'] = Variable<String>(duplicateReason.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (confirmedTransactionId.present) {
+      map['confirmed_transaction_id'] = Variable<String>(
+        confirmedTransactionId.value,
+      );
+    }
+    if (reviewedAt.present) {
+      map['reviewed_at'] = Variable<DateTime>(reviewedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExtractionCandidatesCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('documentId: $documentId, ')
+          ..write('lineIndex: $lineIndex, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('description: $description, ')
+          ..write('merchant: $merchant, ')
+          ..write('amountMinorUnits: $amountMinorUnits, ')
+          ..write('direction: $direction, ')
+          ..write('rawAmountText: $rawAmountText, ')
+          ..write('reference: $reference, ')
+          ..write('channel: $channel, ')
+          ..write('runningBalanceMinorUnits: $runningBalanceMinorUnits, ')
+          ..write('fieldMeta: $fieldMeta, ')
+          ..write('entryKind: $entryKind, ')
+          ..write('accountId: $accountId, ')
+          ..write('counterAccountId: $counterAccountId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('matchedTransactionId: $matchedTransactionId, ')
+          ..write('duplicateScore: $duplicateScore, ')
+          ..write('duplicateReason: $duplicateReason, ')
+          ..write('state: $state, ')
+          ..write('confirmedTransactionId: $confirmedTransactionId, ')
+          ..write('reviewedAt: $reviewedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BankStatementSummariesTable extends BankStatementSummaries
+    with TableInfo<$BankStatementSummariesTable, BankStatementSummary> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BankStatementSummariesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _importDocumentIdMeta = const VerificationMeta(
+    'importDocumentId',
+  );
+  @override
+  late final GeneratedColumn<String> importDocumentId = GeneratedColumn<String>(
+    'import_document_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'UNIQUE REFERENCES import_documents (uuid)',
+    ),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (uuid)',
+    ),
+  );
+  static const VerificationMeta _issuerMeta = const VerificationMeta('issuer');
+  @override
+  late final GeneratedColumn<String> issuer = GeneratedColumn<String>(
+    'issuer',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _maskedAccountIdentityMeta =
+      const VerificationMeta('maskedAccountIdentity');
+  @override
+  late final GeneratedColumn<String> maskedAccountIdentity =
+      GeneratedColumn<String>(
+        'masked_account_identity',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _periodStartMeta = const VerificationMeta(
+    'periodStart',
+  );
+  @override
+  late final GeneratedColumn<DateTime> periodStart = GeneratedColumn<DateTime>(
+    'period_start',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _periodEndMeta = const VerificationMeta(
+    'periodEnd',
+  );
+  @override
+  late final GeneratedColumn<DateTime> periodEnd = GeneratedColumn<DateTime>(
+    'period_end',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _openingBalanceMinorUnitsMeta =
+      const VerificationMeta('openingBalanceMinorUnits');
+  @override
+  late final GeneratedColumn<int> openingBalanceMinorUnits =
+      GeneratedColumn<int>(
+        'opening_balance_minor_units',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _closingBalanceMinorUnitsMeta =
+      const VerificationMeta('closingBalanceMinorUnits');
+  @override
+  late final GeneratedColumn<int> closingBalanceMinorUnits =
+      GeneratedColumn<int>(
+        'closing_balance_minor_units',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _totalDebitsMinorUnitsMeta =
+      const VerificationMeta('totalDebitsMinorUnits');
+  @override
+  late final GeneratedColumn<int> totalDebitsMinorUnits = GeneratedColumn<int>(
+    'total_debits_minor_units',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _totalCreditsMinorUnitsMeta =
+      const VerificationMeta('totalCreditsMinorUnits');
+  @override
+  late final GeneratedColumn<int> totalCreditsMinorUnits = GeneratedColumn<int>(
+    'total_credits_minor_units',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lineCountMeta = const VerificationMeta(
+    'lineCount',
+  );
+  @override
+  late final GeneratedColumn<int> lineCount = GeneratedColumn<int>(
+    'line_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _reconciliationStatusMeta =
+      const VerificationMeta('reconciliationStatus');
+  @override
+  late final GeneratedColumn<String> reconciliationStatus =
+      GeneratedColumn<String>(
+        'reconciliation_status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('unreconciled'),
+      );
+  static const VerificationMeta _reconciliationNoteMeta =
+      const VerificationMeta('reconciliationNote');
+  @override
+  late final GeneratedColumn<String> reconciliationNote =
+      GeneratedColumn<String>(
+        'reconciliation_note',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    importDocumentId,
+    accountId,
+    issuer,
+    maskedAccountIdentity,
+    periodStart,
+    periodEnd,
+    openingBalanceMinorUnits,
+    closingBalanceMinorUnits,
+    totalDebitsMinorUnits,
+    totalCreditsMinorUnits,
+    lineCount,
+    reconciliationStatus,
+    reconciliationNote,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'bank_statement_summaries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BankStatementSummary> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('import_document_id')) {
+      context.handle(
+        _importDocumentIdMeta,
+        importDocumentId.isAcceptableOrUnknown(
+          data['import_document_id']!,
+          _importDocumentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_importDocumentIdMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    }
+    if (data.containsKey('issuer')) {
+      context.handle(
+        _issuerMeta,
+        issuer.isAcceptableOrUnknown(data['issuer']!, _issuerMeta),
+      );
+    }
+    if (data.containsKey('masked_account_identity')) {
+      context.handle(
+        _maskedAccountIdentityMeta,
+        maskedAccountIdentity.isAcceptableOrUnknown(
+          data['masked_account_identity']!,
+          _maskedAccountIdentityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('period_start')) {
+      context.handle(
+        _periodStartMeta,
+        periodStart.isAcceptableOrUnknown(
+          data['period_start']!,
+          _periodStartMeta,
+        ),
+      );
+    }
+    if (data.containsKey('period_end')) {
+      context.handle(
+        _periodEndMeta,
+        periodEnd.isAcceptableOrUnknown(data['period_end']!, _periodEndMeta),
+      );
+    }
+    if (data.containsKey('opening_balance_minor_units')) {
+      context.handle(
+        _openingBalanceMinorUnitsMeta,
+        openingBalanceMinorUnits.isAcceptableOrUnknown(
+          data['opening_balance_minor_units']!,
+          _openingBalanceMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('closing_balance_minor_units')) {
+      context.handle(
+        _closingBalanceMinorUnitsMeta,
+        closingBalanceMinorUnits.isAcceptableOrUnknown(
+          data['closing_balance_minor_units']!,
+          _closingBalanceMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('total_debits_minor_units')) {
+      context.handle(
+        _totalDebitsMinorUnitsMeta,
+        totalDebitsMinorUnits.isAcceptableOrUnknown(
+          data['total_debits_minor_units']!,
+          _totalDebitsMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('total_credits_minor_units')) {
+      context.handle(
+        _totalCreditsMinorUnitsMeta,
+        totalCreditsMinorUnits.isAcceptableOrUnknown(
+          data['total_credits_minor_units']!,
+          _totalCreditsMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('line_count')) {
+      context.handle(
+        _lineCountMeta,
+        lineCount.isAcceptableOrUnknown(data['line_count']!, _lineCountMeta),
+      );
+    }
+    if (data.containsKey('reconciliation_status')) {
+      context.handle(
+        _reconciliationStatusMeta,
+        reconciliationStatus.isAcceptableOrUnknown(
+          data['reconciliation_status']!,
+          _reconciliationStatusMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reconciliation_note')) {
+      context.handle(
+        _reconciliationNoteMeta,
+        reconciliationNote.isAcceptableOrUnknown(
+          data['reconciliation_note']!,
+          _reconciliationNoteMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BankStatementSummary map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BankStatementSummary(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      importDocumentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}import_document_id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      ),
+      issuer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issuer'],
+      ),
+      maskedAccountIdentity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}masked_account_identity'],
+      ),
+      periodStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}period_start'],
+      ),
+      periodEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}period_end'],
+      ),
+      openingBalanceMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}opening_balance_minor_units'],
+      ),
+      closingBalanceMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}closing_balance_minor_units'],
+      ),
+      totalDebitsMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_debits_minor_units'],
+      ),
+      totalCreditsMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_credits_minor_units'],
+      ),
+      lineCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}line_count'],
+      )!,
+      reconciliationStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reconciliation_status'],
+      )!,
+      reconciliationNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reconciliation_note'],
+      ),
+    );
+  }
+
+  @override
+  $BankStatementSummariesTable createAlias(String alias) {
+    return $BankStatementSummariesTable(attachedDatabase, alias);
+  }
+}
+
+class BankStatementSummary extends DataClass
+    implements Insertable<BankStatementSummary> {
+  final int id;
+  final String uuid;
+  final String importDocumentId;
+  final String? accountId;
+  final String? issuer;
+
+  /// Last four digits only.
+  final String? maskedAccountIdentity;
+  final DateTime? periodStart;
+  final DateTime? periodEnd;
+
+  /// Signed: a negative balance is an overdraft.
+  final int? openingBalanceMinorUnits;
+  final int? closingBalanceMinorUnits;
+  final int? totalDebitsMinorUnits;
+  final int? totalCreditsMinorUnits;
+  final int lineCount;
+  final String reconciliationStatus;
+  final String? reconciliationNote;
+  const BankStatementSummary({
+    required this.id,
+    required this.uuid,
+    required this.importDocumentId,
+    this.accountId,
+    this.issuer,
+    this.maskedAccountIdentity,
+    this.periodStart,
+    this.periodEnd,
+    this.openingBalanceMinorUnits,
+    this.closingBalanceMinorUnits,
+    this.totalDebitsMinorUnits,
+    this.totalCreditsMinorUnits,
+    required this.lineCount,
+    required this.reconciliationStatus,
+    this.reconciliationNote,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['import_document_id'] = Variable<String>(importDocumentId);
+    if (!nullToAbsent || accountId != null) {
+      map['account_id'] = Variable<String>(accountId);
+    }
+    if (!nullToAbsent || issuer != null) {
+      map['issuer'] = Variable<String>(issuer);
+    }
+    if (!nullToAbsent || maskedAccountIdentity != null) {
+      map['masked_account_identity'] = Variable<String>(maskedAccountIdentity);
+    }
+    if (!nullToAbsent || periodStart != null) {
+      map['period_start'] = Variable<DateTime>(periodStart);
+    }
+    if (!nullToAbsent || periodEnd != null) {
+      map['period_end'] = Variable<DateTime>(periodEnd);
+    }
+    if (!nullToAbsent || openingBalanceMinorUnits != null) {
+      map['opening_balance_minor_units'] = Variable<int>(
+        openingBalanceMinorUnits,
+      );
+    }
+    if (!nullToAbsent || closingBalanceMinorUnits != null) {
+      map['closing_balance_minor_units'] = Variable<int>(
+        closingBalanceMinorUnits,
+      );
+    }
+    if (!nullToAbsent || totalDebitsMinorUnits != null) {
+      map['total_debits_minor_units'] = Variable<int>(totalDebitsMinorUnits);
+    }
+    if (!nullToAbsent || totalCreditsMinorUnits != null) {
+      map['total_credits_minor_units'] = Variable<int>(totalCreditsMinorUnits);
+    }
+    map['line_count'] = Variable<int>(lineCount);
+    map['reconciliation_status'] = Variable<String>(reconciliationStatus);
+    if (!nullToAbsent || reconciliationNote != null) {
+      map['reconciliation_note'] = Variable<String>(reconciliationNote);
+    }
+    return map;
+  }
+
+  BankStatementSummariesCompanion toCompanion(bool nullToAbsent) {
+    return BankStatementSummariesCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      importDocumentId: Value(importDocumentId),
+      accountId: accountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountId),
+      issuer: issuer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(issuer),
+      maskedAccountIdentity: maskedAccountIdentity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(maskedAccountIdentity),
+      periodStart: periodStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodStart),
+      periodEnd: periodEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodEnd),
+      openingBalanceMinorUnits: openingBalanceMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(openingBalanceMinorUnits),
+      closingBalanceMinorUnits: closingBalanceMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(closingBalanceMinorUnits),
+      totalDebitsMinorUnits: totalDebitsMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(totalDebitsMinorUnits),
+      totalCreditsMinorUnits: totalCreditsMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(totalCreditsMinorUnits),
+      lineCount: Value(lineCount),
+      reconciliationStatus: Value(reconciliationStatus),
+      reconciliationNote: reconciliationNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reconciliationNote),
+    );
+  }
+
+  factory BankStatementSummary.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BankStatementSummary(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      importDocumentId: serializer.fromJson<String>(json['importDocumentId']),
+      accountId: serializer.fromJson<String?>(json['accountId']),
+      issuer: serializer.fromJson<String?>(json['issuer']),
+      maskedAccountIdentity: serializer.fromJson<String?>(
+        json['maskedAccountIdentity'],
+      ),
+      periodStart: serializer.fromJson<DateTime?>(json['periodStart']),
+      periodEnd: serializer.fromJson<DateTime?>(json['periodEnd']),
+      openingBalanceMinorUnits: serializer.fromJson<int?>(
+        json['openingBalanceMinorUnits'],
+      ),
+      closingBalanceMinorUnits: serializer.fromJson<int?>(
+        json['closingBalanceMinorUnits'],
+      ),
+      totalDebitsMinorUnits: serializer.fromJson<int?>(
+        json['totalDebitsMinorUnits'],
+      ),
+      totalCreditsMinorUnits: serializer.fromJson<int?>(
+        json['totalCreditsMinorUnits'],
+      ),
+      lineCount: serializer.fromJson<int>(json['lineCount']),
+      reconciliationStatus: serializer.fromJson<String>(
+        json['reconciliationStatus'],
+      ),
+      reconciliationNote: serializer.fromJson<String?>(
+        json['reconciliationNote'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'importDocumentId': serializer.toJson<String>(importDocumentId),
+      'accountId': serializer.toJson<String?>(accountId),
+      'issuer': serializer.toJson<String?>(issuer),
+      'maskedAccountIdentity': serializer.toJson<String?>(
+        maskedAccountIdentity,
+      ),
+      'periodStart': serializer.toJson<DateTime?>(periodStart),
+      'periodEnd': serializer.toJson<DateTime?>(periodEnd),
+      'openingBalanceMinorUnits': serializer.toJson<int?>(
+        openingBalanceMinorUnits,
+      ),
+      'closingBalanceMinorUnits': serializer.toJson<int?>(
+        closingBalanceMinorUnits,
+      ),
+      'totalDebitsMinorUnits': serializer.toJson<int?>(totalDebitsMinorUnits),
+      'totalCreditsMinorUnits': serializer.toJson<int?>(totalCreditsMinorUnits),
+      'lineCount': serializer.toJson<int>(lineCount),
+      'reconciliationStatus': serializer.toJson<String>(reconciliationStatus),
+      'reconciliationNote': serializer.toJson<String?>(reconciliationNote),
+    };
+  }
+
+  BankStatementSummary copyWith({
+    int? id,
+    String? uuid,
+    String? importDocumentId,
+    Value<String?> accountId = const Value.absent(),
+    Value<String?> issuer = const Value.absent(),
+    Value<String?> maskedAccountIdentity = const Value.absent(),
+    Value<DateTime?> periodStart = const Value.absent(),
+    Value<DateTime?> periodEnd = const Value.absent(),
+    Value<int?> openingBalanceMinorUnits = const Value.absent(),
+    Value<int?> closingBalanceMinorUnits = const Value.absent(),
+    Value<int?> totalDebitsMinorUnits = const Value.absent(),
+    Value<int?> totalCreditsMinorUnits = const Value.absent(),
+    int? lineCount,
+    String? reconciliationStatus,
+    Value<String?> reconciliationNote = const Value.absent(),
+  }) => BankStatementSummary(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    importDocumentId: importDocumentId ?? this.importDocumentId,
+    accountId: accountId.present ? accountId.value : this.accountId,
+    issuer: issuer.present ? issuer.value : this.issuer,
+    maskedAccountIdentity: maskedAccountIdentity.present
+        ? maskedAccountIdentity.value
+        : this.maskedAccountIdentity,
+    periodStart: periodStart.present ? periodStart.value : this.periodStart,
+    periodEnd: periodEnd.present ? periodEnd.value : this.periodEnd,
+    openingBalanceMinorUnits: openingBalanceMinorUnits.present
+        ? openingBalanceMinorUnits.value
+        : this.openingBalanceMinorUnits,
+    closingBalanceMinorUnits: closingBalanceMinorUnits.present
+        ? closingBalanceMinorUnits.value
+        : this.closingBalanceMinorUnits,
+    totalDebitsMinorUnits: totalDebitsMinorUnits.present
+        ? totalDebitsMinorUnits.value
+        : this.totalDebitsMinorUnits,
+    totalCreditsMinorUnits: totalCreditsMinorUnits.present
+        ? totalCreditsMinorUnits.value
+        : this.totalCreditsMinorUnits,
+    lineCount: lineCount ?? this.lineCount,
+    reconciliationStatus: reconciliationStatus ?? this.reconciliationStatus,
+    reconciliationNote: reconciliationNote.present
+        ? reconciliationNote.value
+        : this.reconciliationNote,
+  );
+  BankStatementSummary copyWithCompanion(BankStatementSummariesCompanion data) {
+    return BankStatementSummary(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      importDocumentId: data.importDocumentId.present
+          ? data.importDocumentId.value
+          : this.importDocumentId,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      issuer: data.issuer.present ? data.issuer.value : this.issuer,
+      maskedAccountIdentity: data.maskedAccountIdentity.present
+          ? data.maskedAccountIdentity.value
+          : this.maskedAccountIdentity,
+      periodStart: data.periodStart.present
+          ? data.periodStart.value
+          : this.periodStart,
+      periodEnd: data.periodEnd.present ? data.periodEnd.value : this.periodEnd,
+      openingBalanceMinorUnits: data.openingBalanceMinorUnits.present
+          ? data.openingBalanceMinorUnits.value
+          : this.openingBalanceMinorUnits,
+      closingBalanceMinorUnits: data.closingBalanceMinorUnits.present
+          ? data.closingBalanceMinorUnits.value
+          : this.closingBalanceMinorUnits,
+      totalDebitsMinorUnits: data.totalDebitsMinorUnits.present
+          ? data.totalDebitsMinorUnits.value
+          : this.totalDebitsMinorUnits,
+      totalCreditsMinorUnits: data.totalCreditsMinorUnits.present
+          ? data.totalCreditsMinorUnits.value
+          : this.totalCreditsMinorUnits,
+      lineCount: data.lineCount.present ? data.lineCount.value : this.lineCount,
+      reconciliationStatus: data.reconciliationStatus.present
+          ? data.reconciliationStatus.value
+          : this.reconciliationStatus,
+      reconciliationNote: data.reconciliationNote.present
+          ? data.reconciliationNote.value
+          : this.reconciliationNote,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BankStatementSummary(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('importDocumentId: $importDocumentId, ')
+          ..write('accountId: $accountId, ')
+          ..write('issuer: $issuer, ')
+          ..write('maskedAccountIdentity: $maskedAccountIdentity, ')
+          ..write('periodStart: $periodStart, ')
+          ..write('periodEnd: $periodEnd, ')
+          ..write('openingBalanceMinorUnits: $openingBalanceMinorUnits, ')
+          ..write('closingBalanceMinorUnits: $closingBalanceMinorUnits, ')
+          ..write('totalDebitsMinorUnits: $totalDebitsMinorUnits, ')
+          ..write('totalCreditsMinorUnits: $totalCreditsMinorUnits, ')
+          ..write('lineCount: $lineCount, ')
+          ..write('reconciliationStatus: $reconciliationStatus, ')
+          ..write('reconciliationNote: $reconciliationNote')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    uuid,
+    importDocumentId,
+    accountId,
+    issuer,
+    maskedAccountIdentity,
+    periodStart,
+    periodEnd,
+    openingBalanceMinorUnits,
+    closingBalanceMinorUnits,
+    totalDebitsMinorUnits,
+    totalCreditsMinorUnits,
+    lineCount,
+    reconciliationStatus,
+    reconciliationNote,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BankStatementSummary &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.importDocumentId == this.importDocumentId &&
+          other.accountId == this.accountId &&
+          other.issuer == this.issuer &&
+          other.maskedAccountIdentity == this.maskedAccountIdentity &&
+          other.periodStart == this.periodStart &&
+          other.periodEnd == this.periodEnd &&
+          other.openingBalanceMinorUnits == this.openingBalanceMinorUnits &&
+          other.closingBalanceMinorUnits == this.closingBalanceMinorUnits &&
+          other.totalDebitsMinorUnits == this.totalDebitsMinorUnits &&
+          other.totalCreditsMinorUnits == this.totalCreditsMinorUnits &&
+          other.lineCount == this.lineCount &&
+          other.reconciliationStatus == this.reconciliationStatus &&
+          other.reconciliationNote == this.reconciliationNote);
+}
+
+class BankStatementSummariesCompanion
+    extends UpdateCompanion<BankStatementSummary> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> importDocumentId;
+  final Value<String?> accountId;
+  final Value<String?> issuer;
+  final Value<String?> maskedAccountIdentity;
+  final Value<DateTime?> periodStart;
+  final Value<DateTime?> periodEnd;
+  final Value<int?> openingBalanceMinorUnits;
+  final Value<int?> closingBalanceMinorUnits;
+  final Value<int?> totalDebitsMinorUnits;
+  final Value<int?> totalCreditsMinorUnits;
+  final Value<int> lineCount;
+  final Value<String> reconciliationStatus;
+  final Value<String?> reconciliationNote;
+  const BankStatementSummariesCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.importDocumentId = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.issuer = const Value.absent(),
+    this.maskedAccountIdentity = const Value.absent(),
+    this.periodStart = const Value.absent(),
+    this.periodEnd = const Value.absent(),
+    this.openingBalanceMinorUnits = const Value.absent(),
+    this.closingBalanceMinorUnits = const Value.absent(),
+    this.totalDebitsMinorUnits = const Value.absent(),
+    this.totalCreditsMinorUnits = const Value.absent(),
+    this.lineCount = const Value.absent(),
+    this.reconciliationStatus = const Value.absent(),
+    this.reconciliationNote = const Value.absent(),
+  });
+  BankStatementSummariesCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    required String importDocumentId,
+    this.accountId = const Value.absent(),
+    this.issuer = const Value.absent(),
+    this.maskedAccountIdentity = const Value.absent(),
+    this.periodStart = const Value.absent(),
+    this.periodEnd = const Value.absent(),
+    this.openingBalanceMinorUnits = const Value.absent(),
+    this.closingBalanceMinorUnits = const Value.absent(),
+    this.totalDebitsMinorUnits = const Value.absent(),
+    this.totalCreditsMinorUnits = const Value.absent(),
+    this.lineCount = const Value.absent(),
+    this.reconciliationStatus = const Value.absent(),
+    this.reconciliationNote = const Value.absent(),
+  }) : uuid = Value(uuid),
+       importDocumentId = Value(importDocumentId);
+  static Insertable<BankStatementSummary> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? importDocumentId,
+    Expression<String>? accountId,
+    Expression<String>? issuer,
+    Expression<String>? maskedAccountIdentity,
+    Expression<DateTime>? periodStart,
+    Expression<DateTime>? periodEnd,
+    Expression<int>? openingBalanceMinorUnits,
+    Expression<int>? closingBalanceMinorUnits,
+    Expression<int>? totalDebitsMinorUnits,
+    Expression<int>? totalCreditsMinorUnits,
+    Expression<int>? lineCount,
+    Expression<String>? reconciliationStatus,
+    Expression<String>? reconciliationNote,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (importDocumentId != null) 'import_document_id': importDocumentId,
+      if (accountId != null) 'account_id': accountId,
+      if (issuer != null) 'issuer': issuer,
+      if (maskedAccountIdentity != null)
+        'masked_account_identity': maskedAccountIdentity,
+      if (periodStart != null) 'period_start': periodStart,
+      if (periodEnd != null) 'period_end': periodEnd,
+      if (openingBalanceMinorUnits != null)
+        'opening_balance_minor_units': openingBalanceMinorUnits,
+      if (closingBalanceMinorUnits != null)
+        'closing_balance_minor_units': closingBalanceMinorUnits,
+      if (totalDebitsMinorUnits != null)
+        'total_debits_minor_units': totalDebitsMinorUnits,
+      if (totalCreditsMinorUnits != null)
+        'total_credits_minor_units': totalCreditsMinorUnits,
+      if (lineCount != null) 'line_count': lineCount,
+      if (reconciliationStatus != null)
+        'reconciliation_status': reconciliationStatus,
+      if (reconciliationNote != null) 'reconciliation_note': reconciliationNote,
+    });
+  }
+
+  BankStatementSummariesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? importDocumentId,
+    Value<String?>? accountId,
+    Value<String?>? issuer,
+    Value<String?>? maskedAccountIdentity,
+    Value<DateTime?>? periodStart,
+    Value<DateTime?>? periodEnd,
+    Value<int?>? openingBalanceMinorUnits,
+    Value<int?>? closingBalanceMinorUnits,
+    Value<int?>? totalDebitsMinorUnits,
+    Value<int?>? totalCreditsMinorUnits,
+    Value<int>? lineCount,
+    Value<String>? reconciliationStatus,
+    Value<String?>? reconciliationNote,
+  }) {
+    return BankStatementSummariesCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      importDocumentId: importDocumentId ?? this.importDocumentId,
+      accountId: accountId ?? this.accountId,
+      issuer: issuer ?? this.issuer,
+      maskedAccountIdentity:
+          maskedAccountIdentity ?? this.maskedAccountIdentity,
+      periodStart: periodStart ?? this.periodStart,
+      periodEnd: periodEnd ?? this.periodEnd,
+      openingBalanceMinorUnits:
+          openingBalanceMinorUnits ?? this.openingBalanceMinorUnits,
+      closingBalanceMinorUnits:
+          closingBalanceMinorUnits ?? this.closingBalanceMinorUnits,
+      totalDebitsMinorUnits:
+          totalDebitsMinorUnits ?? this.totalDebitsMinorUnits,
+      totalCreditsMinorUnits:
+          totalCreditsMinorUnits ?? this.totalCreditsMinorUnits,
+      lineCount: lineCount ?? this.lineCount,
+      reconciliationStatus: reconciliationStatus ?? this.reconciliationStatus,
+      reconciliationNote: reconciliationNote ?? this.reconciliationNote,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (importDocumentId.present) {
+      map['import_document_id'] = Variable<String>(importDocumentId.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (issuer.present) {
+      map['issuer'] = Variable<String>(issuer.value);
+    }
+    if (maskedAccountIdentity.present) {
+      map['masked_account_identity'] = Variable<String>(
+        maskedAccountIdentity.value,
+      );
+    }
+    if (periodStart.present) {
+      map['period_start'] = Variable<DateTime>(periodStart.value);
+    }
+    if (periodEnd.present) {
+      map['period_end'] = Variable<DateTime>(periodEnd.value);
+    }
+    if (openingBalanceMinorUnits.present) {
+      map['opening_balance_minor_units'] = Variable<int>(
+        openingBalanceMinorUnits.value,
+      );
+    }
+    if (closingBalanceMinorUnits.present) {
+      map['closing_balance_minor_units'] = Variable<int>(
+        closingBalanceMinorUnits.value,
+      );
+    }
+    if (totalDebitsMinorUnits.present) {
+      map['total_debits_minor_units'] = Variable<int>(
+        totalDebitsMinorUnits.value,
+      );
+    }
+    if (totalCreditsMinorUnits.present) {
+      map['total_credits_minor_units'] = Variable<int>(
+        totalCreditsMinorUnits.value,
+      );
+    }
+    if (lineCount.present) {
+      map['line_count'] = Variable<int>(lineCount.value);
+    }
+    if (reconciliationStatus.present) {
+      map['reconciliation_status'] = Variable<String>(
+        reconciliationStatus.value,
+      );
+    }
+    if (reconciliationNote.present) {
+      map['reconciliation_note'] = Variable<String>(reconciliationNote.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BankStatementSummariesCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('importDocumentId: $importDocumentId, ')
+          ..write('accountId: $accountId, ')
+          ..write('issuer: $issuer, ')
+          ..write('maskedAccountIdentity: $maskedAccountIdentity, ')
+          ..write('periodStart: $periodStart, ')
+          ..write('periodEnd: $periodEnd, ')
+          ..write('openingBalanceMinorUnits: $openingBalanceMinorUnits, ')
+          ..write('closingBalanceMinorUnits: $closingBalanceMinorUnits, ')
+          ..write('totalDebitsMinorUnits: $totalDebitsMinorUnits, ')
+          ..write('totalCreditsMinorUnits: $totalCreditsMinorUnits, ')
+          ..write('lineCount: $lineCount, ')
+          ..write('reconciliationStatus: $reconciliationStatus, ')
+          ..write('reconciliationNote: $reconciliationNote')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabaseV2 extends GeneratedDatabase {
   _$AppDatabaseV2(QueryExecutor e) : super(e);
   $AppDatabaseV2Manager get managers => $AppDatabaseV2Manager(this);
@@ -13947,6 +18272,14 @@ abstract class _$AppDatabaseV2 extends GeneratedDatabase {
   late final $ScheduledOccurrencesTable scheduledOccurrences =
       $ScheduledOccurrencesTable(this);
   late final $CardStatementsTable cardStatements = $CardStatementsTable(this);
+  late final $ImportBatchesTable importBatches = $ImportBatchesTable(this);
+  late final $ImportDocumentsTable importDocuments = $ImportDocumentsTable(
+    this,
+  );
+  late final $ExtractionCandidatesTable extractionCandidates =
+      $ExtractionCandidatesTable(this);
+  late final $BankStatementSummariesTable bankStatementSummaries =
+      $BankStatementSummariesTable(this);
   late final Index ledgerAccountsCategoryKind = Index(
     'ledger_accounts_category_kind',
     'CREATE UNIQUE INDEX ledger_accounts_category_kind ON ledger_accounts (category_id, kind)',
@@ -13975,6 +18308,10 @@ abstract class _$AppDatabaseV2 extends GeneratedDatabase {
     'transaction_tags_tag',
     'CREATE INDEX transaction_tags_tag ON transaction_tags (tag_id)',
   );
+  late final Index importDocumentsHash = Index(
+    'import_documents_hash',
+    'CREATE INDEX import_documents_hash ON import_documents (content_hash)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -14000,6 +18337,10 @@ abstract class _$AppDatabaseV2 extends GeneratedDatabase {
     recurringRules,
     scheduledOccurrences,
     cardStatements,
+    importBatches,
+    importDocuments,
+    extractionCandidates,
+    bankStatementSummaries,
     ledgerAccountsCategoryKind,
     categoriesKind,
     financialTransactionsOccurredAt,
@@ -14007,6 +18348,7 @@ abstract class _$AppDatabaseV2 extends GeneratedDatabase {
     financialTransactionsRelated,
     financialTransactionsKind,
     transactionTagsTag,
+    importDocumentsHash,
   ];
 }
 
@@ -14323,6 +18665,99 @@ final class $$AccountsTableReferences
 
     final cache = $_typedResult.readTableOrNull(
       _recurringDestinationsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ImportDocumentsTable, List<ImportDocument>>
+  _importedDocumentsTable(_$AppDatabaseV2 db) => MultiTypedResultKey.fromTable(
+    db.importDocuments,
+    aliasName: 'accounts__uuid__import_documents__account_id',
+  );
+
+  $$ImportDocumentsTableProcessedTableManager get importedDocuments {
+    final manager = $$ImportDocumentsTableTableManager(
+      $_db,
+      $_db.importDocuments,
+    ).filter((f) => f.accountId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(_importedDocumentsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ExtractionCandidatesTable,
+    List<ExtractionCandidate>
+  >
+  _candidateAccountsTable(_$AppDatabaseV2 db) => MultiTypedResultKey.fromTable(
+    db.extractionCandidates,
+    aliasName: 'accounts__uuid__extraction_candidates__account_id',
+  );
+
+  $$ExtractionCandidatesTableProcessedTableManager get candidateAccounts {
+    final manager = $$ExtractionCandidatesTableTableManager(
+      $_db,
+      $_db.extractionCandidates,
+    ).filter((f) => f.accountId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(_candidateAccountsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ExtractionCandidatesTable,
+    List<ExtractionCandidate>
+  >
+  _candidateCounterAccountsTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.extractionCandidates,
+        aliasName: 'accounts__uuid__extraction_candidates__counter_account_id',
+      );
+
+  $$ExtractionCandidatesTableProcessedTableManager
+  get candidateCounterAccounts {
+    final manager =
+        $$ExtractionCandidatesTableTableManager(
+          $_db,
+          $_db.extractionCandidates,
+        ).filter(
+          (f) =>
+              f.counterAccountId.uuid.sqlEquals($_itemColumn<String>('uuid')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _candidateCounterAccountsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $BankStatementSummariesTable,
+    List<BankStatementSummary>
+  >
+  _bankStatementSummariesRefsTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.bankStatementSummaries,
+        aliasName: 'accounts__uuid__bank_statement_summaries__account_id',
+      );
+
+  $$BankStatementSummariesTableProcessedTableManager
+  get bankStatementSummariesRefs {
+    final manager = $$BankStatementSummariesTableTableManager(
+      $_db,
+      $_db.bankStatementSummaries,
+    ).filter((f) => f.accountId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _bankStatementSummariesRefsTable($_db),
     );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
@@ -14714,6 +19149,107 @@ class $$AccountsTableFilterComposer
                 $removeJoinBuilderFromRootComposer,
           ),
     );
+    return f(composer);
+  }
+
+  Expression<bool> importedDocuments(
+    Expression<bool> Function($$ImportDocumentsTableFilterComposer f) f,
+  ) {
+    final $$ImportDocumentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableFilterComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> candidateAccounts(
+    Expression<bool> Function($$ExtractionCandidatesTableFilterComposer f) f,
+  ) {
+    final $$ExtractionCandidatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.extractionCandidates,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExtractionCandidatesTableFilterComposer(
+            $db: $db,
+            $table: $db.extractionCandidates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> candidateCounterAccounts(
+    Expression<bool> Function($$ExtractionCandidatesTableFilterComposer f) f,
+  ) {
+    final $$ExtractionCandidatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.extractionCandidates,
+      getReferencedColumn: (t) => t.counterAccountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExtractionCandidatesTableFilterComposer(
+            $db: $db,
+            $table: $db.extractionCandidates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> bankStatementSummariesRefs(
+    Expression<bool> Function($$BankStatementSummariesTableFilterComposer f) f,
+  ) {
+    final $$BankStatementSummariesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.bankStatementSummaries,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$BankStatementSummariesTableFilterComposer(
+                $db: $db,
+                $table: $db.bankStatementSummaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
     return f(composer);
   }
 }
@@ -15159,6 +19695,109 @@ class $$AccountsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> importedDocuments<T extends Object>(
+    Expression<T> Function($$ImportDocumentsTableAnnotationComposer a) f,
+  ) {
+    final $$ImportDocumentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> candidateAccounts<T extends Object>(
+    Expression<T> Function($$ExtractionCandidatesTableAnnotationComposer a) f,
+  ) {
+    final $$ExtractionCandidatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.extractionCandidates,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExtractionCandidatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.extractionCandidates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> candidateCounterAccounts<T extends Object>(
+    Expression<T> Function($$ExtractionCandidatesTableAnnotationComposer a) f,
+  ) {
+    final $$ExtractionCandidatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.extractionCandidates,
+          getReferencedColumn: (t) => t.counterAccountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExtractionCandidatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.extractionCandidates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> bankStatementSummariesRefs<T extends Object>(
+    Expression<T> Function($$BankStatementSummariesTableAnnotationComposer a) f,
+  ) {
+    final $$BankStatementSummariesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.bankStatementSummaries,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$BankStatementSummariesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.bankStatementSummaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$AccountsTableTableManager
@@ -15188,6 +19827,10 @@ class $$AccountsTableTableManager
             bool recurringAccounts,
             bool recurringSources,
             bool recurringDestinations,
+            bool importedDocuments,
+            bool candidateAccounts,
+            bool candidateCounterAccounts,
+            bool bankStatementSummariesRefs,
           })
         > {
   $$AccountsTableTableManager(_$AppDatabaseV2 db, $AccountsTable table)
@@ -15272,6 +19915,10 @@ class $$AccountsTableTableManager
                 recurringAccounts = false,
                 recurringSources = false,
                 recurringDestinations = false,
+                importedDocuments = false,
+                candidateAccounts = false,
+                candidateCounterAccounts = false,
+                bankStatementSummariesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -15289,6 +19936,10 @@ class $$AccountsTableTableManager
                     if (recurringAccounts) db.recurringRules,
                     if (recurringSources) db.recurringRules,
                     if (recurringDestinations) db.recurringRules,
+                    if (importedDocuments) db.importDocuments,
+                    if (candidateAccounts) db.extractionCandidates,
+                    if (candidateCounterAccounts) db.extractionCandidates,
+                    if (bankStatementSummariesRefs) db.bankStatementSummaries,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -15562,6 +20213,90 @@ class $$AccountsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (importedDocuments)
+                        await $_getPrefetchedData<
+                          Account,
+                          $AccountsTable,
+                          ImportDocument
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._importedDocumentsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).importedDocuments,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.accountId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (candidateAccounts)
+                        await $_getPrefetchedData<
+                          Account,
+                          $AccountsTable,
+                          ExtractionCandidate
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._candidateAccountsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).candidateAccounts,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.accountId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (candidateCounterAccounts)
+                        await $_getPrefetchedData<
+                          Account,
+                          $AccountsTable,
+                          ExtractionCandidate
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._candidateCounterAccountsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).candidateCounterAccounts,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.counterAccountId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (bankStatementSummariesRefs)
+                        await $_getPrefetchedData<
+                          Account,
+                          $AccountsTable,
+                          BankStatementSummary
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._bankStatementSummariesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).bankStatementSummariesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.accountId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -15596,6 +20331,10 @@ typedef $$AccountsTableProcessedTableManager =
         bool recurringAccounts,
         bool recurringSources,
         bool recurringDestinations,
+        bool importedDocuments,
+        bool candidateAccounts,
+        bool candidateCounterAccounts,
+        bool bankStatementSummariesRefs,
       })
     >;
 typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
@@ -15801,6 +20540,37 @@ final class $$CategoriesTableReferences
         );
 
     final cache = $_typedResult.readTableOrNull(_recurringRulesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ExtractionCandidatesTable,
+    List<ExtractionCandidate>
+  >
+  _extractionCandidatesRefsTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.extractionCandidates,
+        aliasName:
+            'categories__category_id__extraction_candidates__category_id',
+      );
+
+  $$ExtractionCandidatesTableProcessedTableManager
+  get extractionCandidatesRefs {
+    final manager =
+        $$ExtractionCandidatesTableTableManager(
+          $_db,
+          $_db.extractionCandidates,
+        ).filter(
+          (f) => f.categoryId.categoryId.sqlEquals(
+            $_itemColumn<String>('category_id')!,
+          ),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _extractionCandidatesRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -16046,6 +20816,31 @@ class $$CategoriesTableFilterComposer
           }) => $$RecurringRulesTableFilterComposer(
             $db: $db,
             $table: $db.recurringRules,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> extractionCandidatesRefs(
+    Expression<bool> Function($$ExtractionCandidatesTableFilterComposer f) f,
+  ) {
+    final $$ExtractionCandidatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.extractionCandidates,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExtractionCandidatesTableFilterComposer(
+            $db: $db,
+            $table: $db.extractionCandidates,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -16371,6 +21166,32 @@ class $$CategoriesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> extractionCandidatesRefs<T extends Object>(
+    Expression<T> Function($$ExtractionCandidatesTableAnnotationComposer a) f,
+  ) {
+    final $$ExtractionCandidatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.categoryId,
+          referencedTable: $db.extractionCandidates,
+          getReferencedColumn: (t) => t.categoryId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExtractionCandidatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.extractionCandidates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$CategoriesTableTableManager
@@ -16395,6 +21216,7 @@ class $$CategoriesTableTableManager
             bool transactionTemplatesRefs,
             bool budgetLinesRefs,
             bool recurringRulesRefs,
+            bool extractionCandidatesRefs,
           })
         > {
   $$CategoriesTableTableManager(_$AppDatabaseV2 db, $CategoriesTable table)
@@ -16474,6 +21296,7 @@ class $$CategoriesTableTableManager
                 transactionTemplatesRefs = false,
                 budgetLinesRefs = false,
                 recurringRulesRefs = false,
+                extractionCandidatesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -16485,6 +21308,7 @@ class $$CategoriesTableTableManager
                     if (transactionTemplatesRefs) db.transactionTemplates,
                     if (budgetLinesRefs) db.budgetLines,
                     if (recurringRulesRefs) db.recurringRules,
+                    if (extractionCandidatesRefs) db.extractionCandidates,
                   ],
                   addJoins:
                       <
@@ -16665,6 +21489,27 @@ class $$CategoriesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (extractionCandidatesRefs)
+                        await $_getPrefetchedData<
+                          Category,
+                          $CategoriesTable,
+                          ExtractionCandidate
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences
+                              ._extractionCandidatesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CategoriesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).extractionCandidatesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.categoryId == item.categoryId,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -16694,6 +21539,7 @@ typedef $$CategoriesTableProcessedTableManager =
         bool transactionTemplatesRefs,
         bool budgetLinesRefs,
         bool recurringRulesRefs,
+        bool extractionCandidatesRefs,
       })
     >;
 typedef $$LedgerAccountsTableCreateCompanionBuilder =
@@ -17915,6 +22761,27 @@ final class $$CreditCardsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$ImportDocumentsTable, List<ImportDocument>>
+  _importedCardDocumentsTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.importDocuments,
+        aliasName: 'credit_cards__uuid__import_documents__credit_card_id',
+      );
+
+  $$ImportDocumentsTableProcessedTableManager get importedCardDocuments {
+    final manager =
+        $$ImportDocumentsTableTableManager($_db, $_db.importDocuments).filter(
+          (f) => f.creditCardId.uuid.sqlEquals($_itemColumn<String>('uuid')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _importedCardDocumentsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CreditCardsTableFilterComposer
@@ -18035,6 +22902,31 @@ class $$CreditCardsTableFilterComposer
           }) => $$CardStatementsTableFilterComposer(
             $db: $db,
             $table: $db.cardStatements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> importedCardDocuments(
+    Expression<bool> Function($$ImportDocumentsTableFilterComposer f) f,
+  ) {
+    final $$ImportDocumentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.creditCardId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableFilterComposer(
+            $db: $db,
+            $table: $db.importDocuments,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -18241,6 +23133,31 @@ class $$CreditCardsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> importedCardDocuments<T extends Object>(
+    Expression<T> Function($$ImportDocumentsTableAnnotationComposer a) f,
+  ) {
+    final $$ImportDocumentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.creditCardId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CreditCardsTableTableManager
@@ -18260,6 +23177,7 @@ class $$CreditCardsTableTableManager
             bool accountId,
             bool cardEmis,
             bool cardStatementsRefs,
+            bool importedCardDocuments,
           })
         > {
   $$CreditCardsTableTableManager(_$AppDatabaseV2 db, $CreditCardsTable table)
@@ -18334,12 +23252,14 @@ class $$CreditCardsTableTableManager
                 accountId = false,
                 cardEmis = false,
                 cardStatementsRefs = false,
+                importedCardDocuments = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (cardEmis) db.emiSchedules,
                     if (cardStatementsRefs) db.cardStatements,
+                    if (importedCardDocuments) db.importDocuments,
                   ],
                   addJoins:
                       <
@@ -18415,6 +23335,27 @@ class $$CreditCardsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (importedCardDocuments)
+                        await $_getPrefetchedData<
+                          CreditCard,
+                          $CreditCardsTable,
+                          ImportDocument
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CreditCardsTableReferences
+                              ._importedCardDocumentsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CreditCardsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).importedCardDocuments,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.creditCardId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -18439,6 +23380,7 @@ typedef $$CreditCardsTableProcessedTableManager =
         bool accountId,
         bool cardEmis,
         bool cardStatementsRefs,
+        bool importedCardDocuments,
       })
     >;
 typedef $$EmiSchedulesTableCreateCompanionBuilder =
@@ -19708,6 +24650,61 @@ final class $$FinancialTransactionsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<
+    $ExtractionCandidatesTable,
+    List<ExtractionCandidate>
+  >
+  _matchedCandidatesTable(_$AppDatabaseV2 db) => MultiTypedResultKey.fromTable(
+    db.extractionCandidates,
+    aliasName: 'financial_transactions__uuid__extraction_candidates__matched_transaction_id',
+  );
+
+  $$ExtractionCandidatesTableProcessedTableManager get matchedCandidates {
+    final manager =
+        $$ExtractionCandidatesTableTableManager(
+          $_db,
+          $_db.extractionCandidates,
+        ).filter(
+          (f) => f.matchedTransactionId.uuid.sqlEquals(
+            $_itemColumn<String>('uuid')!,
+          ),
+        );
+
+    final cache = $_typedResult.readTableOrNull(_matchedCandidatesTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ExtractionCandidatesTable,
+    List<ExtractionCandidate>
+  >
+  _confirmedCandidatesTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.extractionCandidates,
+        aliasName: 'financial_transactions__uuid__extraction_candidates__confirmed_transaction_id',
+      );
+
+  $$ExtractionCandidatesTableProcessedTableManager get confirmedCandidates {
+    final manager =
+        $$ExtractionCandidatesTableTableManager(
+          $_db,
+          $_db.extractionCandidates,
+        ).filter(
+          (f) => f.confirmedTransactionId.uuid.sqlEquals(
+            $_itemColumn<String>('uuid')!,
+          ),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _confirmedCandidatesTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$FinancialTransactionsTableFilterComposer
@@ -20101,6 +25098,56 @@ class $$FinancialTransactionsTableFilterComposer
           }) => $$ScheduledOccurrencesTableFilterComposer(
             $db: $db,
             $table: $db.scheduledOccurrences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> matchedCandidates(
+    Expression<bool> Function($$ExtractionCandidatesTableFilterComposer f) f,
+  ) {
+    final $$ExtractionCandidatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.extractionCandidates,
+      getReferencedColumn: (t) => t.matchedTransactionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExtractionCandidatesTableFilterComposer(
+            $db: $db,
+            $table: $db.extractionCandidates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> confirmedCandidates(
+    Expression<bool> Function($$ExtractionCandidatesTableFilterComposer f) f,
+  ) {
+    final $$ExtractionCandidatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.extractionCandidates,
+      getReferencedColumn: (t) => t.confirmedTransactionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExtractionCandidatesTableFilterComposer(
+            $db: $db,
+            $table: $db.extractionCandidates,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -20772,6 +25819,58 @@ class $$FinancialTransactionsTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> matchedCandidates<T extends Object>(
+    Expression<T> Function($$ExtractionCandidatesTableAnnotationComposer a) f,
+  ) {
+    final $$ExtractionCandidatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.extractionCandidates,
+          getReferencedColumn: (t) => t.matchedTransactionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExtractionCandidatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.extractionCandidates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> confirmedCandidates<T extends Object>(
+    Expression<T> Function($$ExtractionCandidatesTableAnnotationComposer a) f,
+  ) {
+    final $$ExtractionCandidatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.extractionCandidates,
+          getReferencedColumn: (t) => t.confirmedTransactionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExtractionCandidatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.extractionCandidates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$FinancialTransactionsTableTableManager
@@ -20801,6 +25900,8 @@ class $$FinancialTransactionsTableTableManager
             bool transactionHistoryRefs,
             bool transactionTagsRefs,
             bool scheduledOccurrencesRefs,
+            bool matchedCandidates,
+            bool confirmedCandidates,
           })
         > {
   $$FinancialTransactionsTableTableManager(
@@ -20955,6 +26056,8 @@ class $$FinancialTransactionsTableTableManager
                 transactionHistoryRefs = false,
                 transactionTagsRefs = false,
                 scheduledOccurrencesRefs = false,
+                matchedCandidates = false,
+                confirmedCandidates = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -20964,6 +26067,8 @@ class $$FinancialTransactionsTableTableManager
                     if (transactionHistoryRefs) db.transactionHistory,
                     if (transactionTagsRefs) db.transactionTags,
                     if (scheduledOccurrencesRefs) db.scheduledOccurrences,
+                    if (matchedCandidates) db.extractionCandidates,
+                    if (confirmedCandidates) db.extractionCandidates,
                   ],
                   addJoins:
                       <
@@ -21200,6 +26305,50 @@ class $$FinancialTransactionsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (matchedCandidates)
+                        await $_getPrefetchedData<
+                          FinancialTransaction,
+                          $FinancialTransactionsTable,
+                          ExtractionCandidate
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$FinancialTransactionsTableReferences
+                                  ._matchedCandidatesTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$FinancialTransactionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).matchedCandidates,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.matchedTransactionId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (confirmedCandidates)
+                        await $_getPrefetchedData<
+                          FinancialTransaction,
+                          $FinancialTransactionsTable,
+                          ExtractionCandidate
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$FinancialTransactionsTableReferences
+                                  ._confirmedCandidatesTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$FinancialTransactionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).confirmedCandidates,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.confirmedTransactionId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -21234,6 +26383,8 @@ typedef $$FinancialTransactionsTableProcessedTableManager =
         bool transactionHistoryRefs,
         bool transactionTagsRefs,
         bool scheduledOccurrencesRefs,
+        bool matchedCandidates,
+        bool confirmedCandidates,
       })
     >;
 typedef $$PostingsTableCreateCompanionBuilder = PostingsCompanion Function({
@@ -27814,6 +32965,3301 @@ typedef $$CardStatementsTableProcessedTableManager =
       CardStatement,
       PrefetchHooks Function({bool creditCardId})
     >;
+typedef $$ImportBatchesTableCreateCompanionBuilder =
+    ImportBatchesCompanion Function({
+      Value<int> id,
+      required String uuid,
+      required String sourceKind,
+      Value<String> state,
+      Value<int> fileCount,
+      Value<int> confirmedCount,
+      Value<int> duplicateCount,
+      Value<int> filesDeletedCount,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+    });
+typedef $$ImportBatchesTableUpdateCompanionBuilder =
+    ImportBatchesCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<String> sourceKind,
+      Value<String> state,
+      Value<int> fileCount,
+      Value<int> confirmedCount,
+      Value<int> duplicateCount,
+      Value<int> filesDeletedCount,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$ImportBatchesTableReferences
+    extends BaseReferences<_$AppDatabaseV2, $ImportBatchesTable, ImportBatch> {
+  $$ImportBatchesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$ImportDocumentsTable, List<ImportDocument>>
+  _importDocumentsRefsTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.importDocuments,
+        aliasName: 'import_batches__uuid__import_documents__batch_id',
+      );
+
+  $$ImportDocumentsTableProcessedTableManager get importDocumentsRefs {
+    final manager = $$ImportDocumentsTableTableManager(
+      $_db,
+      $_db.importDocuments,
+    ).filter((f) => f.batchId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _importDocumentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ImportBatchesTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $ImportBatchesTable> {
+  $$ImportBatchesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceKind => $composableBuilder(
+    column: $table.sourceKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fileCount => $composableBuilder(
+    column: $table.fileCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get confirmedCount => $composableBuilder(
+    column: $table.confirmedCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get duplicateCount => $composableBuilder(
+    column: $table.duplicateCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get filesDeletedCount => $composableBuilder(
+    column: $table.filesDeletedCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> importDocumentsRefs(
+    Expression<bool> Function($$ImportDocumentsTableFilterComposer f) f,
+  ) {
+    final $$ImportDocumentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.batchId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableFilterComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ImportBatchesTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $ImportBatchesTable> {
+  $$ImportBatchesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceKind => $composableBuilder(
+    column: $table.sourceKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileCount => $composableBuilder(
+    column: $table.fileCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get confirmedCount => $composableBuilder(
+    column: $table.confirmedCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get duplicateCount => $composableBuilder(
+    column: $table.duplicateCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get filesDeletedCount => $composableBuilder(
+    column: $table.filesDeletedCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ImportBatchesTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $ImportBatchesTable> {
+  $$ImportBatchesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceKind => $composableBuilder(
+    column: $table.sourceKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<int> get fileCount =>
+      $composableBuilder(column: $table.fileCount, builder: (column) => column);
+
+  GeneratedColumn<int> get confirmedCount => $composableBuilder(
+    column: $table.confirmedCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get duplicateCount => $composableBuilder(
+    column: $table.duplicateCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get filesDeletedCount => $composableBuilder(
+    column: $table.filesDeletedCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> importDocumentsRefs<T extends Object>(
+    Expression<T> Function($$ImportDocumentsTableAnnotationComposer a) f,
+  ) {
+    final $$ImportDocumentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.batchId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ImportBatchesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $ImportBatchesTable,
+          ImportBatch,
+          $$ImportBatchesTableFilterComposer,
+          $$ImportBatchesTableOrderingComposer,
+          $$ImportBatchesTableAnnotationComposer,
+          $$ImportBatchesTableCreateCompanionBuilder,
+          $$ImportBatchesTableUpdateCompanionBuilder,
+          (ImportBatch, $$ImportBatchesTableReferences),
+          ImportBatch,
+          PrefetchHooks Function({bool importDocumentsRefs})
+        > {
+  $$ImportBatchesTableTableManager(
+    _$AppDatabaseV2 db,
+    $ImportBatchesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ImportBatchesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ImportBatchesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ImportBatchesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> sourceKind = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<int> fileCount = const Value.absent(),
+                Value<int> confirmedCount = const Value.absent(),
+                Value<int> duplicateCount = const Value.absent(),
+                Value<int> filesDeletedCount = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => ImportBatchesCompanion(
+                id: id,
+                uuid: uuid,
+                sourceKind: sourceKind,
+                state: state,
+                fileCount: fileCount,
+                confirmedCount: confirmedCount,
+                duplicateCount: duplicateCount,
+                filesDeletedCount: filesDeletedCount,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                required String sourceKind,
+                Value<String> state = const Value.absent(),
+                Value<int> fileCount = const Value.absent(),
+                Value<int> confirmedCount = const Value.absent(),
+                Value<int> duplicateCount = const Value.absent(),
+                Value<int> filesDeletedCount = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+              }) => ImportBatchesCompanion.insert(
+                id: id,
+                uuid: uuid,
+                sourceKind: sourceKind,
+                state: state,
+                fileCount: fileCount,
+                confirmedCount: confirmedCount,
+                duplicateCount: duplicateCount,
+                filesDeletedCount: filesDeletedCount,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ImportBatchesTable, ImportBatch>(table),
+                  $$ImportBatchesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({importDocumentsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (importDocumentsRefs) db.importDocuments,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (importDocumentsRefs)
+                    await $_getPrefetchedData<
+                      ImportBatch,
+                      $ImportBatchesTable,
+                      ImportDocument
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ImportBatchesTableReferences
+                          ._importDocumentsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ImportBatchesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).importDocumentsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where((e) => e.batchId == item.uuid),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ImportBatchesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $ImportBatchesTable,
+      ImportBatch,
+      $$ImportBatchesTableFilterComposer,
+      $$ImportBatchesTableOrderingComposer,
+      $$ImportBatchesTableAnnotationComposer,
+      $$ImportBatchesTableCreateCompanionBuilder,
+      $$ImportBatchesTableUpdateCompanionBuilder,
+      (ImportBatch, $$ImportBatchesTableReferences),
+      ImportBatch,
+      PrefetchHooks Function({bool importDocumentsRefs})
+    >;
+typedef $$ImportDocumentsTableCreateCompanionBuilder =
+    ImportDocumentsCompanion Function({
+      Value<int> id,
+      required String uuid,
+      required String batchId,
+      Value<String?> accountId,
+      Value<String?> creditCardId,
+      Value<String> documentKind,
+      required String format,
+      Value<String?> originalFileName,
+      Value<String?> storedPath,
+      Value<String?> mimeType,
+      Value<int?> pageCount,
+      Value<int> classificationConfidence,
+      Value<String?> issuer,
+      Value<DateTime?> statementPeriodStart,
+      Value<DateTime?> statementPeriodEnd,
+      Value<bool> passwordProtected,
+      required String contentHash,
+      Value<String?> csvMapping,
+      Value<String?> pendingCardTotals,
+      Value<DateTime?> retentionExpiresAt,
+      Value<String> state,
+      Value<String?> failureReason,
+      required DateTime createdAt,
+    });
+typedef $$ImportDocumentsTableUpdateCompanionBuilder =
+    ImportDocumentsCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<String> batchId,
+      Value<String?> accountId,
+      Value<String?> creditCardId,
+      Value<String> documentKind,
+      Value<String> format,
+      Value<String?> originalFileName,
+      Value<String?> storedPath,
+      Value<String?> mimeType,
+      Value<int?> pageCount,
+      Value<int> classificationConfidence,
+      Value<String?> issuer,
+      Value<DateTime?> statementPeriodStart,
+      Value<DateTime?> statementPeriodEnd,
+      Value<bool> passwordProtected,
+      Value<String> contentHash,
+      Value<String?> csvMapping,
+      Value<String?> pendingCardTotals,
+      Value<DateTime?> retentionExpiresAt,
+      Value<String> state,
+      Value<String?> failureReason,
+      Value<DateTime> createdAt,
+    });
+
+final class $$ImportDocumentsTableReferences
+    extends
+        BaseReferences<_$AppDatabaseV2, $ImportDocumentsTable, ImportDocument> {
+  $$ImportDocumentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ImportBatchesTable _batchIdTable(_$AppDatabaseV2 db) => db
+      .importBatches
+      .createAlias('import_documents__batch_id__import_batches__uuid');
+
+  $$ImportBatchesTableProcessedTableManager get batchId {
+    final $_column = $_itemColumn<String>('batch_id')!;
+
+    final manager = $$ImportBatchesTableTableManager(
+      $_db,
+      $_db.importBatches,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_batchIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $AccountsTable _accountIdTable(_$AppDatabaseV2 db) =>
+      db.accounts.createAlias('import_documents__account_id__accounts__uuid');
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<String>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CreditCardsTable _creditCardIdTable(_$AppDatabaseV2 db) => db
+      .creditCards
+      .createAlias('import_documents__credit_card_id__credit_cards__uuid');
+
+  $$CreditCardsTableProcessedTableManager? get creditCardId {
+    final $_column = $_itemColumn<String>('credit_card_id');
+    if ($_column == null) return null;
+    final manager = $$CreditCardsTableTableManager(
+      $_db,
+      $_db.creditCards,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_creditCardIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ExtractionCandidatesTable,
+    List<ExtractionCandidate>
+  >
+  _extractionCandidatesRefsTable(_$AppDatabaseV2 db) =>
+      MultiTypedResultKey.fromTable(
+        db.extractionCandidates,
+        aliasName: 'import_documents__uuid__extraction_candidates__document_id',
+      );
+
+  $$ExtractionCandidatesTableProcessedTableManager
+  get extractionCandidatesRefs {
+    final manager = $$ExtractionCandidatesTableTableManager(
+      $_db,
+      $_db.extractionCandidates,
+    ).filter((f) => f.documentId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _extractionCandidatesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $BankStatementSummariesTable,
+    List<BankStatementSummary>
+  >
+  _bankStatementSummariesRefsTable(
+    _$AppDatabaseV2 db,
+  ) => MultiTypedResultKey.fromTable(
+    db.bankStatementSummaries,
+    aliasName:
+        'import_documents__uuid__bank_statement_summaries__import_document_id',
+  );
+
+  $$BankStatementSummariesTableProcessedTableManager
+  get bankStatementSummariesRefs {
+    final manager =
+        $$BankStatementSummariesTableTableManager(
+          $_db,
+          $_db.bankStatementSummaries,
+        ).filter(
+          (f) =>
+              f.importDocumentId.uuid.sqlEquals($_itemColumn<String>('uuid')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _bankStatementSummariesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ImportDocumentsTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $ImportDocumentsTable> {
+  $$ImportDocumentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentKind => $composableBuilder(
+    column: $table.documentKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalFileName => $composableBuilder(
+    column: $table.originalFileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storedPath => $composableBuilder(
+    column: $table.storedPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get classificationConfidence => $composableBuilder(
+    column: $table.classificationConfidence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issuer => $composableBuilder(
+    column: $table.issuer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get statementPeriodStart => $composableBuilder(
+    column: $table.statementPeriodStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get statementPeriodEnd => $composableBuilder(
+    column: $table.statementPeriodEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get passwordProtected => $composableBuilder(
+    column: $table.passwordProtected,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contentHash => $composableBuilder(
+    column: $table.contentHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get csvMapping => $composableBuilder(
+    column: $table.csvMapping,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pendingCardTotals => $composableBuilder(
+    column: $table.pendingCardTotals,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get retentionExpiresAt => $composableBuilder(
+    column: $table.retentionExpiresAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get failureReason => $composableBuilder(
+    column: $table.failureReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ImportBatchesTableFilterComposer get batchId {
+    final $$ImportBatchesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.batchId,
+      referencedTable: $db.importBatches,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportBatchesTableFilterComposer(
+            $db: $db,
+            $table: $db.importBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CreditCardsTableFilterComposer get creditCardId {
+    final $$CreditCardsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.creditCardId,
+      referencedTable: $db.creditCards,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CreditCardsTableFilterComposer(
+            $db: $db,
+            $table: $db.creditCards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> extractionCandidatesRefs(
+    Expression<bool> Function($$ExtractionCandidatesTableFilterComposer f) f,
+  ) {
+    final $$ExtractionCandidatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.extractionCandidates,
+      getReferencedColumn: (t) => t.documentId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExtractionCandidatesTableFilterComposer(
+            $db: $db,
+            $table: $db.extractionCandidates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> bankStatementSummariesRefs(
+    Expression<bool> Function($$BankStatementSummariesTableFilterComposer f) f,
+  ) {
+    final $$BankStatementSummariesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.bankStatementSummaries,
+          getReferencedColumn: (t) => t.importDocumentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$BankStatementSummariesTableFilterComposer(
+                $db: $db,
+                $table: $db.bankStatementSummaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ImportDocumentsTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $ImportDocumentsTable> {
+  $$ImportDocumentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentKind => $composableBuilder(
+    column: $table.documentKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalFileName => $composableBuilder(
+    column: $table.originalFileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storedPath => $composableBuilder(
+    column: $table.storedPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get classificationConfidence => $composableBuilder(
+    column: $table.classificationConfidence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issuer => $composableBuilder(
+    column: $table.issuer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get statementPeriodStart => $composableBuilder(
+    column: $table.statementPeriodStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get statementPeriodEnd => $composableBuilder(
+    column: $table.statementPeriodEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get passwordProtected => $composableBuilder(
+    column: $table.passwordProtected,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contentHash => $composableBuilder(
+    column: $table.contentHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get csvMapping => $composableBuilder(
+    column: $table.csvMapping,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingCardTotals => $composableBuilder(
+    column: $table.pendingCardTotals,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get retentionExpiresAt => $composableBuilder(
+    column: $table.retentionExpiresAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get failureReason => $composableBuilder(
+    column: $table.failureReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ImportBatchesTableOrderingComposer get batchId {
+    final $$ImportBatchesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.batchId,
+      referencedTable: $db.importBatches,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportBatchesTableOrderingComposer(
+            $db: $db,
+            $table: $db.importBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CreditCardsTableOrderingComposer get creditCardId {
+    final $$CreditCardsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.creditCardId,
+      referencedTable: $db.creditCards,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CreditCardsTableOrderingComposer(
+            $db: $db,
+            $table: $db.creditCards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ImportDocumentsTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $ImportDocumentsTable> {
+  $$ImportDocumentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<String> get documentKind => $composableBuilder(
+    column: $table.documentKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => column);
+
+  GeneratedColumn<String> get originalFileName => $composableBuilder(
+    column: $table.originalFileName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get storedPath => $composableBuilder(
+    column: $table.storedPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get mimeType =>
+      $composableBuilder(column: $table.mimeType, builder: (column) => column);
+
+  GeneratedColumn<int> get pageCount =>
+      $composableBuilder(column: $table.pageCount, builder: (column) => column);
+
+  GeneratedColumn<int> get classificationConfidence => $composableBuilder(
+    column: $table.classificationConfidence,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get issuer =>
+      $composableBuilder(column: $table.issuer, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get statementPeriodStart => $composableBuilder(
+    column: $table.statementPeriodStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get statementPeriodEnd => $composableBuilder(
+    column: $table.statementPeriodEnd,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get passwordProtected => $composableBuilder(
+    column: $table.passwordProtected,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get contentHash => $composableBuilder(
+    column: $table.contentHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get csvMapping => $composableBuilder(
+    column: $table.csvMapping,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pendingCardTotals => $composableBuilder(
+    column: $table.pendingCardTotals,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get retentionExpiresAt => $composableBuilder(
+    column: $table.retentionExpiresAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get failureReason => $composableBuilder(
+    column: $table.failureReason,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$ImportBatchesTableAnnotationComposer get batchId {
+    final $$ImportBatchesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.batchId,
+      referencedTable: $db.importBatches,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportBatchesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CreditCardsTableAnnotationComposer get creditCardId {
+    final $$CreditCardsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.creditCardId,
+      referencedTable: $db.creditCards,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CreditCardsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.creditCards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> extractionCandidatesRefs<T extends Object>(
+    Expression<T> Function($$ExtractionCandidatesTableAnnotationComposer a) f,
+  ) {
+    final $$ExtractionCandidatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.extractionCandidates,
+          getReferencedColumn: (t) => t.documentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExtractionCandidatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.extractionCandidates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> bankStatementSummariesRefs<T extends Object>(
+    Expression<T> Function($$BankStatementSummariesTableAnnotationComposer a) f,
+  ) {
+    final $$BankStatementSummariesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.uuid,
+          referencedTable: $db.bankStatementSummaries,
+          getReferencedColumn: (t) => t.importDocumentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$BankStatementSummariesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.bankStatementSummaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ImportDocumentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $ImportDocumentsTable,
+          ImportDocument,
+          $$ImportDocumentsTableFilterComposer,
+          $$ImportDocumentsTableOrderingComposer,
+          $$ImportDocumentsTableAnnotationComposer,
+          $$ImportDocumentsTableCreateCompanionBuilder,
+          $$ImportDocumentsTableUpdateCompanionBuilder,
+          (ImportDocument, $$ImportDocumentsTableReferences),
+          ImportDocument,
+          PrefetchHooks Function({
+            bool batchId,
+            bool accountId,
+            bool creditCardId,
+            bool extractionCandidatesRefs,
+            bool bankStatementSummariesRefs,
+          })
+        > {
+  $$ImportDocumentsTableTableManager(
+    _$AppDatabaseV2 db,
+    $ImportDocumentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ImportDocumentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ImportDocumentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ImportDocumentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> batchId = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> creditCardId = const Value.absent(),
+                Value<String> documentKind = const Value.absent(),
+                Value<String> format = const Value.absent(),
+                Value<String?> originalFileName = const Value.absent(),
+                Value<String?> storedPath = const Value.absent(),
+                Value<String?> mimeType = const Value.absent(),
+                Value<int?> pageCount = const Value.absent(),
+                Value<int> classificationConfidence = const Value.absent(),
+                Value<String?> issuer = const Value.absent(),
+                Value<DateTime?> statementPeriodStart = const Value.absent(),
+                Value<DateTime?> statementPeriodEnd = const Value.absent(),
+                Value<bool> passwordProtected = const Value.absent(),
+                Value<String> contentHash = const Value.absent(),
+                Value<String?> csvMapping = const Value.absent(),
+                Value<String?> pendingCardTotals = const Value.absent(),
+                Value<DateTime?> retentionExpiresAt = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> failureReason = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => ImportDocumentsCompanion(
+                id: id,
+                uuid: uuid,
+                batchId: batchId,
+                accountId: accountId,
+                creditCardId: creditCardId,
+                documentKind: documentKind,
+                format: format,
+                originalFileName: originalFileName,
+                storedPath: storedPath,
+                mimeType: mimeType,
+                pageCount: pageCount,
+                classificationConfidence: classificationConfidence,
+                issuer: issuer,
+                statementPeriodStart: statementPeriodStart,
+                statementPeriodEnd: statementPeriodEnd,
+                passwordProtected: passwordProtected,
+                contentHash: contentHash,
+                csvMapping: csvMapping,
+                pendingCardTotals: pendingCardTotals,
+                retentionExpiresAt: retentionExpiresAt,
+                state: state,
+                failureReason: failureReason,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                required String batchId,
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> creditCardId = const Value.absent(),
+                Value<String> documentKind = const Value.absent(),
+                required String format,
+                Value<String?> originalFileName = const Value.absent(),
+                Value<String?> storedPath = const Value.absent(),
+                Value<String?> mimeType = const Value.absent(),
+                Value<int?> pageCount = const Value.absent(),
+                Value<int> classificationConfidence = const Value.absent(),
+                Value<String?> issuer = const Value.absent(),
+                Value<DateTime?> statementPeriodStart = const Value.absent(),
+                Value<DateTime?> statementPeriodEnd = const Value.absent(),
+                Value<bool> passwordProtected = const Value.absent(),
+                required String contentHash,
+                Value<String?> csvMapping = const Value.absent(),
+                Value<String?> pendingCardTotals = const Value.absent(),
+                Value<DateTime?> retentionExpiresAt = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> failureReason = const Value.absent(),
+                required DateTime createdAt,
+              }) => ImportDocumentsCompanion.insert(
+                id: id,
+                uuid: uuid,
+                batchId: batchId,
+                accountId: accountId,
+                creditCardId: creditCardId,
+                documentKind: documentKind,
+                format: format,
+                originalFileName: originalFileName,
+                storedPath: storedPath,
+                mimeType: mimeType,
+                pageCount: pageCount,
+                classificationConfidence: classificationConfidence,
+                issuer: issuer,
+                statementPeriodStart: statementPeriodStart,
+                statementPeriodEnd: statementPeriodEnd,
+                passwordProtected: passwordProtected,
+                contentHash: contentHash,
+                csvMapping: csvMapping,
+                pendingCardTotals: pendingCardTotals,
+                retentionExpiresAt: retentionExpiresAt,
+                state: state,
+                failureReason: failureReason,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ImportDocumentsTable, ImportDocument>(table),
+                  $$ImportDocumentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                batchId = false,
+                accountId = false,
+                creditCardId = false,
+                extractionCandidatesRefs = false,
+                bankStatementSummariesRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (extractionCandidatesRefs) db.extractionCandidates,
+                    if (bankStatementSummariesRefs) db.bankStatementSummaries,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (batchId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.batchId,
+                            referencedTable: $$ImportDocumentsTableReferences
+                                ._batchIdTable(db),
+                            referencedColumn: $$ImportDocumentsTableReferences
+                                ._batchIdTable(db)
+                                .uuid,
+                          ) as T;
+                        }
+                        if (accountId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.accountId,
+                            referencedTable: $$ImportDocumentsTableReferences
+                                ._accountIdTable(db),
+                            referencedColumn: $$ImportDocumentsTableReferences
+                                ._accountIdTable(db)
+                                .uuid,
+                          ) as T;
+                        }
+                        if (creditCardId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.creditCardId,
+                            referencedTable: $$ImportDocumentsTableReferences
+                                ._creditCardIdTable(db),
+                            referencedColumn: $$ImportDocumentsTableReferences
+                                ._creditCardIdTable(db)
+                                .uuid,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (extractionCandidatesRefs)
+                        await $_getPrefetchedData<
+                          ImportDocument,
+                          $ImportDocumentsTable,
+                          ExtractionCandidate
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ImportDocumentsTableReferences
+                              ._extractionCandidatesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ImportDocumentsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).extractionCandidatesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.documentId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (bankStatementSummariesRefs)
+                        await $_getPrefetchedData<
+                          ImportDocument,
+                          $ImportDocumentsTable,
+                          BankStatementSummary
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ImportDocumentsTableReferences
+                              ._bankStatementSummariesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ImportDocumentsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).bankStatementSummariesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.importDocumentId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ImportDocumentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $ImportDocumentsTable,
+      ImportDocument,
+      $$ImportDocumentsTableFilterComposer,
+      $$ImportDocumentsTableOrderingComposer,
+      $$ImportDocumentsTableAnnotationComposer,
+      $$ImportDocumentsTableCreateCompanionBuilder,
+      $$ImportDocumentsTableUpdateCompanionBuilder,
+      (ImportDocument, $$ImportDocumentsTableReferences),
+      ImportDocument,
+      PrefetchHooks Function({
+        bool batchId,
+        bool accountId,
+        bool creditCardId,
+        bool extractionCandidatesRefs,
+        bool bankStatementSummariesRefs,
+      })
+    >;
+typedef $$ExtractionCandidatesTableCreateCompanionBuilder =
+    ExtractionCandidatesCompanion Function({
+      Value<int> id,
+      required String uuid,
+      required String documentId,
+      required int lineIndex,
+      Value<DateTime?> occurredAt,
+      Value<String?> description,
+      Value<String?> merchant,
+      Value<int?> amountMinorUnits,
+      Value<String> direction,
+      Value<String?> rawAmountText,
+      Value<String?> reference,
+      Value<String?> channel,
+      Value<int?> runningBalanceMinorUnits,
+      Value<String> fieldMeta,
+      Value<String> entryKind,
+      Value<String?> accountId,
+      Value<String?> counterAccountId,
+      Value<String?> categoryId,
+      Value<String?> matchedTransactionId,
+      Value<int?> duplicateScore,
+      Value<String?> duplicateReason,
+      Value<String> state,
+      Value<String?> confirmedTransactionId,
+      Value<DateTime?> reviewedAt,
+    });
+typedef $$ExtractionCandidatesTableUpdateCompanionBuilder =
+    ExtractionCandidatesCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<String> documentId,
+      Value<int> lineIndex,
+      Value<DateTime?> occurredAt,
+      Value<String?> description,
+      Value<String?> merchant,
+      Value<int?> amountMinorUnits,
+      Value<String> direction,
+      Value<String?> rawAmountText,
+      Value<String?> reference,
+      Value<String?> channel,
+      Value<int?> runningBalanceMinorUnits,
+      Value<String> fieldMeta,
+      Value<String> entryKind,
+      Value<String?> accountId,
+      Value<String?> counterAccountId,
+      Value<String?> categoryId,
+      Value<String?> matchedTransactionId,
+      Value<int?> duplicateScore,
+      Value<String?> duplicateReason,
+      Value<String> state,
+      Value<String?> confirmedTransactionId,
+      Value<DateTime?> reviewedAt,
+    });
+
+final class $$ExtractionCandidatesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabaseV2,
+          $ExtractionCandidatesTable,
+          ExtractionCandidate
+        > {
+  $$ExtractionCandidatesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ImportDocumentsTable _documentIdTable(_$AppDatabaseV2 db) =>
+      db.importDocuments.createAlias(
+        'extraction_candidates__document_id__import_documents__uuid',
+      );
+
+  $$ImportDocumentsTableProcessedTableManager get documentId {
+    final $_column = $_itemColumn<String>('document_id')!;
+
+    final manager = $$ImportDocumentsTableTableManager(
+      $_db,
+      $_db.importDocuments,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_documentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $AccountsTable _accountIdTable(_$AppDatabaseV2 db) => db.accounts
+      .createAlias('extraction_candidates__account_id__accounts__uuid');
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<String>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $AccountsTable _counterAccountIdTable(_$AppDatabaseV2 db) => db
+      .accounts
+      .createAlias('extraction_candidates__counter_account_id__accounts__uuid');
+
+  $$AccountsTableProcessedTableManager? get counterAccountId {
+    final $_column = $_itemColumn<String>('counter_account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_counterAccountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CategoriesTable _categoryIdTable(_$AppDatabaseV2 db) =>
+      db.categories.createAlias(
+        'extraction_candidates__category_id__categories__category_id',
+      );
+
+  $$CategoriesTableProcessedTableManager? get categoryId {
+    final $_column = $_itemColumn<String>('category_id');
+    if ($_column == null) return null;
+    final manager = $$CategoriesTableTableManager(
+      $_db,
+      $_db.categories,
+    ).filter((f) => f.categoryId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $FinancialTransactionsTable _matchedTransactionIdTable(
+    _$AppDatabaseV2 db,
+  ) => db.financialTransactions.createAlias(
+    'extraction_candidates__matched_transaction_id__financial_transactions__uuid',
+  );
+
+  $$FinancialTransactionsTableProcessedTableManager? get matchedTransactionId {
+    final $_column = $_itemColumn<String>('matched_transaction_id');
+    if ($_column == null) return null;
+    final manager = $$FinancialTransactionsTableTableManager(
+      $_db,
+      $_db.financialTransactions,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(
+      _matchedTransactionIdTable($_db),
+    );
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $FinancialTransactionsTable _confirmedTransactionIdTable(
+    _$AppDatabaseV2 db,
+  ) => db.financialTransactions.createAlias(
+    'extraction_candidates__confirmed_transaction_id__financial_transactions__uuid',
+  );
+
+  $$FinancialTransactionsTableProcessedTableManager?
+  get confirmedTransactionId {
+    final $_column = $_itemColumn<String>('confirmed_transaction_id');
+    if ($_column == null) return null;
+    final manager = $$FinancialTransactionsTableTableManager(
+      $_db,
+      $_db.financialTransactions,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(
+      _confirmedTransactionIdTable($_db),
+    );
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExtractionCandidatesTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $ExtractionCandidatesTable> {
+  $$ExtractionCandidatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lineIndex => $composableBuilder(
+    column: $table.lineIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get merchant => $composableBuilder(
+    column: $table.merchant,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinorUnits => $composableBuilder(
+    column: $table.amountMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get direction => $composableBuilder(
+    column: $table.direction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rawAmountText => $composableBuilder(
+    column: $table.rawAmountText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get channel => $composableBuilder(
+    column: $table.channel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get runningBalanceMinorUnits => $composableBuilder(
+    column: $table.runningBalanceMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fieldMeta => $composableBuilder(
+    column: $table.fieldMeta,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryKind => $composableBuilder(
+    column: $table.entryKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get duplicateScore => $composableBuilder(
+    column: $table.duplicateScore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get duplicateReason => $composableBuilder(
+    column: $table.duplicateReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ImportDocumentsTableFilterComposer get documentId {
+    final $$ImportDocumentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.documentId,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableFilterComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableFilterComposer get counterAccountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableFilterComposer get categoryId {
+    final $$CategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$FinancialTransactionsTableFilterComposer get matchedTransactionId {
+    final $$FinancialTransactionsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.matchedTransactionId,
+          referencedTable: $db.financialTransactions,
+          getReferencedColumn: (t) => t.uuid,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FinancialTransactionsTableFilterComposer(
+                $db: $db,
+                $table: $db.financialTransactions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$FinancialTransactionsTableFilterComposer get confirmedTransactionId {
+    final $$FinancialTransactionsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.confirmedTransactionId,
+          referencedTable: $db.financialTransactions,
+          getReferencedColumn: (t) => t.uuid,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FinancialTransactionsTableFilterComposer(
+                $db: $db,
+                $table: $db.financialTransactions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$ExtractionCandidatesTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $ExtractionCandidatesTable> {
+  $$ExtractionCandidatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lineIndex => $composableBuilder(
+    column: $table.lineIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get merchant => $composableBuilder(
+    column: $table.merchant,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinorUnits => $composableBuilder(
+    column: $table.amountMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get direction => $composableBuilder(
+    column: $table.direction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rawAmountText => $composableBuilder(
+    column: $table.rawAmountText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get channel => $composableBuilder(
+    column: $table.channel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get runningBalanceMinorUnits => $composableBuilder(
+    column: $table.runningBalanceMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fieldMeta => $composableBuilder(
+    column: $table.fieldMeta,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryKind => $composableBuilder(
+    column: $table.entryKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get duplicateScore => $composableBuilder(
+    column: $table.duplicateScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get duplicateReason => $composableBuilder(
+    column: $table.duplicateReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ImportDocumentsTableOrderingComposer get documentId {
+    final $$ImportDocumentsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.documentId,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableOrderingComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableOrderingComposer get counterAccountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableOrderingComposer get categoryId {
+    final $$CategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$FinancialTransactionsTableOrderingComposer get matchedTransactionId {
+    final $$FinancialTransactionsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.matchedTransactionId,
+          referencedTable: $db.financialTransactions,
+          getReferencedColumn: (t) => t.uuid,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FinancialTransactionsTableOrderingComposer(
+                $db: $db,
+                $table: $db.financialTransactions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$FinancialTransactionsTableOrderingComposer get confirmedTransactionId {
+    final $$FinancialTransactionsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.confirmedTransactionId,
+          referencedTable: $db.financialTransactions,
+          getReferencedColumn: (t) => t.uuid,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FinancialTransactionsTableOrderingComposer(
+                $db: $db,
+                $table: $db.financialTransactions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$ExtractionCandidatesTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $ExtractionCandidatesTable> {
+  $$ExtractionCandidatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<int> get lineIndex =>
+      $composableBuilder(column: $table.lineIndex, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get merchant =>
+      $composableBuilder(column: $table.merchant, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinorUnits => $composableBuilder(
+    column: $table.amountMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get direction =>
+      $composableBuilder(column: $table.direction, builder: (column) => column);
+
+  GeneratedColumn<String> get rawAmountText => $composableBuilder(
+    column: $table.rawAmountText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reference =>
+      $composableBuilder(column: $table.reference, builder: (column) => column);
+
+  GeneratedColumn<String> get channel =>
+      $composableBuilder(column: $table.channel, builder: (column) => column);
+
+  GeneratedColumn<int> get runningBalanceMinorUnits => $composableBuilder(
+    column: $table.runningBalanceMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fieldMeta =>
+      $composableBuilder(column: $table.fieldMeta, builder: (column) => column);
+
+  GeneratedColumn<String> get entryKind =>
+      $composableBuilder(column: $table.entryKind, builder: (column) => column);
+
+  GeneratedColumn<int> get duplicateScore => $composableBuilder(
+    column: $table.duplicateScore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get duplicateReason => $composableBuilder(
+    column: $table.duplicateReason,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => column,
+  );
+
+  $$ImportDocumentsTableAnnotationComposer get documentId {
+    final $$ImportDocumentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.documentId,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableAnnotationComposer get counterAccountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableAnnotationComposer get categoryId {
+    final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$FinancialTransactionsTableAnnotationComposer get matchedTransactionId {
+    final $$FinancialTransactionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.matchedTransactionId,
+          referencedTable: $db.financialTransactions,
+          getReferencedColumn: (t) => t.uuid,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FinancialTransactionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.financialTransactions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$FinancialTransactionsTableAnnotationComposer get confirmedTransactionId {
+    final $$FinancialTransactionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.confirmedTransactionId,
+          referencedTable: $db.financialTransactions,
+          getReferencedColumn: (t) => t.uuid,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FinancialTransactionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.financialTransactions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$ExtractionCandidatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $ExtractionCandidatesTable,
+          ExtractionCandidate,
+          $$ExtractionCandidatesTableFilterComposer,
+          $$ExtractionCandidatesTableOrderingComposer,
+          $$ExtractionCandidatesTableAnnotationComposer,
+          $$ExtractionCandidatesTableCreateCompanionBuilder,
+          $$ExtractionCandidatesTableUpdateCompanionBuilder,
+          (ExtractionCandidate, $$ExtractionCandidatesTableReferences),
+          ExtractionCandidate,
+          PrefetchHooks Function({
+            bool documentId,
+            bool accountId,
+            bool counterAccountId,
+            bool categoryId,
+            bool matchedTransactionId,
+            bool confirmedTransactionId,
+          })
+        > {
+  $$ExtractionCandidatesTableTableManager(
+    _$AppDatabaseV2 db,
+    $ExtractionCandidatesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExtractionCandidatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExtractionCandidatesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ExtractionCandidatesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> documentId = const Value.absent(),
+                Value<int> lineIndex = const Value.absent(),
+                Value<DateTime?> occurredAt = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> merchant = const Value.absent(),
+                Value<int?> amountMinorUnits = const Value.absent(),
+                Value<String> direction = const Value.absent(),
+                Value<String?> rawAmountText = const Value.absent(),
+                Value<String?> reference = const Value.absent(),
+                Value<String?> channel = const Value.absent(),
+                Value<int?> runningBalanceMinorUnits = const Value.absent(),
+                Value<String> fieldMeta = const Value.absent(),
+                Value<String> entryKind = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> counterAccountId = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                Value<String?> matchedTransactionId = const Value.absent(),
+                Value<int?> duplicateScore = const Value.absent(),
+                Value<String?> duplicateReason = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> confirmedTransactionId = const Value.absent(),
+                Value<DateTime?> reviewedAt = const Value.absent(),
+              }) => ExtractionCandidatesCompanion(
+                id: id,
+                uuid: uuid,
+                documentId: documentId,
+                lineIndex: lineIndex,
+                occurredAt: occurredAt,
+                description: description,
+                merchant: merchant,
+                amountMinorUnits: amountMinorUnits,
+                direction: direction,
+                rawAmountText: rawAmountText,
+                reference: reference,
+                channel: channel,
+                runningBalanceMinorUnits: runningBalanceMinorUnits,
+                fieldMeta: fieldMeta,
+                entryKind: entryKind,
+                accountId: accountId,
+                counterAccountId: counterAccountId,
+                categoryId: categoryId,
+                matchedTransactionId: matchedTransactionId,
+                duplicateScore: duplicateScore,
+                duplicateReason: duplicateReason,
+                state: state,
+                confirmedTransactionId: confirmedTransactionId,
+                reviewedAt: reviewedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                required String documentId,
+                required int lineIndex,
+                Value<DateTime?> occurredAt = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> merchant = const Value.absent(),
+                Value<int?> amountMinorUnits = const Value.absent(),
+                Value<String> direction = const Value.absent(),
+                Value<String?> rawAmountText = const Value.absent(),
+                Value<String?> reference = const Value.absent(),
+                Value<String?> channel = const Value.absent(),
+                Value<int?> runningBalanceMinorUnits = const Value.absent(),
+                Value<String> fieldMeta = const Value.absent(),
+                Value<String> entryKind = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> counterAccountId = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                Value<String?> matchedTransactionId = const Value.absent(),
+                Value<int?> duplicateScore = const Value.absent(),
+                Value<String?> duplicateReason = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> confirmedTransactionId = const Value.absent(),
+                Value<DateTime?> reviewedAt = const Value.absent(),
+              }) => ExtractionCandidatesCompanion.insert(
+                id: id,
+                uuid: uuid,
+                documentId: documentId,
+                lineIndex: lineIndex,
+                occurredAt: occurredAt,
+                description: description,
+                merchant: merchant,
+                amountMinorUnits: amountMinorUnits,
+                direction: direction,
+                rawAmountText: rawAmountText,
+                reference: reference,
+                channel: channel,
+                runningBalanceMinorUnits: runningBalanceMinorUnits,
+                fieldMeta: fieldMeta,
+                entryKind: entryKind,
+                accountId: accountId,
+                counterAccountId: counterAccountId,
+                categoryId: categoryId,
+                matchedTransactionId: matchedTransactionId,
+                duplicateScore: duplicateScore,
+                duplicateReason: duplicateReason,
+                state: state,
+                confirmedTransactionId: confirmedTransactionId,
+                reviewedAt: reviewedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExtractionCandidatesTable, ExtractionCandidate>(
+                    table,
+                  ),
+                  $$ExtractionCandidatesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                documentId = false,
+                accountId = false,
+                counterAccountId = false,
+                categoryId = false,
+                matchedTransactionId = false,
+                confirmedTransactionId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (documentId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.documentId,
+                            referencedTable:
+                                $$ExtractionCandidatesTableReferences
+                                    ._documentIdTable(db),
+                            referencedColumn:
+                                $$ExtractionCandidatesTableReferences
+                                    ._documentIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+                        if (accountId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.accountId,
+                            referencedTable:
+                                $$ExtractionCandidatesTableReferences
+                                    ._accountIdTable(db),
+                            referencedColumn:
+                                $$ExtractionCandidatesTableReferences
+                                    ._accountIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+                        if (counterAccountId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.counterAccountId,
+                            referencedTable:
+                                $$ExtractionCandidatesTableReferences
+                                    ._counterAccountIdTable(db),
+                            referencedColumn:
+                                $$ExtractionCandidatesTableReferences
+                                    ._counterAccountIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+                        if (categoryId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.categoryId,
+                            referencedTable:
+                                $$ExtractionCandidatesTableReferences
+                                    ._categoryIdTable(db),
+                            referencedColumn:
+                                $$ExtractionCandidatesTableReferences
+                                    ._categoryIdTable(db)
+                                    .categoryId,
+                          ) as T;
+                        }
+                        if (matchedTransactionId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.matchedTransactionId,
+                            referencedTable:
+                                $$ExtractionCandidatesTableReferences
+                                    ._matchedTransactionIdTable(db),
+                            referencedColumn:
+                                $$ExtractionCandidatesTableReferences
+                                    ._matchedTransactionIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+                        if (confirmedTransactionId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.confirmedTransactionId,
+                            referencedTable:
+                                $$ExtractionCandidatesTableReferences
+                                    ._confirmedTransactionIdTable(db),
+                            referencedColumn:
+                                $$ExtractionCandidatesTableReferences
+                                    ._confirmedTransactionIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ExtractionCandidatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $ExtractionCandidatesTable,
+      ExtractionCandidate,
+      $$ExtractionCandidatesTableFilterComposer,
+      $$ExtractionCandidatesTableOrderingComposer,
+      $$ExtractionCandidatesTableAnnotationComposer,
+      $$ExtractionCandidatesTableCreateCompanionBuilder,
+      $$ExtractionCandidatesTableUpdateCompanionBuilder,
+      (ExtractionCandidate, $$ExtractionCandidatesTableReferences),
+      ExtractionCandidate,
+      PrefetchHooks Function({
+        bool documentId,
+        bool accountId,
+        bool counterAccountId,
+        bool categoryId,
+        bool matchedTransactionId,
+        bool confirmedTransactionId,
+      })
+    >;
+typedef $$BankStatementSummariesTableCreateCompanionBuilder =
+    BankStatementSummariesCompanion Function({
+      Value<int> id,
+      required String uuid,
+      required String importDocumentId,
+      Value<String?> accountId,
+      Value<String?> issuer,
+      Value<String?> maskedAccountIdentity,
+      Value<DateTime?> periodStart,
+      Value<DateTime?> periodEnd,
+      Value<int?> openingBalanceMinorUnits,
+      Value<int?> closingBalanceMinorUnits,
+      Value<int?> totalDebitsMinorUnits,
+      Value<int?> totalCreditsMinorUnits,
+      Value<int> lineCount,
+      Value<String> reconciliationStatus,
+      Value<String?> reconciliationNote,
+    });
+typedef $$BankStatementSummariesTableUpdateCompanionBuilder =
+    BankStatementSummariesCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<String> importDocumentId,
+      Value<String?> accountId,
+      Value<String?> issuer,
+      Value<String?> maskedAccountIdentity,
+      Value<DateTime?> periodStart,
+      Value<DateTime?> periodEnd,
+      Value<int?> openingBalanceMinorUnits,
+      Value<int?> closingBalanceMinorUnits,
+      Value<int?> totalDebitsMinorUnits,
+      Value<int?> totalCreditsMinorUnits,
+      Value<int> lineCount,
+      Value<String> reconciliationStatus,
+      Value<String?> reconciliationNote,
+    });
+
+final class $$BankStatementSummariesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabaseV2,
+          $BankStatementSummariesTable,
+          BankStatementSummary
+        > {
+  $$BankStatementSummariesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ImportDocumentsTable _importDocumentIdTable(_$AppDatabaseV2 db) =>
+      db.importDocuments.createAlias(
+        'bank_statement_summaries__import_document_id__import_documents__uuid',
+      );
+
+  $$ImportDocumentsTableProcessedTableManager get importDocumentId {
+    final $_column = $_itemColumn<String>('import_document_id')!;
+
+    final manager = $$ImportDocumentsTableTableManager(
+      $_db,
+      $_db.importDocuments,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_importDocumentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $AccountsTable _accountIdTable(_$AppDatabaseV2 db) => db.accounts
+      .createAlias('bank_statement_summaries__account_id__accounts__uuid');
+
+  $$AccountsTableProcessedTableManager? get accountId {
+    final $_column = $_itemColumn<String>('account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$BankStatementSummariesTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $BankStatementSummariesTable> {
+  $$BankStatementSummariesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issuer => $composableBuilder(
+    column: $table.issuer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get maskedAccountIdentity => $composableBuilder(
+    column: $table.maskedAccountIdentity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get periodEnd => $composableBuilder(
+    column: $table.periodEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get openingBalanceMinorUnits => $composableBuilder(
+    column: $table.openingBalanceMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get closingBalanceMinorUnits => $composableBuilder(
+    column: $table.closingBalanceMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalDebitsMinorUnits => $composableBuilder(
+    column: $table.totalDebitsMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalCreditsMinorUnits => $composableBuilder(
+    column: $table.totalCreditsMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lineCount => $composableBuilder(
+    column: $table.lineCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reconciliationStatus => $composableBuilder(
+    column: $table.reconciliationStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reconciliationNote => $composableBuilder(
+    column: $table.reconciliationNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ImportDocumentsTableFilterComposer get importDocumentId {
+    final $$ImportDocumentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.importDocumentId,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableFilterComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BankStatementSummariesTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $BankStatementSummariesTable> {
+  $$BankStatementSummariesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issuer => $composableBuilder(
+    column: $table.issuer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get maskedAccountIdentity => $composableBuilder(
+    column: $table.maskedAccountIdentity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get periodEnd => $composableBuilder(
+    column: $table.periodEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get openingBalanceMinorUnits => $composableBuilder(
+    column: $table.openingBalanceMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get closingBalanceMinorUnits => $composableBuilder(
+    column: $table.closingBalanceMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalDebitsMinorUnits => $composableBuilder(
+    column: $table.totalDebitsMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalCreditsMinorUnits => $composableBuilder(
+    column: $table.totalCreditsMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lineCount => $composableBuilder(
+    column: $table.lineCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reconciliationStatus => $composableBuilder(
+    column: $table.reconciliationStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reconciliationNote => $composableBuilder(
+    column: $table.reconciliationNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ImportDocumentsTableOrderingComposer get importDocumentId {
+    final $$ImportDocumentsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.importDocumentId,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableOrderingComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BankStatementSummariesTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $BankStatementSummariesTable> {
+  $$BankStatementSummariesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<String> get issuer =>
+      $composableBuilder(column: $table.issuer, builder: (column) => column);
+
+  GeneratedColumn<String> get maskedAccountIdentity => $composableBuilder(
+    column: $table.maskedAccountIdentity,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get periodEnd =>
+      $composableBuilder(column: $table.periodEnd, builder: (column) => column);
+
+  GeneratedColumn<int> get openingBalanceMinorUnits => $composableBuilder(
+    column: $table.openingBalanceMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get closingBalanceMinorUnits => $composableBuilder(
+    column: $table.closingBalanceMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalDebitsMinorUnits => $composableBuilder(
+    column: $table.totalDebitsMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalCreditsMinorUnits => $composableBuilder(
+    column: $table.totalCreditsMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lineCount =>
+      $composableBuilder(column: $table.lineCount, builder: (column) => column);
+
+  GeneratedColumn<String> get reconciliationStatus => $composableBuilder(
+    column: $table.reconciliationStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reconciliationNote => $composableBuilder(
+    column: $table.reconciliationNote,
+    builder: (column) => column,
+  );
+
+  $$ImportDocumentsTableAnnotationComposer get importDocumentId {
+    final $$ImportDocumentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.importDocumentId,
+      referencedTable: $db.importDocuments,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ImportDocumentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.importDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BankStatementSummariesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $BankStatementSummariesTable,
+          BankStatementSummary,
+          $$BankStatementSummariesTableFilterComposer,
+          $$BankStatementSummariesTableOrderingComposer,
+          $$BankStatementSummariesTableAnnotationComposer,
+          $$BankStatementSummariesTableCreateCompanionBuilder,
+          $$BankStatementSummariesTableUpdateCompanionBuilder,
+          (BankStatementSummary, $$BankStatementSummariesTableReferences),
+          BankStatementSummary,
+          PrefetchHooks Function({bool importDocumentId, bool accountId})
+        > {
+  $$BankStatementSummariesTableTableManager(
+    _$AppDatabaseV2 db,
+    $BankStatementSummariesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BankStatementSummariesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$BankStatementSummariesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$BankStatementSummariesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> importDocumentId = const Value.absent(),
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> issuer = const Value.absent(),
+                Value<String?> maskedAccountIdentity = const Value.absent(),
+                Value<DateTime?> periodStart = const Value.absent(),
+                Value<DateTime?> periodEnd = const Value.absent(),
+                Value<int?> openingBalanceMinorUnits = const Value.absent(),
+                Value<int?> closingBalanceMinorUnits = const Value.absent(),
+                Value<int?> totalDebitsMinorUnits = const Value.absent(),
+                Value<int?> totalCreditsMinorUnits = const Value.absent(),
+                Value<int> lineCount = const Value.absent(),
+                Value<String> reconciliationStatus = const Value.absent(),
+                Value<String?> reconciliationNote = const Value.absent(),
+              }) => BankStatementSummariesCompanion(
+                id: id,
+                uuid: uuid,
+                importDocumentId: importDocumentId,
+                accountId: accountId,
+                issuer: issuer,
+                maskedAccountIdentity: maskedAccountIdentity,
+                periodStart: periodStart,
+                periodEnd: periodEnd,
+                openingBalanceMinorUnits: openingBalanceMinorUnits,
+                closingBalanceMinorUnits: closingBalanceMinorUnits,
+                totalDebitsMinorUnits: totalDebitsMinorUnits,
+                totalCreditsMinorUnits: totalCreditsMinorUnits,
+                lineCount: lineCount,
+                reconciliationStatus: reconciliationStatus,
+                reconciliationNote: reconciliationNote,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                required String importDocumentId,
+                Value<String?> accountId = const Value.absent(),
+                Value<String?> issuer = const Value.absent(),
+                Value<String?> maskedAccountIdentity = const Value.absent(),
+                Value<DateTime?> periodStart = const Value.absent(),
+                Value<DateTime?> periodEnd = const Value.absent(),
+                Value<int?> openingBalanceMinorUnits = const Value.absent(),
+                Value<int?> closingBalanceMinorUnits = const Value.absent(),
+                Value<int?> totalDebitsMinorUnits = const Value.absent(),
+                Value<int?> totalCreditsMinorUnits = const Value.absent(),
+                Value<int> lineCount = const Value.absent(),
+                Value<String> reconciliationStatus = const Value.absent(),
+                Value<String?> reconciliationNote = const Value.absent(),
+              }) => BankStatementSummariesCompanion.insert(
+                id: id,
+                uuid: uuid,
+                importDocumentId: importDocumentId,
+                accountId: accountId,
+                issuer: issuer,
+                maskedAccountIdentity: maskedAccountIdentity,
+                periodStart: periodStart,
+                periodEnd: periodEnd,
+                openingBalanceMinorUnits: openingBalanceMinorUnits,
+                closingBalanceMinorUnits: closingBalanceMinorUnits,
+                totalDebitsMinorUnits: totalDebitsMinorUnits,
+                totalCreditsMinorUnits: totalCreditsMinorUnits,
+                lineCount: lineCount,
+                reconciliationStatus: reconciliationStatus,
+                reconciliationNote: reconciliationNote,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $BankStatementSummariesTable,
+                    BankStatementSummary
+                  >(table),
+                  $$BankStatementSummariesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({importDocumentId = false, accountId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (importDocumentId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.importDocumentId,
+                            referencedTable:
+                                $$BankStatementSummariesTableReferences
+                                    ._importDocumentIdTable(db),
+                            referencedColumn:
+                                $$BankStatementSummariesTableReferences
+                                    ._importDocumentIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+                        if (accountId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.accountId,
+                            referencedTable:
+                                $$BankStatementSummariesTableReferences
+                                    ._accountIdTable(db),
+                            referencedColumn:
+                                $$BankStatementSummariesTableReferences
+                                    ._accountIdTable(db)
+                                    .uuid,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$BankStatementSummariesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $BankStatementSummariesTable,
+      BankStatementSummary,
+      $$BankStatementSummariesTableFilterComposer,
+      $$BankStatementSummariesTableOrderingComposer,
+      $$BankStatementSummariesTableAnnotationComposer,
+      $$BankStatementSummariesTableCreateCompanionBuilder,
+      $$BankStatementSummariesTableUpdateCompanionBuilder,
+      (BankStatementSummary, $$BankStatementSummariesTableReferences),
+      BankStatementSummary,
+      PrefetchHooks Function({bool importDocumentId, bool accountId})
+    >;
 
 class $AppDatabaseV2Manager {
   final _$AppDatabaseV2 _db;
@@ -27857,4 +36303,15 @@ class $AppDatabaseV2Manager {
       $$ScheduledOccurrencesTableTableManager(_db, _db.scheduledOccurrences);
   $$CardStatementsTableTableManager get cardStatements =>
       $$CardStatementsTableTableManager(_db, _db.cardStatements);
+  $$ImportBatchesTableTableManager get importBatches =>
+      $$ImportBatchesTableTableManager(_db, _db.importBatches);
+  $$ImportDocumentsTableTableManager get importDocuments =>
+      $$ImportDocumentsTableTableManager(_db, _db.importDocuments);
+  $$ExtractionCandidatesTableTableManager get extractionCandidates =>
+      $$ExtractionCandidatesTableTableManager(_db, _db.extractionCandidates);
+  $$BankStatementSummariesTableTableManager get bankStatementSummaries =>
+      $$BankStatementSummariesTableTableManager(
+        _db,
+        _db.bankStatementSummaries,
+      );
 }
