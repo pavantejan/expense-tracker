@@ -7,6 +7,7 @@ import '../core/backup/backup_codec.dart';
 import '../core/backup/file_gateway.dart';
 import '../core/database/database_factory.dart';
 import '../core/notifications/notification_manager.dart';
+import '../core/notifications/reminder_scheduler.dart';
 import '../core/sync/sync_coordinator.dart';
 import '../core/sync/v2/drift_v2_sync_store.dart';
 import '../core/sync/v2/google_sheets_v2_backend.dart';
@@ -20,6 +21,7 @@ import '../data/repositories/financial_transaction_repository.dart';
 import '../data/repositories/ledger_query_service.dart';
 import '../data/repositories/merchant_tag_repository.dart';
 import '../data/repositories/quick_entry_service.dart';
+import '../data/repositories/recurring_repository.dart';
 import '../data/repositories/template_repository.dart';
 
 void _notifyBudgetAlert(BudgetAlertEvent event) {
@@ -48,7 +50,9 @@ class AppServices {
     DateTime Function()? clock,
     bool watchBudgetAlerts = false,
     void Function(BudgetAlertEvent event)? onBudgetAlert,
-  }) : accounts = AccountRepository(database, clock: clock),
+    ReminderScheduler? reminders,
+  }) : reminders = reminders ?? const NoopReminderScheduler(),
+       accounts = AccountRepository(database, clock: clock),
        categories = CategoryRepository(database),
        transactions = FinancialTransactionRepository(database, clock: clock),
        merchantsTags = MerchantTagRepository(database, clock: clock),
@@ -65,6 +69,7 @@ class AppServices {
       templates,
     );
     budgets = BudgetRepository(database, transactions, clock: clock);
+    recurring = RecurringRepository(database, entries, clock: clock);
     sync = SheetsSyncCoordinator(
       backend: syncBackend ?? GoogleSheetsV2Backend.instance,
       store: DriftV2SyncStore(database, transactions),
@@ -87,7 +92,24 @@ class AppServices {
   /// database. The old `expense_tracker` file is never opened.
   static Future<AppServices> open() async {
     final database = await const AppDatabaseV2Factory().create();
-    return AppServices(database: database, watchBudgetAlerts: true);
+    final reminders = PlatformReminderScheduler();
+    var alertId = 900000;
+    return AppServices(
+      database: database,
+      watchBudgetAlerts: true,
+      reminders: reminders,
+      onBudgetAlert: (event) {
+        _notifyBudgetAlert(event);
+        // Lock-screen text is masked: no amounts or category names.
+        reminders
+            .showNow(
+              id: alertId++,
+              title: event.title,
+              body: 'Open Expense Tracker to see which budget.',
+            )
+            .ignore();
+      },
+    );
   }
 
   final AppDatabaseV2 database;
@@ -101,6 +123,8 @@ class AppServices {
   late final LedgerQueryService queries;
   late final QuickEntryService entries;
   late final BudgetRepository budgets;
+  late final RecurringRepository recurring;
+  final ReminderScheduler reminders;
   late final SheetsSyncCoordinator sync;
 
   final void Function(BudgetAlertEvent event) _onBudgetAlert;
@@ -133,6 +157,30 @@ class AppServices {
       // A failed check must never affect saving; the next change retries.
     } finally {
       _checking = false;
+    }
+  }
+
+  bool _recurringRunning = false;
+
+  /// Generates due recurring items, auto-posts where enabled, and
+  /// reschedules OS reminders. Safe to call often (app start, resume,
+  /// after editing a rule). Never throws.
+  Future<RecurringRunResult?> runRecurring() async {
+    if (_recurringRunning || _closed) {
+      return null;
+    }
+    _recurringRunning = true;
+    try {
+      final result = await recurring.processDue();
+      if (result.posted > 0) {
+        unawaited(sync.requestSync());
+      }
+      await reminders.replaceScheduled(await recurring.reminders());
+      return result;
+    } catch (_) {
+      return null;
+    } finally {
+      _recurringRunning = false;
     }
   }
 

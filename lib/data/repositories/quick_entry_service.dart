@@ -30,6 +30,7 @@ class EntryDraft {
     this.merchantName,
     this.tagNames = const [],
     this.templateUuid,
+    this.source,
   });
 
   final EntryKind kind;
@@ -47,6 +48,9 @@ class EntryDraft {
 
   /// Set when the form was filled from a template (`source = template`).
   final String? templateUuid;
+
+  /// Overrides the derived source (`recurring` for scheduled items).
+  final String? source;
 }
 
 /// Pre-filled values for a new entry, from the latest similar one.
@@ -90,7 +94,8 @@ class QuickEntryService {
   /// A transfer to a credit-card account is saved as a card payment.
   Future<FinancialTransaction> create(EntryDraft draft) {
     return _database.transaction(() async {
-      final source = draft.templateUuid == null ? 'manual' : 'template';
+      final source =
+          draft.source ?? (draft.templateUuid == null ? 'manual' : 'template');
       final description = _clean(draft.description);
       final notes = _clean(draft.notes);
       late FinancialTransaction created;

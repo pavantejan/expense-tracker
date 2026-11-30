@@ -7,6 +7,7 @@ import '../../core/utils/formatting.dart';
 import '../../data/database/v2/app_database_v2.dart';
 import '../../data/repositories/budget_repository.dart';
 import '../../data/repositories/ledger_query_service.dart';
+import '../../data/repositories/recurring_repository.dart';
 import '../accounts/account_form_page.dart';
 import '../accounts/accounts_page.dart';
 import '../analytics/monthly_category_analytics_page.dart';
@@ -14,6 +15,7 @@ import '../budgets/budget_widgets.dart';
 import '../budgets/budgets_page.dart';
 import '../common/notifications_popup.dart';
 import '../common/ui.dart';
+import '../recurring/recurring_pages.dart';
 import '../settings/settings_page.dart';
 import '../summary/monthly_summary_page.dart';
 import '../transactions/add_transaction_page.dart';
@@ -33,6 +35,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Stream<List<TransactionView>>? _recent;
   Stream<List<Account>>? _accounts;
   Stream<List<BudgetStatus>>? _budgets;
+  Stream<List<OccurrenceView>>? _upcoming;
 
   @override
   void didChangeDependencies() {
@@ -42,6 +45,7 @@ class _DashboardPageState extends State<DashboardPage> {
       _accounts = _services!.queries.watchAccounts(includeArchived: false);
       final budgets = _services!.budgets;
       _budgets = budgets.watch(() => budgets.activeStatuses());
+      _upcoming = _services!.recurring.watchUpcoming(days: 7);
       _subscribeMonth();
     }
   }
@@ -164,6 +168,47 @@ class _DashboardPageState extends State<DashboardPage> {
                           child: _BudgetOverviewCard(
                             statuses: statuses,
                             onTap: () => _open(const BudgetsPage()),
+                          ),
+                        );
+                      },
+                    ),
+                    StreamBuilder<List<OccurrenceView>>(
+                      stream: _upcoming,
+                      builder: (context, snapshot) {
+                        final items = snapshot.data ?? const [];
+                        if (items.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+                        final today = DateTime.now();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Card(
+                            key: const Key('upcoming-overview'),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                              child: Column(
+                                children: [
+                                  ListTile(
+                                    title: Text(
+                                      'Due this week',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                    ),
+                                    trailing: const Icon(
+                                      Icons.chevron_right_rounded,
+                                    ),
+                                    onTap: () =>
+                                        _open(const UpcomingBillsPage()),
+                                  ),
+                                  for (final view in items.take(3))
+                                    OccurrenceTile(
+                                      view: view,
+                                      overdue: view.isOverdue(today),
+                                    ),
+                                ],
+                              ),
+                            ),
                           ),
                         );
                       },

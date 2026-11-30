@@ -356,7 +356,7 @@ void main() {
           .data
           .values
           .first,
-      10,
+      db.schemaVersion,
     );
     expect((await db.select(db.accounts).getSingle()).name, 'Bank');
     expect(await db.select(db.budgets).get(), isEmpty);

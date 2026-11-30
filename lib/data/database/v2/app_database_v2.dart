@@ -10,6 +10,7 @@ import 'ledger_accounts.dart';
 import 'merchants_tags.dart';
 import 'notifications.dart';
 import 'postings.dart';
+import 'recurring.dart';
 import 'transaction_history.dart';
 import 'transaction_tags.dart';
 import 'transaction_templates.dart';
@@ -72,6 +73,8 @@ typedef V2DatabaseOpener = QueryExecutor Function(String name);
     Budgets,
     BudgetLines,
     BudgetAlerts,
+    RecurringRules,
+    ScheduledOccurrences,
   ],
 )
 class AppDatabaseV2 extends _$AppDatabaseV2 {
@@ -90,8 +93,9 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
   /// - 9: Module 2 merchants, tags, transaction tags, templates, and
   ///   `financial_transactions.merchant_id`.
   /// - 10: Module 4 budgets, budget lines, budget alerts.
+  /// - 11: Module 5 recurring rules and scheduled occurrences.
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -114,6 +118,10 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
         await m.createTable(budgets);
         await m.createTable(budgetLines);
         await m.createTable(budgetAlerts);
+      }
+      if (from < 11) {
+        await m.createTable(recurringRules);
+        await m.createTable(scheduledOccurrences);
       }
     },
     beforeOpen: (details) async {

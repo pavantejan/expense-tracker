@@ -20,6 +20,7 @@ Future<void> main() async {
 
   // A new month may have started since the last run.
   unawaited(services.checkBudgetAlerts());
+  unawaited(services.runRecurring());
 
   // Restore the previously authenticated Google account once, so
   // the user is not asked to sign in again after every restart.

@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
+import 'app_services.dart';
 
 import '../features/automate/automate_page.dart';
 import '../features/dashboard/dashboard_page.dart';
@@ -17,6 +21,25 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+  AppLifecycleListener? _lifecycle;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Recurring items may have come due while the app was in the
+    // background.
+    final services = AppScope.of(context);
+    _lifecycle ??= AppLifecycleListener(
+      onResume: () => unawaited(services.runRecurring()),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+
   final _navigatorKeys = List.generate(5, (_) => GlobalKey<NavigatorState>());
 
   static const _pages = <Widget>[

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../budgets/budgets_page.dart';
 import '../common/section_landing.dart';
+import '../recurring/recurring_pages.dart';
 
 class AutomatePage extends StatelessWidget {
   const AutomatePage({super.key});
@@ -12,20 +13,26 @@ class AutomatePage extends StatelessWidget {
       title: 'Automate',
       intro: 'Recurring transactions, bills, reminders and smart rules.',
       entries: [
-        const SectionEntry(
+        SectionEntry(
+          key: const Key('automate-recurring'),
           icon: Icons.autorenew_rounded,
           title: 'Recurring transactions',
           subtitle: 'Rent, salary, subscriptions',
+          page: (_) => const RecurringRulesPage(),
         ),
-        const SectionEntry(
+        SectionEntry(
+          key: const Key('automate-upcoming'),
           icon: Icons.event_note_rounded,
           title: 'Upcoming bills',
           subtitle: 'What is due soon',
+          page: (_) => const UpcomingBillsPage(),
         ),
-        const SectionEntry(
+        SectionEntry(
+          key: const Key('automate-reminders'),
           icon: Icons.alarm_rounded,
           title: 'Reminders',
-          subtitle: 'Scheduled and delivered reminders',
+          subtitle: 'Phone notifications before bills are due',
+          page: (_) => const RemindersPage(),
         ),
         SectionEntry(
           key: const Key('automate-budget-alerts'),
