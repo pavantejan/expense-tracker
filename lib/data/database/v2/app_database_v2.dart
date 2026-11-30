@@ -5,6 +5,7 @@ import 'accounts.dart';
 import 'app_settings.dart';
 import 'budgets.dart';
 import 'categories.dart';
+import 'credit_cards.dart';
 import 'financial_transactions.dart';
 import 'ledger_accounts.dart';
 import 'merchants_tags.dart';
@@ -75,6 +76,9 @@ typedef V2DatabaseOpener = QueryExecutor Function(String name);
     BudgetAlerts,
     RecurringRules,
     ScheduledOccurrences,
+    CreditCards,
+    CardStatements,
+    EmiSchedules,
   ],
 )
 class AppDatabaseV2 extends _$AppDatabaseV2 {
@@ -94,8 +98,10 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
   ///   `financial_transactions.merchant_id`.
   /// - 10: Module 4 budgets, budget lines, budget alerts.
   /// - 11: Module 5 recurring rules and scheduled occurrences.
+  /// - 12: Module 6 credit cards, card statements, EMI schedules, and
+  ///   `financial_transactions.emi_schedule_id`.
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -122,6 +128,15 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
       if (from < 11) {
         await m.createTable(recurringRules);
         await m.createTable(scheduledOccurrences);
+      }
+      if (from < 12) {
+        await m.createTable(creditCards);
+        await m.createTable(cardStatements);
+        await m.createTable(emiSchedules);
+        await m.addColumn(
+          financialTransactions,
+          financialTransactions.emiScheduleId,
+        );
       }
     },
     beforeOpen: (details) async {

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import 'accounts.dart';
 import 'categories.dart';
+import 'credit_cards.dart';
 import 'merchants_tags.dart';
 
 /// The business event the user understands (blueprint section 5.2, V2
@@ -72,6 +73,12 @@ class FinancialTransactions extends Table {
   /// Optional counterparty (Module 2, schema 9). Nulled when the
   /// merchant is deleted; the description text is kept.
   TextColumn get merchantId => text().nullable().references(Merchants, #uuid)();
+
+  /// The EMI plan this instalment charge belongs to (Module 6, schema
+  /// 12). Local only; not synced.
+  @ReferenceName('emiInstalments')
+  TextColumn get emiScheduleId =>
+      text().nullable().references(EmiSchedules, #uuid)();
 
   /// Event amount in integer minor units, always strictly positive.
   /// For a refund, the refunded amount; for a transfer, the moved

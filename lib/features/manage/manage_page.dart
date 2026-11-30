@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../accounts/accounts_page.dart';
 import '../budgets/budgets_page.dart';
+import '../cards/cards_page.dart';
 import '../common/section_landing.dart';
 import '../settings/backup_page.dart';
 
@@ -28,10 +29,12 @@ class ManagePage extends StatelessWidget {
           subtitle: 'Monthly limits and spending pace',
           page: (_) => const BudgetsPage(),
         ),
-        const SectionEntry(
+        SectionEntry(
+          key: const Key('manage-cards'),
           icon: Icons.credit_card_rounded,
           title: 'Credit cards & EMI',
           subtitle: 'Limits, statements, due dates and instalments',
+          page: (_) => const CardsPage(),
         ),
         const SectionEntry(
           icon: Icons.savings_rounded,

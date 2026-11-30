@@ -17,6 +17,7 @@ import '../data/notifications/notification.dart';
 import '../data/repositories/account_repository.dart';
 import '../data/repositories/budget_repository.dart';
 import '../data/repositories/category_repository.dart';
+import '../data/repositories/credit_card_repository.dart';
 import '../data/repositories/financial_transaction_repository.dart';
 import '../data/repositories/ledger_query_service.dart';
 import '../data/repositories/merchant_tag_repository.dart';
@@ -70,6 +71,12 @@ class AppServices {
     );
     budgets = BudgetRepository(database, transactions, clock: clock);
     recurring = RecurringRepository(database, entries, clock: clock);
+    cards = CreditCardRepository(
+      database,
+      accounts,
+      transactions,
+      clock: clock,
+    );
     sync = SheetsSyncCoordinator(
       backend: syncBackend ?? GoogleSheetsV2Backend.instance,
       store: DriftV2SyncStore(database, transactions),
@@ -124,6 +131,7 @@ class AppServices {
   late final QuickEntryService entries;
   late final BudgetRepository budgets;
   late final RecurringRepository recurring;
+  late final CreditCardRepository cards;
   final ReminderScheduler reminders;
   late final SheetsSyncCoordinator sync;
 
@@ -163,7 +171,7 @@ class AppServices {
   bool _recurringRunning = false;
 
   /// Generates due recurring items, auto-posts where enabled, and
-  /// reschedules OS reminders. Safe to call often (app start, resume,
+  /// reschedules OS reminders (recurring items, card bills and EMIs). Safe to call often (app start, resume,
   /// after editing a rule). Never throws.
   Future<RecurringRunResult?> runRecurring() async {
     if (_recurringRunning || _closed) {
@@ -175,7 +183,10 @@ class AppServices {
       if (result.posted > 0) {
         unawaited(sync.requestSync());
       }
-      await reminders.replaceScheduled(await recurring.reminders());
+      await reminders.replaceScheduled([
+        ...await recurring.reminders(),
+        ...await cards.reminders(),
+      ]);
       return result;
     } catch (_) {
       return null;

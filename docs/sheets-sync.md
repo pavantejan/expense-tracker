@@ -37,7 +37,11 @@
 >   Module 2; `Source` (X) is `template` for entries saved from a
 >   template. Merchant/tag *renames* do not re-sync old rows (like
 >   category renames); deleting a merchant or tag re-syncs the affected
->   rows. CardId stays empty until Module 6. There is no Accounts
+>   rows. CardId (S) is filled since Module 6 with the card profile id
+>   when the row's card side is a credit card that has card details
+>   (purchases, refunds and card payments on that card; empty for
+>   transfers and opening balances). Adding card details later does not
+>   re-sync older rows. There is no Accounts
 >   worksheet (blueprint §8.4).
 
 Branch: `feature/fix-google-sheets-sync`, base `master` (2231948, 31 Oct 2026).

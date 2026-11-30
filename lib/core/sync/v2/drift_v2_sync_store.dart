@@ -96,6 +96,16 @@ class DriftV2SyncStore implements V2SyncStore {
         ? null
         : await lookup.merchantName(row.merchantId!);
     final tags = await lookup.tagNames(row.id);
+    // CardId (column S): the card profile of the card side, if any.
+    final cardAccountUuid = switch (row.kind) {
+      'card_payment' => row.destinationAccountId,
+      'refund' => row.refundAccountId,
+      'transfer' || 'opening_balance' => null,
+      _ => account?.id,
+    };
+    final cardId = cardAccountUuid == null
+        ? null
+        : await lookup.cardIdForAccount(cardAccountUuid);
 
     return SheetV2Source(
       uuid: row.uuid,
@@ -123,6 +133,7 @@ class DriftV2SyncStore implements V2SyncStore {
       originalUuid: originalUuid,
       relatedUuid: row.relatedTransactionId,
       original: original,
+      cardId: cardId ?? '',
       merchant: merchant ?? '',
       tags: tags.join(', '),
     );
@@ -163,6 +174,18 @@ class _Lookup {
     return _accounts[uuid] = row == null
         ? null
         : SheetV2AccountRef(id: row.uuid, name: row.name);
+  }
+
+  final Map<String, String?> _cards = <String, String?>{};
+
+  Future<String?> cardIdForAccount(String accountUuid) async {
+    if (_cards.containsKey(accountUuid)) {
+      return _cards[accountUuid];
+    }
+    final row = await (_database.select(
+      _database.creditCards,
+    )..where((t) => t.accountId.equals(accountUuid))).getSingleOrNull();
+    return _cards[accountUuid] = row?.uuid;
   }
 
   Future<String?> merchantName(String uuid) async {
