@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../budgets/budgets_page.dart';
 import '../common/section_landing.dart';
 
 class AutomatePage extends StatelessWidget {
@@ -7,31 +8,33 @@ class AutomatePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SectionLandingPage(
+    return SectionLandingPage(
       title: 'Automate',
       intro: 'Recurring transactions, bills, reminders and smart rules.',
       entries: [
-        SectionEntry(
+        const SectionEntry(
           icon: Icons.autorenew_rounded,
           title: 'Recurring transactions',
           subtitle: 'Rent, salary, subscriptions',
         ),
-        SectionEntry(
+        const SectionEntry(
           icon: Icons.event_note_rounded,
           title: 'Upcoming bills',
           subtitle: 'What is due soon',
         ),
-        SectionEntry(
+        const SectionEntry(
           icon: Icons.alarm_rounded,
           title: 'Reminders',
           subtitle: 'Scheduled and delivered reminders',
         ),
         SectionEntry(
+          key: const Key('automate-budget-alerts'),
           icon: Icons.notifications_active_outlined,
           title: 'Budget alerts',
           subtitle: 'Warnings at 80% and 100% of a budget',
+          page: (_) => const BudgetAlertsPage(),
         ),
-        SectionEntry(
+        const SectionEntry(
           icon: Icons.rule_rounded,
           title: 'Smart rules',
           subtitle: 'Auto-categorise by merchant',

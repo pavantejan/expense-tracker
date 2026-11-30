@@ -27,8 +27,8 @@ void main() {
       await database.close();
     });
 
-    test('schema version is 9 and all V2 tables exist', () async {
-      expect(database.schemaVersion, 9);
+    test('schema version is 10 and all V2 tables exist', () async {
+      expect(database.schemaVersion, 10);
       final rows = await database
           .customSelect("SELECT name FROM sqlite_master WHERE type = 'table'")
           .get();
@@ -48,6 +48,9 @@ void main() {
           'tags',
           'transaction_tags',
           'transaction_templates',
+          'budgets',
+          'budget_lines',
+          'budget_alerts',
         ]),
       );
     });

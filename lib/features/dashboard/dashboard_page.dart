@@ -5,10 +5,13 @@ import '../../core/domain/money.dart';
 import '../../core/domain/reporting.dart';
 import '../../core/utils/formatting.dart';
 import '../../data/database/v2/app_database_v2.dart';
+import '../../data/repositories/budget_repository.dart';
 import '../../data/repositories/ledger_query_service.dart';
 import '../accounts/account_form_page.dart';
 import '../accounts/accounts_page.dart';
 import '../analytics/monthly_category_analytics_page.dart';
+import '../budgets/budget_widgets.dart';
+import '../budgets/budgets_page.dart';
 import '../common/notifications_popup.dart';
 import '../common/ui.dart';
 import '../settings/settings_page.dart';
@@ -29,6 +32,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Stream<ReportingPeriod>? _reporting;
   Stream<List<TransactionView>>? _recent;
   Stream<List<Account>>? _accounts;
+  Stream<List<BudgetStatus>>? _budgets;
 
   @override
   void didChangeDependencies() {
@@ -36,6 +40,8 @@ class _DashboardPageState extends State<DashboardPage> {
     if (_services == null) {
       _services = AppScope.of(context);
       _accounts = _services!.queries.watchAccounts(includeArchived: false);
+      final budgets = _services!.budgets;
+      _budgets = budgets.watch(() => budgets.activeStatuses());
       _subscribeMonth();
     }
   }
@@ -145,6 +151,22 @@ class _DashboardPageState extends State<DashboardPage> {
                           ),
                         ),
                       ],
+                    ),
+                    StreamBuilder<List<BudgetStatus>>(
+                      stream: _budgets,
+                      builder: (context, snapshot) {
+                        final statuses = snapshot.data ?? const [];
+                        if (statuses.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _BudgetOverviewCard(
+                            statuses: statuses,
+                            onTap: () => _open(const BudgetsPage()),
+                          ),
+                        );
+                      },
                     ),
                     const SizedBox(height: 12),
                     _QuickActions(
@@ -413,6 +435,65 @@ class _SummaryCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Today's budgets: the main overall pace bar plus the categories most
+/// over their limit.
+class _BudgetOverviewCard extends StatelessWidget {
+  const _BudgetOverviewCard({required this.statuses, required this.onTap});
+
+  final List<BudgetStatus> statuses;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final withOverall = statuses.where((s) => s.overall != null).firstOrNull;
+    final lines = [
+      for (final status in statuses) ...status.lines,
+    ]..sort((a, b) => b.progress.percentUsed.compareTo(a.progress.percentUsed));
+    final over = lines.where((l) => l.progress.percentUsed >= 80).take(3);
+    return Card(
+      key: const Key('budget-overview'),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    'Budgets',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const Spacer(),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (withOverall != null)
+                BudgetProgressBar(
+                  title: withOverall.budget.name,
+                  progress: withOverall.overall!,
+                  showPace: true,
+                ),
+              for (final line in over) ...[
+                const SizedBox(height: 12),
+                BudgetProgressBar(
+                  title: line.category?.name ?? line.line.categoryId,
+                  progress: line.progress,
+                ),
+              ],
+              if (withOverall == null && over.isEmpty)
+                Text('${lines.length} category limit(s) on track.'),
+            ],
+          ),
         ),
       ),
     );

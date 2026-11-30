@@ -7412,6 +7412,1520 @@ class TransactionTemplatesCompanion
   }
 }
 
+class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, Budget> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BudgetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _periodKindMeta = const VerificationMeta(
+    'periodKind',
+  );
+  @override
+  late final GeneratedColumn<String> periodKind = GeneratedColumn<String>(
+    'period_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endDate = GeneratedColumn<DateTime>(
+    'end_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _totalLimitMinorUnitsMeta =
+      const VerificationMeta('totalLimitMinorUnits');
+  @override
+  late final GeneratedColumn<int> totalLimitMinorUnits = GeneratedColumn<int>(
+    'total_limit_minor_units',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyCodeMeta = const VerificationMeta(
+    'currencyCode',
+  );
+  @override
+  late final GeneratedColumn<String> currencyCode = GeneratedColumn<String>(
+    'currency_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('INR'),
+  );
+  static const VerificationMeta _alertAtPercentMeta = const VerificationMeta(
+    'alertAtPercent',
+  );
+  @override
+  late final GeneratedColumn<int> alertAtPercent = GeneratedColumn<int>(
+    'alert_at_percent',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(80),
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    name,
+    periodKind,
+    startDate,
+    endDate,
+    totalLimitMinorUnits,
+    currencyCode,
+    alertAtPercent,
+    isActive,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'budgets';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Budget> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('period_kind')) {
+      context.handle(
+        _periodKindMeta,
+        periodKind.isAcceptableOrUnknown(data['period_kind']!, _periodKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_periodKindMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    }
+    if (data.containsKey('total_limit_minor_units')) {
+      context.handle(
+        _totalLimitMinorUnitsMeta,
+        totalLimitMinorUnits.isAcceptableOrUnknown(
+          data['total_limit_minor_units']!,
+          _totalLimitMinorUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('currency_code')) {
+      context.handle(
+        _currencyCodeMeta,
+        currencyCode.isAcceptableOrUnknown(
+          data['currency_code']!,
+          _currencyCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('alert_at_percent')) {
+      context.handle(
+        _alertAtPercentMeta,
+        alertAtPercent.isAcceptableOrUnknown(
+          data['alert_at_percent']!,
+          _alertAtPercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Budget map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Budget(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      periodKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period_kind'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end_date'],
+      ),
+      totalLimitMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_limit_minor_units'],
+      ),
+      currencyCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency_code'],
+      )!,
+      alertAtPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}alert_at_percent'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $BudgetsTable createAlias(String alias) {
+    return $BudgetsTable(attachedDatabase, alias);
+  }
+}
+
+class Budget extends DataClass implements Insertable<Budget> {
+  final int id;
+  final String uuid;
+  final String name;
+
+  /// `monthly` or `custom`.
+  final String periodKind;
+  final DateTime startDate;
+
+  /// Required for `custom`, null for `monthly`.
+  final DateTime? endDate;
+  final int? totalLimitMinorUnits;
+  final String currencyCode;
+
+  /// Percent of a limit at which the early warning fires (the 100%
+  /// alert always fires).
+  final int alertAtPercent;
+  final bool isActive;
+  final DateTime createdAt;
+  const Budget({
+    required this.id,
+    required this.uuid,
+    required this.name,
+    required this.periodKind,
+    required this.startDate,
+    this.endDate,
+    this.totalLimitMinorUnits,
+    required this.currencyCode,
+    required this.alertAtPercent,
+    required this.isActive,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['name'] = Variable<String>(name);
+    map['period_kind'] = Variable<String>(periodKind);
+    map['start_date'] = Variable<DateTime>(startDate);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<DateTime>(endDate);
+    }
+    if (!nullToAbsent || totalLimitMinorUnits != null) {
+      map['total_limit_minor_units'] = Variable<int>(totalLimitMinorUnits);
+    }
+    map['currency_code'] = Variable<String>(currencyCode);
+    map['alert_at_percent'] = Variable<int>(alertAtPercent);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  BudgetsCompanion toCompanion(bool nullToAbsent) {
+    return BudgetsCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      name: Value(name),
+      periodKind: Value(periodKind),
+      startDate: Value(startDate),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      totalLimitMinorUnits: totalLimitMinorUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(totalLimitMinorUnits),
+      currencyCode: Value(currencyCode),
+      alertAtPercent: Value(alertAtPercent),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Budget.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Budget(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      name: serializer.fromJson<String>(json['name']),
+      periodKind: serializer.fromJson<String>(json['periodKind']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      endDate: serializer.fromJson<DateTime?>(json['endDate']),
+      totalLimitMinorUnits: serializer.fromJson<int?>(
+        json['totalLimitMinorUnits'],
+      ),
+      currencyCode: serializer.fromJson<String>(json['currencyCode']),
+      alertAtPercent: serializer.fromJson<int>(json['alertAtPercent']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'name': serializer.toJson<String>(name),
+      'periodKind': serializer.toJson<String>(periodKind),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'endDate': serializer.toJson<DateTime?>(endDate),
+      'totalLimitMinorUnits': serializer.toJson<int?>(totalLimitMinorUnits),
+      'currencyCode': serializer.toJson<String>(currencyCode),
+      'alertAtPercent': serializer.toJson<int>(alertAtPercent),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Budget copyWith({
+    int? id,
+    String? uuid,
+    String? name,
+    String? periodKind,
+    DateTime? startDate,
+    Value<DateTime?> endDate = const Value.absent(),
+    Value<int?> totalLimitMinorUnits = const Value.absent(),
+    String? currencyCode,
+    int? alertAtPercent,
+    bool? isActive,
+    DateTime? createdAt,
+  }) => Budget(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    name: name ?? this.name,
+    periodKind: periodKind ?? this.periodKind,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    totalLimitMinorUnits: totalLimitMinorUnits.present
+        ? totalLimitMinorUnits.value
+        : this.totalLimitMinorUnits,
+    currencyCode: currencyCode ?? this.currencyCode,
+    alertAtPercent: alertAtPercent ?? this.alertAtPercent,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Budget copyWithCompanion(BudgetsCompanion data) {
+    return Budget(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      name: data.name.present ? data.name.value : this.name,
+      periodKind: data.periodKind.present
+          ? data.periodKind.value
+          : this.periodKind,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      totalLimitMinorUnits: data.totalLimitMinorUnits.present
+          ? data.totalLimitMinorUnits.value
+          : this.totalLimitMinorUnits,
+      currencyCode: data.currencyCode.present
+          ? data.currencyCode.value
+          : this.currencyCode,
+      alertAtPercent: data.alertAtPercent.present
+          ? data.alertAtPercent.value
+          : this.alertAtPercent,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Budget(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('name: $name, ')
+          ..write('periodKind: $periodKind, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('totalLimitMinorUnits: $totalLimitMinorUnits, ')
+          ..write('currencyCode: $currencyCode, ')
+          ..write('alertAtPercent: $alertAtPercent, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    uuid,
+    name,
+    periodKind,
+    startDate,
+    endDate,
+    totalLimitMinorUnits,
+    currencyCode,
+    alertAtPercent,
+    isActive,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Budget &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.name == this.name &&
+          other.periodKind == this.periodKind &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.totalLimitMinorUnits == this.totalLimitMinorUnits &&
+          other.currencyCode == this.currencyCode &&
+          other.alertAtPercent == this.alertAtPercent &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt);
+}
+
+class BudgetsCompanion extends UpdateCompanion<Budget> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> name;
+  final Value<String> periodKind;
+  final Value<DateTime> startDate;
+  final Value<DateTime?> endDate;
+  final Value<int?> totalLimitMinorUnits;
+  final Value<String> currencyCode;
+  final Value<int> alertAtPercent;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  const BudgetsCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.name = const Value.absent(),
+    this.periodKind = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.totalLimitMinorUnits = const Value.absent(),
+    this.currencyCode = const Value.absent(),
+    this.alertAtPercent = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  BudgetsCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    required String name,
+    required String periodKind,
+    required DateTime startDate,
+    this.endDate = const Value.absent(),
+    this.totalLimitMinorUnits = const Value.absent(),
+    this.currencyCode = const Value.absent(),
+    this.alertAtPercent = const Value.absent(),
+    this.isActive = const Value.absent(),
+    required DateTime createdAt,
+  }) : uuid = Value(uuid),
+       name = Value(name),
+       periodKind = Value(periodKind),
+       startDate = Value(startDate),
+       createdAt = Value(createdAt);
+  static Insertable<Budget> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? name,
+    Expression<String>? periodKind,
+    Expression<DateTime>? startDate,
+    Expression<DateTime>? endDate,
+    Expression<int>? totalLimitMinorUnits,
+    Expression<String>? currencyCode,
+    Expression<int>? alertAtPercent,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (name != null) 'name': name,
+      if (periodKind != null) 'period_kind': periodKind,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (totalLimitMinorUnits != null)
+        'total_limit_minor_units': totalLimitMinorUnits,
+      if (currencyCode != null) 'currency_code': currencyCode,
+      if (alertAtPercent != null) 'alert_at_percent': alertAtPercent,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  BudgetsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? name,
+    Value<String>? periodKind,
+    Value<DateTime>? startDate,
+    Value<DateTime?>? endDate,
+    Value<int?>? totalLimitMinorUnits,
+    Value<String>? currencyCode,
+    Value<int>? alertAtPercent,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+  }) {
+    return BudgetsCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      name: name ?? this.name,
+      periodKind: periodKind ?? this.periodKind,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      totalLimitMinorUnits: totalLimitMinorUnits ?? this.totalLimitMinorUnits,
+      currencyCode: currencyCode ?? this.currencyCode,
+      alertAtPercent: alertAtPercent ?? this.alertAtPercent,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (periodKind.present) {
+      map['period_kind'] = Variable<String>(periodKind.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<DateTime>(endDate.value);
+    }
+    if (totalLimitMinorUnits.present) {
+      map['total_limit_minor_units'] = Variable<int>(
+        totalLimitMinorUnits.value,
+      );
+    }
+    if (currencyCode.present) {
+      map['currency_code'] = Variable<String>(currencyCode.value);
+    }
+    if (alertAtPercent.present) {
+      map['alert_at_percent'] = Variable<int>(alertAtPercent.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetsCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('name: $name, ')
+          ..write('periodKind: $periodKind, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('totalLimitMinorUnits: $totalLimitMinorUnits, ')
+          ..write('currencyCode: $currencyCode, ')
+          ..write('alertAtPercent: $alertAtPercent, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BudgetLinesTable extends BudgetLines
+    with TableInfo<$BudgetLinesTable, BudgetLine> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BudgetLinesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _budgetIdMeta = const VerificationMeta(
+    'budgetId',
+  );
+  @override
+  late final GeneratedColumn<String> budgetId = GeneratedColumn<String>(
+    'budget_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES budgets (uuid)',
+    ),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES categories (category_id)',
+    ),
+  );
+  static const VerificationMeta _limitMinorUnitsMeta = const VerificationMeta(
+    'limitMinorUnits',
+  );
+  @override
+  late final GeneratedColumn<int> limitMinorUnits = GeneratedColumn<int>(
+    'limit_minor_units',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    budgetId,
+    categoryId,
+    limitMinorUnits,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'budget_lines';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BudgetLine> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('budget_id')) {
+      context.handle(
+        _budgetIdMeta,
+        budgetId.isAcceptableOrUnknown(data['budget_id']!, _budgetIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_budgetIdMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('limit_minor_units')) {
+      context.handle(
+        _limitMinorUnitsMeta,
+        limitMinorUnits.isAcceptableOrUnknown(
+          data['limit_minor_units']!,
+          _limitMinorUnitsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_limitMinorUnitsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {budgetId, categoryId},
+  ];
+  @override
+  BudgetLine map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BudgetLine(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      budgetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}budget_id'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      limitMinorUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}limit_minor_units'],
+      )!,
+    );
+  }
+
+  @override
+  $BudgetLinesTable createAlias(String alias) {
+    return $BudgetLinesTable(attachedDatabase, alias);
+  }
+}
+
+class BudgetLine extends DataClass implements Insertable<BudgetLine> {
+  final int id;
+  final String uuid;
+  final String budgetId;
+  final String categoryId;
+  final int limitMinorUnits;
+  const BudgetLine({
+    required this.id,
+    required this.uuid,
+    required this.budgetId,
+    required this.categoryId,
+    required this.limitMinorUnits,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['budget_id'] = Variable<String>(budgetId);
+    map['category_id'] = Variable<String>(categoryId);
+    map['limit_minor_units'] = Variable<int>(limitMinorUnits);
+    return map;
+  }
+
+  BudgetLinesCompanion toCompanion(bool nullToAbsent) {
+    return BudgetLinesCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      budgetId: Value(budgetId),
+      categoryId: Value(categoryId),
+      limitMinorUnits: Value(limitMinorUnits),
+    );
+  }
+
+  factory BudgetLine.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BudgetLine(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      budgetId: serializer.fromJson<String>(json['budgetId']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      limitMinorUnits: serializer.fromJson<int>(json['limitMinorUnits']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'budgetId': serializer.toJson<String>(budgetId),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'limitMinorUnits': serializer.toJson<int>(limitMinorUnits),
+    };
+  }
+
+  BudgetLine copyWith({
+    int? id,
+    String? uuid,
+    String? budgetId,
+    String? categoryId,
+    int? limitMinorUnits,
+  }) => BudgetLine(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    budgetId: budgetId ?? this.budgetId,
+    categoryId: categoryId ?? this.categoryId,
+    limitMinorUnits: limitMinorUnits ?? this.limitMinorUnits,
+  );
+  BudgetLine copyWithCompanion(BudgetLinesCompanion data) {
+    return BudgetLine(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      budgetId: data.budgetId.present ? data.budgetId.value : this.budgetId,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      limitMinorUnits: data.limitMinorUnits.present
+          ? data.limitMinorUnits.value
+          : this.limitMinorUnits,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetLine(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('budgetId: $budgetId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('limitMinorUnits: $limitMinorUnits')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, uuid, budgetId, categoryId, limitMinorUnits);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BudgetLine &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.budgetId == this.budgetId &&
+          other.categoryId == this.categoryId &&
+          other.limitMinorUnits == this.limitMinorUnits);
+}
+
+class BudgetLinesCompanion extends UpdateCompanion<BudgetLine> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> budgetId;
+  final Value<String> categoryId;
+  final Value<int> limitMinorUnits;
+  const BudgetLinesCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.budgetId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.limitMinorUnits = const Value.absent(),
+  });
+  BudgetLinesCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    required String budgetId,
+    required String categoryId,
+    required int limitMinorUnits,
+  }) : uuid = Value(uuid),
+       budgetId = Value(budgetId),
+       categoryId = Value(categoryId),
+       limitMinorUnits = Value(limitMinorUnits);
+  static Insertable<BudgetLine> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? budgetId,
+    Expression<String>? categoryId,
+    Expression<int>? limitMinorUnits,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (budgetId != null) 'budget_id': budgetId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (limitMinorUnits != null) 'limit_minor_units': limitMinorUnits,
+    });
+  }
+
+  BudgetLinesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? budgetId,
+    Value<String>? categoryId,
+    Value<int>? limitMinorUnits,
+  }) {
+    return BudgetLinesCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      budgetId: budgetId ?? this.budgetId,
+      categoryId: categoryId ?? this.categoryId,
+      limitMinorUnits: limitMinorUnits ?? this.limitMinorUnits,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (budgetId.present) {
+      map['budget_id'] = Variable<String>(budgetId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (limitMinorUnits.present) {
+      map['limit_minor_units'] = Variable<int>(limitMinorUnits.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetLinesCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('budgetId: $budgetId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('limitMinorUnits: $limitMinorUnits')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BudgetAlertsTable extends BudgetAlerts
+    with TableInfo<$BudgetAlertsTable, BudgetAlert> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BudgetAlertsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _budgetIdMeta = const VerificationMeta(
+    'budgetId',
+  );
+  @override
+  late final GeneratedColumn<String> budgetId = GeneratedColumn<String>(
+    'budget_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES budgets (uuid)',
+    ),
+  );
+  static const VerificationMeta _lineIdMeta = const VerificationMeta('lineId');
+  @override
+  late final GeneratedColumn<String> lineId = GeneratedColumn<String>(
+    'line_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _periodStartMeta = const VerificationMeta(
+    'periodStart',
+  );
+  @override
+  late final GeneratedColumn<DateTime> periodStart = GeneratedColumn<DateTime>(
+    'period_start',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _thresholdPercentMeta = const VerificationMeta(
+    'thresholdPercent',
+  );
+  @override
+  late final GeneratedColumn<int> thresholdPercent = GeneratedColumn<int>(
+    'threshold_percent',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _firedAtMeta = const VerificationMeta(
+    'firedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firedAt = GeneratedColumn<DateTime>(
+    'fired_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _messageMeta = const VerificationMeta(
+    'message',
+  );
+  @override
+  late final GeneratedColumn<String> message = GeneratedColumn<String>(
+    'message',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    budgetId,
+    lineId,
+    periodStart,
+    thresholdPercent,
+    firedAt,
+    message,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'budget_alerts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BudgetAlert> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('budget_id')) {
+      context.handle(
+        _budgetIdMeta,
+        budgetId.isAcceptableOrUnknown(data['budget_id']!, _budgetIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_budgetIdMeta);
+    }
+    if (data.containsKey('line_id')) {
+      context.handle(
+        _lineIdMeta,
+        lineId.isAcceptableOrUnknown(data['line_id']!, _lineIdMeta),
+      );
+    }
+    if (data.containsKey('period_start')) {
+      context.handle(
+        _periodStartMeta,
+        periodStart.isAcceptableOrUnknown(
+          data['period_start']!,
+          _periodStartMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_periodStartMeta);
+    }
+    if (data.containsKey('threshold_percent')) {
+      context.handle(
+        _thresholdPercentMeta,
+        thresholdPercent.isAcceptableOrUnknown(
+          data['threshold_percent']!,
+          _thresholdPercentMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_thresholdPercentMeta);
+    }
+    if (data.containsKey('fired_at')) {
+      context.handle(
+        _firedAtMeta,
+        firedAt.isAcceptableOrUnknown(data['fired_at']!, _firedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_firedAtMeta);
+    }
+    if (data.containsKey('message')) {
+      context.handle(
+        _messageMeta,
+        message.isAcceptableOrUnknown(data['message']!, _messageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_messageMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {budgetId, lineId, periodStart, thresholdPercent},
+  ];
+  @override
+  BudgetAlert map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BudgetAlert(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      budgetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}budget_id'],
+      )!,
+      lineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}line_id'],
+      )!,
+      periodStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}period_start'],
+      )!,
+      thresholdPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}threshold_percent'],
+      )!,
+      firedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fired_at'],
+      )!,
+      message: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}message'],
+      )!,
+    );
+  }
+
+  @override
+  $BudgetAlertsTable createAlias(String alias) {
+    return $BudgetAlertsTable(attachedDatabase, alias);
+  }
+}
+
+class BudgetAlert extends DataClass implements Insertable<BudgetAlert> {
+  final int id;
+  final String budgetId;
+
+  /// The budget line's uuid, or `''` for the overall limit (not null,
+  /// because SQLite never treats NULLs as equal in a unique key).
+  final String lineId;
+  final DateTime periodStart;
+
+  /// The threshold that was crossed: the early-warning percent or 100.
+  final int thresholdPercent;
+  final DateTime firedAt;
+
+  /// Message shown to the user, kept for the alert history.
+  final String message;
+  const BudgetAlert({
+    required this.id,
+    required this.budgetId,
+    required this.lineId,
+    required this.periodStart,
+    required this.thresholdPercent,
+    required this.firedAt,
+    required this.message,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['budget_id'] = Variable<String>(budgetId);
+    map['line_id'] = Variable<String>(lineId);
+    map['period_start'] = Variable<DateTime>(periodStart);
+    map['threshold_percent'] = Variable<int>(thresholdPercent);
+    map['fired_at'] = Variable<DateTime>(firedAt);
+    map['message'] = Variable<String>(message);
+    return map;
+  }
+
+  BudgetAlertsCompanion toCompanion(bool nullToAbsent) {
+    return BudgetAlertsCompanion(
+      id: Value(id),
+      budgetId: Value(budgetId),
+      lineId: Value(lineId),
+      periodStart: Value(periodStart),
+      thresholdPercent: Value(thresholdPercent),
+      firedAt: Value(firedAt),
+      message: Value(message),
+    );
+  }
+
+  factory BudgetAlert.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BudgetAlert(
+      id: serializer.fromJson<int>(json['id']),
+      budgetId: serializer.fromJson<String>(json['budgetId']),
+      lineId: serializer.fromJson<String>(json['lineId']),
+      periodStart: serializer.fromJson<DateTime>(json['periodStart']),
+      thresholdPercent: serializer.fromJson<int>(json['thresholdPercent']),
+      firedAt: serializer.fromJson<DateTime>(json['firedAt']),
+      message: serializer.fromJson<String>(json['message']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'budgetId': serializer.toJson<String>(budgetId),
+      'lineId': serializer.toJson<String>(lineId),
+      'periodStart': serializer.toJson<DateTime>(periodStart),
+      'thresholdPercent': serializer.toJson<int>(thresholdPercent),
+      'firedAt': serializer.toJson<DateTime>(firedAt),
+      'message': serializer.toJson<String>(message),
+    };
+  }
+
+  BudgetAlert copyWith({
+    int? id,
+    String? budgetId,
+    String? lineId,
+    DateTime? periodStart,
+    int? thresholdPercent,
+    DateTime? firedAt,
+    String? message,
+  }) => BudgetAlert(
+    id: id ?? this.id,
+    budgetId: budgetId ?? this.budgetId,
+    lineId: lineId ?? this.lineId,
+    periodStart: periodStart ?? this.periodStart,
+    thresholdPercent: thresholdPercent ?? this.thresholdPercent,
+    firedAt: firedAt ?? this.firedAt,
+    message: message ?? this.message,
+  );
+  BudgetAlert copyWithCompanion(BudgetAlertsCompanion data) {
+    return BudgetAlert(
+      id: data.id.present ? data.id.value : this.id,
+      budgetId: data.budgetId.present ? data.budgetId.value : this.budgetId,
+      lineId: data.lineId.present ? data.lineId.value : this.lineId,
+      periodStart: data.periodStart.present
+          ? data.periodStart.value
+          : this.periodStart,
+      thresholdPercent: data.thresholdPercent.present
+          ? data.thresholdPercent.value
+          : this.thresholdPercent,
+      firedAt: data.firedAt.present ? data.firedAt.value : this.firedAt,
+      message: data.message.present ? data.message.value : this.message,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetAlert(')
+          ..write('id: $id, ')
+          ..write('budgetId: $budgetId, ')
+          ..write('lineId: $lineId, ')
+          ..write('periodStart: $periodStart, ')
+          ..write('thresholdPercent: $thresholdPercent, ')
+          ..write('firedAt: $firedAt, ')
+          ..write('message: $message')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    budgetId,
+    lineId,
+    periodStart,
+    thresholdPercent,
+    firedAt,
+    message,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BudgetAlert &&
+          other.id == this.id &&
+          other.budgetId == this.budgetId &&
+          other.lineId == this.lineId &&
+          other.periodStart == this.periodStart &&
+          other.thresholdPercent == this.thresholdPercent &&
+          other.firedAt == this.firedAt &&
+          other.message == this.message);
+}
+
+class BudgetAlertsCompanion extends UpdateCompanion<BudgetAlert> {
+  final Value<int> id;
+  final Value<String> budgetId;
+  final Value<String> lineId;
+  final Value<DateTime> periodStart;
+  final Value<int> thresholdPercent;
+  final Value<DateTime> firedAt;
+  final Value<String> message;
+  const BudgetAlertsCompanion({
+    this.id = const Value.absent(),
+    this.budgetId = const Value.absent(),
+    this.lineId = const Value.absent(),
+    this.periodStart = const Value.absent(),
+    this.thresholdPercent = const Value.absent(),
+    this.firedAt = const Value.absent(),
+    this.message = const Value.absent(),
+  });
+  BudgetAlertsCompanion.insert({
+    this.id = const Value.absent(),
+    required String budgetId,
+    this.lineId = const Value.absent(),
+    required DateTime periodStart,
+    required int thresholdPercent,
+    required DateTime firedAt,
+    required String message,
+  }) : budgetId = Value(budgetId),
+       periodStart = Value(periodStart),
+       thresholdPercent = Value(thresholdPercent),
+       firedAt = Value(firedAt),
+       message = Value(message);
+  static Insertable<BudgetAlert> custom({
+    Expression<int>? id,
+    Expression<String>? budgetId,
+    Expression<String>? lineId,
+    Expression<DateTime>? periodStart,
+    Expression<int>? thresholdPercent,
+    Expression<DateTime>? firedAt,
+    Expression<String>? message,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (budgetId != null) 'budget_id': budgetId,
+      if (lineId != null) 'line_id': lineId,
+      if (periodStart != null) 'period_start': periodStart,
+      if (thresholdPercent != null) 'threshold_percent': thresholdPercent,
+      if (firedAt != null) 'fired_at': firedAt,
+      if (message != null) 'message': message,
+    });
+  }
+
+  BudgetAlertsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? budgetId,
+    Value<String>? lineId,
+    Value<DateTime>? periodStart,
+    Value<int>? thresholdPercent,
+    Value<DateTime>? firedAt,
+    Value<String>? message,
+  }) {
+    return BudgetAlertsCompanion(
+      id: id ?? this.id,
+      budgetId: budgetId ?? this.budgetId,
+      lineId: lineId ?? this.lineId,
+      periodStart: periodStart ?? this.periodStart,
+      thresholdPercent: thresholdPercent ?? this.thresholdPercent,
+      firedAt: firedAt ?? this.firedAt,
+      message: message ?? this.message,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (budgetId.present) {
+      map['budget_id'] = Variable<String>(budgetId.value);
+    }
+    if (lineId.present) {
+      map['line_id'] = Variable<String>(lineId.value);
+    }
+    if (periodStart.present) {
+      map['period_start'] = Variable<DateTime>(periodStart.value);
+    }
+    if (thresholdPercent.present) {
+      map['threshold_percent'] = Variable<int>(thresholdPercent.value);
+    }
+    if (firedAt.present) {
+      map['fired_at'] = Variable<DateTime>(firedAt.value);
+    }
+    if (message.present) {
+      map['message'] = Variable<String>(message.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BudgetAlertsCompanion(')
+          ..write('id: $id, ')
+          ..write('budgetId: $budgetId, ')
+          ..write('lineId: $lineId, ')
+          ..write('periodStart: $periodStart, ')
+          ..write('thresholdPercent: $thresholdPercent, ')
+          ..write('firedAt: $firedAt, ')
+          ..write('message: $message')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabaseV2 extends GeneratedDatabase {
   _$AppDatabaseV2(QueryExecutor e) : super(e);
   $AppDatabaseV2Manager get managers => $AppDatabaseV2Manager(this);
@@ -7432,6 +8946,9 @@ abstract class _$AppDatabaseV2 extends GeneratedDatabase {
   );
   late final $TransactionTemplatesTable transactionTemplates =
       $TransactionTemplatesTable(this);
+  late final $BudgetsTable budgets = $BudgetsTable(this);
+  late final $BudgetLinesTable budgetLines = $BudgetLinesTable(this);
+  late final $BudgetAlertsTable budgetAlerts = $BudgetAlertsTable(this);
   late final Index ledgerAccountsCategoryKind = Index(
     'ledger_accounts_category_kind',
     'CREATE UNIQUE INDEX ledger_accounts_category_kind ON ledger_accounts (category_id, kind)',
@@ -7477,6 +8994,9 @@ abstract class _$AppDatabaseV2 extends GeneratedDatabase {
     tags,
     transactionTags,
     transactionTemplates,
+    budgets,
+    budgetLines,
+    budgetAlerts,
     ledgerAccountsCategoryKind,
     categoriesKind,
     financialTransactionsOccurredAt,
@@ -8755,6 +10275,26 @@ final class $$CategoriesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$BudgetLinesTable, List<BudgetLine>>
+  _budgetLinesRefsTable(_$AppDatabaseV2 db) => MultiTypedResultKey.fromTable(
+    db.budgetLines,
+    aliasName: 'categories__category_id__budget_lines__category_id',
+  );
+
+  $$BudgetLinesTableProcessedTableManager get budgetLinesRefs {
+    final manager = $$BudgetLinesTableTableManager($_db, $_db.budgetLines)
+        .filter(
+          (f) => f.categoryId.categoryId.sqlEquals(
+            $_itemColumn<String>('category_id')!,
+          ),
+        );
+
+    final cache = $_typedResult.readTableOrNull(_budgetLinesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CategoriesTableFilterComposer
@@ -8921,6 +10461,31 @@ class $$CategoriesTableFilterComposer
           }) => $$TransactionTemplatesTableFilterComposer(
             $db: $db,
             $table: $db.transactionTemplates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> budgetLinesRefs(
+    Expression<bool> Function($$BudgetLinesTableFilterComposer f) f,
+  ) {
+    final $$BudgetLinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.budgetLines,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetLinesTableFilterComposer(
+            $db: $db,
+            $table: $db.budgetLines,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9171,6 +10736,31 @@ class $$CategoriesTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> budgetLinesRefs<T extends Object>(
+    Expression<T> Function($$BudgetLinesTableAnnotationComposer a) f,
+  ) {
+    final $$BudgetLinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.budgetLines,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetLinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.budgetLines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CategoriesTableTableManager
@@ -9192,6 +10782,7 @@ class $$CategoriesTableTableManager
             bool merchantsRefs,
             bool financialTransactionsRefs,
             bool transactionTemplatesRefs,
+            bool budgetLinesRefs,
           })
         > {
   $$CategoriesTableTableManager(_$AppDatabaseV2 db, $CategoriesTable table)
@@ -9268,6 +10859,7 @@ class $$CategoriesTableTableManager
                 merchantsRefs = false,
                 financialTransactionsRefs = false,
                 transactionTemplatesRefs = false,
+                budgetLinesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -9276,6 +10868,7 @@ class $$CategoriesTableTableManager
                     if (merchantsRefs) db.merchants,
                     if (financialTransactionsRefs) db.financialTransactions,
                     if (transactionTemplatesRefs) db.transactionTemplates,
+                    if (budgetLinesRefs) db.budgetLines,
                   ],
                   addJoins:
                       <
@@ -9393,6 +10986,27 @@ class $$CategoriesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (budgetLinesRefs)
+                        await $_getPrefetchedData<
+                          Category,
+                          $CategoriesTable,
+                          BudgetLine
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CategoriesTableReferences
+                              ._budgetLinesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CategoriesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).budgetLinesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.categoryId == item.categoryId,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -9419,6 +11033,7 @@ typedef $$CategoriesTableProcessedTableManager =
         bool merchantsRefs,
         bool financialTransactionsRefs,
         bool transactionTemplatesRefs,
+        bool budgetLinesRefs,
       })
     >;
 typedef $$LedgerAccountsTableCreateCompanionBuilder =
@@ -15217,6 +16832,1262 @@ typedef $$TransactionTemplatesTableProcessedTableManager =
         bool merchantId,
       })
     >;
+typedef $$BudgetsTableCreateCompanionBuilder = BudgetsCompanion Function({
+  Value<int> id,
+  required String uuid,
+  required String name,
+  required String periodKind,
+  required DateTime startDate,
+  Value<DateTime?> endDate,
+  Value<int?> totalLimitMinorUnits,
+  Value<String> currencyCode,
+  Value<int> alertAtPercent,
+  Value<bool> isActive,
+  required DateTime createdAt,
+});
+typedef $$BudgetsTableUpdateCompanionBuilder = BudgetsCompanion Function({
+  Value<int> id,
+  Value<String> uuid,
+  Value<String> name,
+  Value<String> periodKind,
+  Value<DateTime> startDate,
+  Value<DateTime?> endDate,
+  Value<int?> totalLimitMinorUnits,
+  Value<String> currencyCode,
+  Value<int> alertAtPercent,
+  Value<bool> isActive,
+  Value<DateTime> createdAt,
+});
+
+final class $$BudgetsTableReferences
+    extends BaseReferences<_$AppDatabaseV2, $BudgetsTable, Budget> {
+  $$BudgetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$BudgetLinesTable, List<BudgetLine>>
+  _budgetLinesRefsTable(_$AppDatabaseV2 db) => MultiTypedResultKey.fromTable(
+    db.budgetLines,
+    aliasName: 'budgets__uuid__budget_lines__budget_id',
+  );
+
+  $$BudgetLinesTableProcessedTableManager get budgetLinesRefs {
+    final manager = $$BudgetLinesTableTableManager(
+      $_db,
+      $_db.budgetLines,
+    ).filter((f) => f.budgetId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(_budgetLinesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$BudgetAlertsTable, List<BudgetAlert>>
+  _budgetAlertsRefsTable(_$AppDatabaseV2 db) => MultiTypedResultKey.fromTable(
+    db.budgetAlerts,
+    aliasName: 'budgets__uuid__budget_alerts__budget_id',
+  );
+
+  $$BudgetAlertsTableProcessedTableManager get budgetAlertsRefs {
+    final manager = $$BudgetAlertsTableTableManager(
+      $_db,
+      $_db.budgetAlerts,
+    ).filter((f) => f.budgetId.uuid.sqlEquals($_itemColumn<String>('uuid')!));
+
+    final cache = $_typedResult.readTableOrNull(_budgetAlertsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$BudgetsTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $BudgetsTable> {
+  $$BudgetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get periodKind => $composableBuilder(
+    column: $table.periodKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalLimitMinorUnits => $composableBuilder(
+    column: $table.totalLimitMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currencyCode => $composableBuilder(
+    column: $table.currencyCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get alertAtPercent => $composableBuilder(
+    column: $table.alertAtPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> budgetLinesRefs(
+    Expression<bool> Function($$BudgetLinesTableFilterComposer f) f,
+  ) {
+    final $$BudgetLinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.budgetLines,
+      getReferencedColumn: (t) => t.budgetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetLinesTableFilterComposer(
+            $db: $db,
+            $table: $db.budgetLines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> budgetAlertsRefs(
+    Expression<bool> Function($$BudgetAlertsTableFilterComposer f) f,
+  ) {
+    final $$BudgetAlertsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.budgetAlerts,
+      getReferencedColumn: (t) => t.budgetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetAlertsTableFilterComposer(
+            $db: $db,
+            $table: $db.budgetAlerts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BudgetsTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $BudgetsTable> {
+  $$BudgetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get periodKind => $composableBuilder(
+    column: $table.periodKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalLimitMinorUnits => $composableBuilder(
+    column: $table.totalLimitMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currencyCode => $composableBuilder(
+    column: $table.currencyCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get alertAtPercent => $composableBuilder(
+    column: $table.alertAtPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BudgetsTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $BudgetsTable> {
+  $$BudgetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get periodKind => $composableBuilder(
+    column: $table.periodKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<int> get totalLimitMinorUnits => $composableBuilder(
+    column: $table.totalLimitMinorUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currencyCode => $composableBuilder(
+    column: $table.currencyCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get alertAtPercent => $composableBuilder(
+    column: $table.alertAtPercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> budgetLinesRefs<T extends Object>(
+    Expression<T> Function($$BudgetLinesTableAnnotationComposer a) f,
+  ) {
+    final $$BudgetLinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.budgetLines,
+      getReferencedColumn: (t) => t.budgetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetLinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.budgetLines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> budgetAlertsRefs<T extends Object>(
+    Expression<T> Function($$BudgetAlertsTableAnnotationComposer a) f,
+  ) {
+    final $$BudgetAlertsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.uuid,
+      referencedTable: $db.budgetAlerts,
+      getReferencedColumn: (t) => t.budgetId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetAlertsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.budgetAlerts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BudgetsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $BudgetsTable,
+          Budget,
+          $$BudgetsTableFilterComposer,
+          $$BudgetsTableOrderingComposer,
+          $$BudgetsTableAnnotationComposer,
+          $$BudgetsTableCreateCompanionBuilder,
+          $$BudgetsTableUpdateCompanionBuilder,
+          (Budget, $$BudgetsTableReferences),
+          Budget,
+          PrefetchHooks Function({bool budgetLinesRefs, bool budgetAlertsRefs})
+        > {
+  $$BudgetsTableTableManager(_$AppDatabaseV2 db, $BudgetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BudgetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BudgetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BudgetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> periodKind = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<DateTime?> endDate = const Value.absent(),
+                Value<int?> totalLimitMinorUnits = const Value.absent(),
+                Value<String> currencyCode = const Value.absent(),
+                Value<int> alertAtPercent = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => BudgetsCompanion(
+                id: id,
+                uuid: uuid,
+                name: name,
+                periodKind: periodKind,
+                startDate: startDate,
+                endDate: endDate,
+                totalLimitMinorUnits: totalLimitMinorUnits,
+                currencyCode: currencyCode,
+                alertAtPercent: alertAtPercent,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                required String name,
+                required String periodKind,
+                required DateTime startDate,
+                Value<DateTime?> endDate = const Value.absent(),
+                Value<int?> totalLimitMinorUnits = const Value.absent(),
+                Value<String> currencyCode = const Value.absent(),
+                Value<int> alertAtPercent = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                required DateTime createdAt,
+              }) => BudgetsCompanion.insert(
+                id: id,
+                uuid: uuid,
+                name: name,
+                periodKind: periodKind,
+                startDate: startDate,
+                endDate: endDate,
+                totalLimitMinorUnits: totalLimitMinorUnits,
+                currencyCode: currencyCode,
+                alertAtPercent: alertAtPercent,
+                isActive: isActive,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BudgetsTable, Budget>(table),
+                  $$BudgetsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({budgetLinesRefs = false, budgetAlertsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (budgetLinesRefs) db.budgetLines,
+                    if (budgetAlertsRefs) db.budgetAlerts,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (budgetLinesRefs)
+                        await $_getPrefetchedData<
+                          Budget,
+                          $BudgetsTable,
+                          BudgetLine
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BudgetsTableReferences
+                              ._budgetLinesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BudgetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).budgetLinesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.budgetId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (budgetAlertsRefs)
+                        await $_getPrefetchedData<
+                          Budget,
+                          $BudgetsTable,
+                          BudgetAlert
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BudgetsTableReferences
+                              ._budgetAlertsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BudgetsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).budgetAlertsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.budgetId == item.uuid,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$BudgetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $BudgetsTable,
+      Budget,
+      $$BudgetsTableFilterComposer,
+      $$BudgetsTableOrderingComposer,
+      $$BudgetsTableAnnotationComposer,
+      $$BudgetsTableCreateCompanionBuilder,
+      $$BudgetsTableUpdateCompanionBuilder,
+      (Budget, $$BudgetsTableReferences),
+      Budget,
+      PrefetchHooks Function({bool budgetLinesRefs, bool budgetAlertsRefs})
+    >;
+typedef $$BudgetLinesTableCreateCompanionBuilder =
+    BudgetLinesCompanion Function({
+      Value<int> id,
+      required String uuid,
+      required String budgetId,
+      required String categoryId,
+      required int limitMinorUnits,
+    });
+typedef $$BudgetLinesTableUpdateCompanionBuilder =
+    BudgetLinesCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<String> budgetId,
+      Value<String> categoryId,
+      Value<int> limitMinorUnits,
+    });
+
+final class $$BudgetLinesTableReferences
+    extends BaseReferences<_$AppDatabaseV2, $BudgetLinesTable, BudgetLine> {
+  $$BudgetLinesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BudgetsTable _budgetIdTable(_$AppDatabaseV2 db) =>
+      db.budgets.createAlias('budget_lines__budget_id__budgets__uuid');
+
+  $$BudgetsTableProcessedTableManager get budgetId {
+    final $_column = $_itemColumn<String>('budget_id')!;
+
+    final manager = $$BudgetsTableTableManager(
+      $_db,
+      $_db.budgets,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_budgetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CategoriesTable _categoryIdTable(_$AppDatabaseV2 db) => db.categories
+      .createAlias('budget_lines__category_id__categories__category_id');
+
+  $$CategoriesTableProcessedTableManager get categoryId {
+    final $_column = $_itemColumn<String>('category_id')!;
+
+    final manager = $$CategoriesTableTableManager(
+      $_db,
+      $_db.categories,
+    ).filter((f) => f.categoryId.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$BudgetLinesTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $BudgetLinesTable> {
+  $$BudgetLinesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get limitMinorUnits => $composableBuilder(
+    column: $table.limitMinorUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BudgetsTableFilterComposer get budgetId {
+    final $$BudgetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.budgetId,
+      referencedTable: $db.budgets,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetsTableFilterComposer(
+            $db: $db,
+            $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableFilterComposer get categoryId {
+    final $$CategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BudgetLinesTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $BudgetLinesTable> {
+  $$BudgetLinesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get limitMinorUnits => $composableBuilder(
+    column: $table.limitMinorUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BudgetsTableOrderingComposer get budgetId {
+    final $$BudgetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.budgetId,
+      referencedTable: $db.budgets,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableOrderingComposer get categoryId {
+    final $$CategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BudgetLinesTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $BudgetLinesTable> {
+  $$BudgetLinesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<int> get limitMinorUnits => $composableBuilder(
+    column: $table.limitMinorUnits,
+    builder: (column) => column,
+  );
+
+  $$BudgetsTableAnnotationComposer get budgetId {
+    final $$BudgetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.budgetId,
+      referencedTable: $db.budgets,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CategoriesTableAnnotationComposer get categoryId {
+    final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.categories,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CategoriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.categories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BudgetLinesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $BudgetLinesTable,
+          BudgetLine,
+          $$BudgetLinesTableFilterComposer,
+          $$BudgetLinesTableOrderingComposer,
+          $$BudgetLinesTableAnnotationComposer,
+          $$BudgetLinesTableCreateCompanionBuilder,
+          $$BudgetLinesTableUpdateCompanionBuilder,
+          (BudgetLine, $$BudgetLinesTableReferences),
+          BudgetLine,
+          PrefetchHooks Function({bool budgetId, bool categoryId})
+        > {
+  $$BudgetLinesTableTableManager(_$AppDatabaseV2 db, $BudgetLinesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BudgetLinesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BudgetLinesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BudgetLinesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> budgetId = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<int> limitMinorUnits = const Value.absent(),
+              }) => BudgetLinesCompanion(
+                id: id,
+                uuid: uuid,
+                budgetId: budgetId,
+                categoryId: categoryId,
+                limitMinorUnits: limitMinorUnits,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                required String budgetId,
+                required String categoryId,
+                required int limitMinorUnits,
+              }) => BudgetLinesCompanion.insert(
+                id: id,
+                uuid: uuid,
+                budgetId: budgetId,
+                categoryId: categoryId,
+                limitMinorUnits: limitMinorUnits,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BudgetLinesTable, BudgetLine>(table),
+                  $$BudgetLinesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({budgetId = false, categoryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (budgetId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.budgetId,
+                        referencedTable: $$BudgetLinesTableReferences
+                            ._budgetIdTable(db),
+                        referencedColumn: $$BudgetLinesTableReferences
+                            ._budgetIdTable(db)
+                            .uuid,
+                      ) as T;
+                    }
+                    if (categoryId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.categoryId,
+                        referencedTable: $$BudgetLinesTableReferences
+                            ._categoryIdTable(db),
+                        referencedColumn: $$BudgetLinesTableReferences
+                            ._categoryIdTable(db)
+                            .categoryId,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BudgetLinesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $BudgetLinesTable,
+      BudgetLine,
+      $$BudgetLinesTableFilterComposer,
+      $$BudgetLinesTableOrderingComposer,
+      $$BudgetLinesTableAnnotationComposer,
+      $$BudgetLinesTableCreateCompanionBuilder,
+      $$BudgetLinesTableUpdateCompanionBuilder,
+      (BudgetLine, $$BudgetLinesTableReferences),
+      BudgetLine,
+      PrefetchHooks Function({bool budgetId, bool categoryId})
+    >;
+typedef $$BudgetAlertsTableCreateCompanionBuilder =
+    BudgetAlertsCompanion Function({
+      Value<int> id,
+      required String budgetId,
+      Value<String> lineId,
+      required DateTime periodStart,
+      required int thresholdPercent,
+      required DateTime firedAt,
+      required String message,
+    });
+typedef $$BudgetAlertsTableUpdateCompanionBuilder =
+    BudgetAlertsCompanion Function({
+      Value<int> id,
+      Value<String> budgetId,
+      Value<String> lineId,
+      Value<DateTime> periodStart,
+      Value<int> thresholdPercent,
+      Value<DateTime> firedAt,
+      Value<String> message,
+    });
+
+final class $$BudgetAlertsTableReferences
+    extends BaseReferences<_$AppDatabaseV2, $BudgetAlertsTable, BudgetAlert> {
+  $$BudgetAlertsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BudgetsTable _budgetIdTable(_$AppDatabaseV2 db) =>
+      db.budgets.createAlias('budget_alerts__budget_id__budgets__uuid');
+
+  $$BudgetsTableProcessedTableManager get budgetId {
+    final $_column = $_itemColumn<String>('budget_id')!;
+
+    final manager = $$BudgetsTableTableManager(
+      $_db,
+      $_db.budgets,
+    ).filter((f) => f.uuid.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_budgetIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$BudgetAlertsTableFilterComposer
+    extends Composer<_$AppDatabaseV2, $BudgetAlertsTable> {
+  $$BudgetAlertsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lineId => $composableBuilder(
+    column: $table.lineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get thresholdPercent => $composableBuilder(
+    column: $table.thresholdPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firedAt => $composableBuilder(
+    column: $table.firedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get message => $composableBuilder(
+    column: $table.message,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BudgetsTableFilterComposer get budgetId {
+    final $$BudgetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.budgetId,
+      referencedTable: $db.budgets,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetsTableFilterComposer(
+            $db: $db,
+            $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BudgetAlertsTableOrderingComposer
+    extends Composer<_$AppDatabaseV2, $BudgetAlertsTable> {
+  $$BudgetAlertsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lineId => $composableBuilder(
+    column: $table.lineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get thresholdPercent => $composableBuilder(
+    column: $table.thresholdPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firedAt => $composableBuilder(
+    column: $table.firedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get message => $composableBuilder(
+    column: $table.message,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BudgetsTableOrderingComposer get budgetId {
+    final $$BudgetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.budgetId,
+      referencedTable: $db.budgets,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BudgetAlertsTableAnnotationComposer
+    extends Composer<_$AppDatabaseV2, $BudgetAlertsTable> {
+  $$BudgetAlertsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get lineId =>
+      $composableBuilder(column: $table.lineId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get thresholdPercent => $composableBuilder(
+    column: $table.thresholdPercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get firedAt =>
+      $composableBuilder(column: $table.firedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get message =>
+      $composableBuilder(column: $table.message, builder: (column) => column);
+
+  $$BudgetsTableAnnotationComposer get budgetId {
+    final $$BudgetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.budgetId,
+      referencedTable: $db.budgets,
+      getReferencedColumn: (t) => t.uuid,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BudgetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.budgets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BudgetAlertsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabaseV2,
+          $BudgetAlertsTable,
+          BudgetAlert,
+          $$BudgetAlertsTableFilterComposer,
+          $$BudgetAlertsTableOrderingComposer,
+          $$BudgetAlertsTableAnnotationComposer,
+          $$BudgetAlertsTableCreateCompanionBuilder,
+          $$BudgetAlertsTableUpdateCompanionBuilder,
+          (BudgetAlert, $$BudgetAlertsTableReferences),
+          BudgetAlert,
+          PrefetchHooks Function({bool budgetId})
+        > {
+  $$BudgetAlertsTableTableManager(_$AppDatabaseV2 db, $BudgetAlertsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BudgetAlertsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BudgetAlertsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BudgetAlertsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> budgetId = const Value.absent(),
+                Value<String> lineId = const Value.absent(),
+                Value<DateTime> periodStart = const Value.absent(),
+                Value<int> thresholdPercent = const Value.absent(),
+                Value<DateTime> firedAt = const Value.absent(),
+                Value<String> message = const Value.absent(),
+              }) => BudgetAlertsCompanion(
+                id: id,
+                budgetId: budgetId,
+                lineId: lineId,
+                periodStart: periodStart,
+                thresholdPercent: thresholdPercent,
+                firedAt: firedAt,
+                message: message,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String budgetId,
+                Value<String> lineId = const Value.absent(),
+                required DateTime periodStart,
+                required int thresholdPercent,
+                required DateTime firedAt,
+                required String message,
+              }) => BudgetAlertsCompanion.insert(
+                id: id,
+                budgetId: budgetId,
+                lineId: lineId,
+                periodStart: periodStart,
+                thresholdPercent: thresholdPercent,
+                firedAt: firedAt,
+                message: message,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BudgetAlertsTable, BudgetAlert>(table),
+                  $$BudgetAlertsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({budgetId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (budgetId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.budgetId,
+                        referencedTable: $$BudgetAlertsTableReferences
+                            ._budgetIdTable(db),
+                        referencedColumn: $$BudgetAlertsTableReferences
+                            ._budgetIdTable(db)
+                            .uuid,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BudgetAlertsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabaseV2,
+      $BudgetAlertsTable,
+      BudgetAlert,
+      $$BudgetAlertsTableFilterComposer,
+      $$BudgetAlertsTableOrderingComposer,
+      $$BudgetAlertsTableAnnotationComposer,
+      $$BudgetAlertsTableCreateCompanionBuilder,
+      $$BudgetAlertsTableUpdateCompanionBuilder,
+      (BudgetAlert, $$BudgetAlertsTableReferences),
+      BudgetAlert,
+      PrefetchHooks Function({bool budgetId})
+    >;
 
 class $AppDatabaseV2Manager {
   final _$AppDatabaseV2 _db;
@@ -15244,4 +18115,10 @@ class $AppDatabaseV2Manager {
       $$TransactionTagsTableTableManager(_db, _db.transactionTags);
   $$TransactionTemplatesTableTableManager get transactionTemplates =>
       $$TransactionTemplatesTableTableManager(_db, _db.transactionTemplates);
+  $$BudgetsTableTableManager get budgets =>
+      $$BudgetsTableTableManager(_db, _db.budgets);
+  $$BudgetLinesTableTableManager get budgetLines =>
+      $$BudgetLinesTableTableManager(_db, _db.budgetLines);
+  $$BudgetAlertsTableTableManager get budgetAlerts =>
+      $$BudgetAlertsTableTableManager(_db, _db.budgetAlerts);
 }

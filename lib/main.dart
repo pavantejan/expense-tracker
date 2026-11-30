@@ -18,6 +18,9 @@ Future<void> main() async {
 
   await NotificationManager.instance.initialize(services.database);
 
+  // A new month may have started since the last run.
+  unawaited(services.checkBudgetAlerts());
+
   // Restore the previously authenticated Google account once, so
   // the user is not asked to sign in again after every restart.
   // This runs exactly once here; initialization and restoration

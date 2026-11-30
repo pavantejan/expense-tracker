@@ -194,6 +194,8 @@ class _NotificationPopup extends StatelessWidget {
         return Icons.cloud_done_outlined;
       case NotificationType.syncFailed:
         return Icons.cloud_off_outlined;
+      case NotificationType.budgetAlert:
+        return Icons.pie_chart_rounded;
     }
   }
 }

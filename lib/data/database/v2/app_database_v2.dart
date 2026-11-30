@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import 'accounts.dart';
 import 'app_settings.dart';
+import 'budgets.dart';
 import 'categories.dart';
 import 'financial_transactions.dart';
 import 'ledger_accounts.dart';
@@ -68,6 +69,9 @@ typedef V2DatabaseOpener = QueryExecutor Function(String name);
     Tags,
     TransactionTags,
     TransactionTemplates,
+    Budgets,
+    BudgetLines,
+    BudgetAlerts,
   ],
 )
 class AppDatabaseV2 extends _$AppDatabaseV2 {
@@ -85,8 +89,9 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
   /// - 8: Module 1 baseline (created with `onCreate`).
   /// - 9: Module 2 merchants, tags, transaction tags, templates, and
   ///   `financial_transactions.merchant_id`.
+  /// - 10: Module 4 budgets, budget lines, budget alerts.
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -104,6 +109,11 @@ class AppDatabaseV2 extends _$AppDatabaseV2 {
           financialTransactions,
           financialTransactions.merchantId,
         );
+      }
+      if (from < 10) {
+        await m.createTable(budgets);
+        await m.createTable(budgetLines);
+        await m.createTable(budgetAlerts);
       }
     },
     beforeOpen: (details) async {

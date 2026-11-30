@@ -1,20 +1,34 @@
+import 'dart:async';
+
+import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter/widgets.dart';
 
 import '../core/backup/backup_codec.dart';
 import '../core/backup/file_gateway.dart';
 import '../core/database/database_factory.dart';
+import '../core/notifications/notification_manager.dart';
 import '../core/sync/sync_coordinator.dart';
 import '../core/sync/v2/drift_v2_sync_store.dart';
 import '../core/sync/v2/google_sheets_v2_backend.dart';
 import '../core/sync/v2/sheets_v2_engine.dart';
 import '../data/database/v2/app_database_v2.dart';
+import '../data/notifications/notification.dart';
 import '../data/repositories/account_repository.dart';
+import '../data/repositories/budget_repository.dart';
 import '../data/repositories/category_repository.dart';
 import '../data/repositories/financial_transaction_repository.dart';
 import '../data/repositories/ledger_query_service.dart';
 import '../data/repositories/merchant_tag_repository.dart';
 import '../data/repositories/quick_entry_service.dart';
 import '../data/repositories/template_repository.dart';
+
+void _notifyBudgetAlert(BudgetAlertEvent event) {
+  NotificationManager.instance.add(
+    type: NotificationType.budgetAlert,
+    title: event.title,
+    message: event.message,
+  );
+}
 
 /// The app's composition root (ADR-014): the one V2 database and the
 /// services built on it. Replaces the old global database singleton.
@@ -23,19 +37,25 @@ import '../data/repositories/template_repository.dart';
 class AppServices {
   /// [syncBackend] defaults to the real Google Sheets V2 backend;
   /// tests pass a fake. [files] defaults to the platform file pickers.
-  /// [clock] is a test seam for the repositories.
+  /// [clock] is a test seam for the repositories. When
+  /// [watchBudgetAlerts] is true, budget thresholds are checked after
+  /// every ledger or budget change and new alerts go to [onBudgetAlert]
+  /// (default: the in-app notification list).
   AppServices({
     required this.database,
     SheetsV2SyncBackend? syncBackend,
     FileGateway? files,
     DateTime Function()? clock,
+    bool watchBudgetAlerts = false,
+    void Function(BudgetAlertEvent event)? onBudgetAlert,
   }) : accounts = AccountRepository(database, clock: clock),
        categories = CategoryRepository(database),
        transactions = FinancialTransactionRepository(database, clock: clock),
        merchantsTags = MerchantTagRepository(database, clock: clock),
        templates = TemplateRepository(database, clock: clock),
        backup = BackupCodec(database, clock: clock),
-       files = files ?? const PlatformFileGateway() {
+       files = files ?? const PlatformFileGateway(),
+       _onBudgetAlert = onBudgetAlert ?? _notifyBudgetAlert {
     queries = LedgerQueryService(database, transactions);
     entries = QuickEntryService(
       database,
@@ -44,17 +64,30 @@ class AppServices {
       merchantsTags,
       templates,
     );
+    budgets = BudgetRepository(database, transactions, clock: clock);
     sync = SheetsSyncCoordinator(
       backend: syncBackend ?? GoogleSheetsV2Backend.instance,
       store: DriftV2SyncStore(database, transactions),
     );
+    if (watchBudgetAlerts) {
+      _budgetWatch = database
+          .tableUpdates(
+            TableUpdateQuery.onAllTables([
+              database.financialTransactions,
+              database.postings,
+              database.budgets,
+              database.budgetLines,
+            ]),
+          )
+          .listen((_) => unawaited(checkBudgetAlerts()));
+    }
   }
 
   /// Opens (or creates on first launch) the `expense_tracker_v2`
   /// database. The old `expense_tracker` file is never opened.
   static Future<AppServices> open() async {
     final database = await const AppDatabaseV2Factory().create();
-    return AppServices(database: database);
+    return AppServices(database: database, watchBudgetAlerts: true);
   }
 
   final AppDatabaseV2 database;
@@ -67,9 +100,45 @@ class AppServices {
   final FileGateway files;
   late final LedgerQueryService queries;
   late final QuickEntryService entries;
+  late final BudgetRepository budgets;
   late final SheetsSyncCoordinator sync;
 
+  final void Function(BudgetAlertEvent event) _onBudgetAlert;
+  StreamSubscription<void>? _budgetWatch;
+  bool _checking = false;
+  bool _recheck = false;
+  bool _closed = false;
+
+  /// Runs one budget-alert check (single flight: a change arriving
+  /// during a check triggers one more check afterwards).
+  Future<void> checkBudgetAlerts() async {
+    if (_checking) {
+      _recheck = true;
+      return;
+    }
+    _checking = true;
+    try {
+      do {
+        _recheck = false;
+        if (_closed) {
+          return;
+        }
+        final events = await budgets.checkAlerts();
+        if (_closed) {
+          return;
+        }
+        events.forEach(_onBudgetAlert);
+      } while (_recheck);
+    } catch (_) {
+      // A failed check must never affect saving; the next change retries.
+    } finally {
+      _checking = false;
+    }
+  }
+
   Future<void> close() async {
+    _closed = true;
+    await _budgetWatch?.cancel();
     sync.dispose();
     await database.close();
   }
